@@ -24,3 +24,21 @@ qui sert à lire la table des établissements de `AS485/Stats.xlsx`.
 
 `page_code` est la clé de gabarit : `4`, `4-1`, `13-2`, `4A`. La sous-page 0 est omise,
 donc `4-0` et `4` désignent la même page.
+
+## Gabarits des formulaires (étape 2)
+
+```
+python3 explorer/build_gabarits.py
+```
+
+Extrait des PDF (`extract_gabarits.py`, pdfplumber) les titres de pages, en-têtes de colonnes et libellés de lignes, et les regroupe par famille de formulaires dans `explorer/gabarits/<famille>.json` :
+
+| Famille | Exercices | Sources |
+|---|---|---|
+| 2010-2011 | 2010-2011 | formulaire vierge |
+| 2011-2013 | 2011-2012, 2012-2013 | formulaires vierges |
+| 2013-2015 | 2013-2014, 2014-2015 | formulaire vierge 2014-2015 et rapport rempli |
+| 2015-2023 | 2015-2016 à 2022-2023 | rapports remplis 2020-2022 (même numérotation vérifiée pour 2015-2020) |
+| 2023-2025 | 2023-2024, 2024-2025 | rapports remplis |
+
+`explorer/gabarits/COUVERTURE.md` donne, par exercice, la part des cellules des CSV qui ont un libellé ; `couverture.py` refait ce contrôle pour un gabarit (`--detail` liste les lignes et colonnes manquantes).
