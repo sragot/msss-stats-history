@@ -1,0 +1,2936 @@
+{
+ "famille": "2011-2013",
+ "annees": [
+  "2011-2012",
+  "2012-2013"
+ ],
+ "note": "Formulaires vierges 2011-2012 et 2012-2013.",
+ "alias": {},
+ "source": [
+  "AS485/2012-2013/AS-485-2012-13-FORMULAIRE.pdf",
+  "AS485/2011-2012/AS-485-2011-12-FORMULAIRE.pdf"
+ ],
+ "pages": {
+  "1": {
+   "titre": "INSTALLATION(S) DE L'ÉTABLISSEMENT (Page 01 SUITE)",
+   "pdf_pages": [
+    2,
+    5,
+    6
+   ],
+   "blocs": []
+  },
+  "2": {
+   "titre": "USAGERS ADMIS EN INSTALLATION DÉFICIENCE INTELLECTUELLE ET TROUBLE ENVAHISSANT DU DÉVELOPPEMENT (9 PLACES ET MOINS & 10 PLACES ET PLUS) (1er avril au 31 mars)",
+   "pdf_pages": [
+    7
+   ],
+   "blocs": [
+    {
+     "titre": "DÉFICIENCE INTELLECTUELLE DESCRIPTION",
+     "lignes": {
+      "1": {
+       "libelle": "Nombre au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Admissions durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Sorties durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Décès",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Total (L.04 + L.05)",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Nombre à la fin de l'année (L.03 - L.06)",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans 0-4 ans",
+      "2": "5-17 ans 5-17 ans",
+      "3": "18-21 ans 18-21 ans",
+      "4": "22-44 ans 22-44 ans",
+      "5": "45-64 ans 45-64 ans",
+      "6": "65 ans et plus 65 ans et plus",
+      "7": "TOTAL"
+     }
+    },
+    {
+     "titre": "TROUBLE ENVAHISSANT DU DÉVELOPPEMENT DESCRIPTION",
+     "lignes": {
+      "10": {
+       "libelle": "Nombre au début de l'année",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Admissions durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Total (L.10 + L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Sorties durant l'année",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Décès",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Total (L.13 + L.14)",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Nombre à la fin de l'année (L.12 - L.15)",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "3": {
+   "titre": "USAGERS INSCRITS AUX SERVICES D'ADAPTATION ET DE RÉADAPTATION À LA PERSONNE DÉFICIENCE INTELLECTUELLE ET TROUBLE ENVAHISSANT DU DÉVELOPPEMENT",
+   "pdf_pages": [
+    8
+   ],
+   "blocs": [
+    {
+     "titre": "Usagers recevant des services d'adaptation et de réadaptation à la personne (sous-centre d'activités 8051)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départ d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "- Hommes",
+       "groupe": "Répartis :"
+      },
+      "7": {
+       "libelle": "- Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "Âge des enfants (0 - 5 ans) TROUBLE ENVAHISSANT DU DÉVELOPPEMENT Usagers recevant des services d'intervention comportementale intensive (enfants différents) (sous-centre d'activités 8052)",
+     "lignes": {
+      "8": {
+       "libelle": "Nombre d'enfants au début de l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nouveaux enfants durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Nombre d'heures totales d'intervention comportementale intensive",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Nombre de semaines totales d'intervention comportementale intensive",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Départ d'enfants durant l'année",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Nombre d'enfants à la fin de l'année (L.10 - L.13)",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "- Hommes",
+       "groupe": "Répartis :"
+      },
+      "16": {
+       "libelle": "- Femmes",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Nombre d'enfants différents derservis du 1er avril au 31 mars",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "2": "1 an",
+      "3": "2 ans",
+      "4": "3 ans",
+      "5": "4 ans",
+      "6": "5 ans",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "TROUBLE ENVAHISSANT DU DÉVELOPPEMENT Usagers recevant des services d'adaptation et de réadaptation à la personne (sous-centre d'activités 8053)",
+     "lignes": {
+      "18": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Total (L.18 + L.19)",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "Usagers à la fin de l'année (L.20 -L.21)",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "- Hommes",
+       "groupe": "Répartis :"
+      },
+      "24": {
+       "libelle": "- Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    }
+   ]
+  },
+  "4A": {
+   "titre": "USAGERS INSCRITS - DÉFICIENCE INTELLECTUELLE (nombre d'usagers différents inscrits, du 1er avril au 31 mars, excluant les usagers admis)",
+   "pdf_pages": [
+    30
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Usagers «différents» desservis du 1er avril au 31 mars",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Milieu naturel (parents)",
+       "groupe": "Lieu de résidence des usagers (DI) inscrits le 31 mars (L.05)"
+      },
+      "10": {
+       "libelle": "Milieu naturel (autonome)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Ressources non institutionnelles (RNI)",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Admis dans un autre établissement",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Autres (préciser)",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.09 à L.13)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "401) 18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    }
+   ]
+  },
+  "4B": {
+   "titre": "USAGERS INSCRITS - TROUBLE ENVAHISSANT DU DÉVELOPPEMENT (nombre d'usagers différents inscrits, du 1er avril au 31 mars, excluant les usagers admis)",
+   "pdf_pages": [
+    3,
+    31
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Usagers «différents» desservis du 1er avril au 31 mars",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Milieu naturel (parents)",
+       "groupe": "Lieu de résidence des usagers (TED) inscrits le 31 mars (L.05)"
+      },
+      "10": {
+       "libelle": "Milieu naturel (autonome)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Ressources non institutionnelles (RNI)",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Admis dans un autre établissement",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Autres (préciser)",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.09 à L.13)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "(no page 5-17 ans",
+      "3": ": 402) 18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    }
+   ]
+  },
+  "4T": {
+   "titre": "USAGERS INSCRITS DÉFICIENCE INTELLECTUELLE ET TROUBLE ENVAHISSANT DU DÉVELOPPEMENT (nombre d'usagers différents inscrits , du 1er avril au 31 mars, excluant les usagers admis)",
+   "pdf_pages": [
+    10
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Usagers «différents» desservis au 1er avril au 31 mars",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Milieu naturel (parents)",
+       "groupe": "Lieu de résidence des usagers (DI et TED) inscrits le 31 mars (L.05)"
+      },
+      "10": {
+       "libelle": "Milieu naturel (autonome)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Ressources non institutionnelles (RNI)",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Admis dans un autre établissement",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Autres",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.09 à L.13)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    }
+   ]
+  },
+  "5A": {
+   "titre": "USAGERS RECEVANT DES SERVICES D'INTÉGRATION RÉSIDENTIELLE - DÉFICIENCE INTELLECTUELLE",
+   "pdf_pages": [
+    32
+   ],
+   "blocs": [
+    {
+     "titre": "(sous-centre d'activités 7041)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "Usagers recevant des services d'intégration résidentielle avec allocation pour assistance résidentielle continue (sous-centre d'activités 7051)",
+     "lignes": {
+      "8": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'année (L.10 - L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "5B": {
+   "titre": "USAGERS RECEVANT DES SERVICES D'INTÉGRATION RÉSIDENTIELLE - TROUBLE ENVAHISSANT DU DÉVELOPPEMENT",
+   "pdf_pages": [
+    33
+   ],
+   "blocs": [
+    {
+     "titre": "(sous-centre d'activités 7041)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "Usagers recevant des services d'intégration résidentielle avec allocation pour assistance résidentielle continue (sous-centre d'activités 7051)",
+     "lignes": {
+      "8": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'année (L.10 - L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "5T": {
+   "titre": "USAGERS RECEVANT DES SERVICES D'INTÉGRATION RÉSIDENTIELLE - DÉFICIENCE INTELLECTUELLE ET TROUBLE ENVAHISSANT DU DÉVELOPPEMENT",
+   "pdf_pages": [
+    11
+   ],
+   "blocs": [
+    {
+     "titre": "page : 50) (sous-centre d'activités 7041)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "Usagers recevant des services d'intégration résidentielle avec allocation pour assistance résidentielle continue (sous-centre d'activités 7051)",
+     "lignes": {
+      "8": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'année (L.10 - L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "6": {
+   "titre": "USAGERS INSCRITS AUX SERVICES D'ADAPTATION ET DE RÉADAPTATION EN CONTEXTE D'INTÉGRATION COMMUNAUTAIRE(SC/A 7001) DÉFICIENCE INTELLECTUELLE ET TROUBLE ENVAHISSANT DU DÉVELOPPEMENT",
+   "pdf_pages": [
+    12
+   ],
+   "blocs": [
+    {
+     "titre": "(sous-centre d'activités 7001)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "Services d'adaptation et de réadaptation en contexte d'intégration communautaire - Déficience intellectuelle (sous-centre d'activités 7001)",
+     "lignes": {
+      "8": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'année (L.10 - L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    },
+    {
+     "titre": "Services d'adaptation et de réadaptation en contexte d'intégration communautaire - Trouble envahissant du développement (sous-centre d'activités 7001)",
+     "lignes": {
+      "15": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Total (L.15 + L.16)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Usagers à la fin de l'année (L.17 - L.18)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "7A": {
+   "titre": "REGROUPEMENT DES ACTIVITÉS D'INTÉGRATION AU TRAVAIL USAGERS INSCRITS AUX SERVICES D'INTÉGRATION AU TRAVAIL DÉFICIENCE INTELLECTUELLE (SC/A 7011, 7024, 7025 ET 7031)",
+   "pdf_pages": [
+    34
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "Support des stages individuels (sous-centre d'activités 7024)",
+     "lignes": {
+      "8": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'année (L.10 - L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    },
+    {
+     "titre": "Support des plateaux de travail (sous-centre d'activités 7025)",
+     "lignes": {
+      "15": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Total (L.15 + L.16)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Usagers à la fin de l'année (L.17 - L.18)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    },
+    {
+     "titre": "Intégration à l'emploi (sous-centre d'activités 7031)",
+     "lignes": {
+      "22": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "Total (L.22 + L.23)",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "Usagers à la fin de l'année (L.24 - L.25)",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "Répartis : - Hommes",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "- Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "7B": {
+   "titre": "REGROUPEMENT DES ACTIVITÉS D'INTÉGRATION AU TRAVAIL USAGERS INSCRITS AUX SERVICES D'INTÉGRATION AU TRAVAIL TROUBLE ENVAHISSANT DU DÉVELOPPEMENT (SC/A 7011, 7024, 7025 ET 7031)",
+   "pdf_pages": [
+    35
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "Support des stages individuels (sous-centre d'activités 7024)",
+     "lignes": {
+      "8": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'année (L.10 - L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    },
+    {
+     "titre": "Support des plateaux de travail (sous-centre d'activités 7025)",
+     "lignes": {
+      "15": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Total (L.15 + L.16)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Usagers à la fin de l'année (L.17 - L.18)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    },
+    {
+     "titre": "Intégration à l'emploi (sous-centre d'activités 7031)",
+     "lignes": {
+      "22": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "Total (L.22 + L.23)",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "Usagers à la fin de l'année (L.24 - L.25)",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "Répartis : - Hommes",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "- Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "7T": {
+   "titre": "REGROUPEMENT DES ACTIVITÉS D'INTÉGRATION AU TRAVAIL USAGERS INSCRITS AUX SERVICES D'INTÉGRATION AU TRAVAIL DÉFICIENCE INTELLECTUELLE ET TROUBLE ENVAHISSANT DU DÉVELOPPEMENT (SC/A 7011, 7024, 7025 ET 7031)",
+   "pdf_pages": [
+    13
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "Support des stages individuels (sous-centre d'activités 7024)",
+     "lignes": {
+      "8": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'année (L.10 - L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    },
+    {
+     "titre": "Support des plateaux de travail (sous-centre d'activités 7025)",
+     "lignes": {
+      "15": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Total (L.15 + L.16)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Usagers à la fin de l'année (L.17 - L.18)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Répartis: -hommes",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    },
+    {
+     "titre": "Intégration à l'emploi (sous-centre d'activités 7031)",
+     "lignes": {
+      "22": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "Nouveaux usagers au début de l'année",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "Total (L.22 + L.23)",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "Usagers à la fin de l'année (L.24 - L.25)",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "Répartis : - Hommes",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "- Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "10": {
+   "titre": "CLIENTÈLE HISTORIQUE",
+   "pdf_pages": [
+    14
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "22 à 30 ans",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "31 à 40 ans",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "41 à 50 ans",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "51 à 60 ans",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "61 à 70 ans",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "71 à 80 ans",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "81 ans et plus",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Total (L.01 à L.07)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de clients par type de résidence RTF",
+      "2": "Nombre de clients par type de résidence RI",
+      "3": "Nombre de clients par type de résidence RAC",
+      "4": "Nombre de clients par type de résidence Admis dans une institution",
+      "5": "Total"
+     }
+    }
+   ]
+  },
+  "11": {
+   "titre": "DÉFICIENCE INTELLECTUELLE - TOUS Nombre de personnes Durée moyenne en jours Nombre de personnes Durée moyenne en jours",
+   "pdf_pages": [
+    15
+   ],
+   "blocs": [
+    {
+     "titre": "DÉFICIENCE INTELLECTUELLE - TOUS LES PROGRAMMES",
+     "lignes": {
+      "1": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "65 ans et plus",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Total (L.01 à L.06)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "(no page : 110) Usagers en liste d'attente au début de l'année (1er avril) Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    },
+    {
+     "titre": "TROUBLE ENVAHISSANT DU DÉVELOPPEMENT - TOUS LES PROGRAMMES",
+     "lignes": {
+      "8": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "65 ans et plus",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.08 à L.13)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    }
+   ]
+  },
+  "12": {
+   "titre": "USAGERS AVEC DÉFICIENCE INTELLECTUELLE EN LISTE D'ATTENTE",
+   "pdf_pages": [
+    16
+   ],
+   "blocs": [
+    {
+     "titre": "DI - Serv. d'intégration résidentielle",
+     "lignes": {
+      "1": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "65 ans et plus",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Total (L.01 à L.06)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    },
+    {
+     "titre": "DI - Serv. d'intégration communautaire",
+     "lignes": {
+      "8": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "65 ans et plus",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.08 à L.13)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    },
+    {
+     "titre": "DI - Serv. d'intégration au travail",
+     "lignes": {
+      "15": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "65 ans et plus",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Total (L.15 à L.20)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    },
+    {
+     "titre": "DI - Serv. d'adaptation et de réadaptation",
+     "lignes": {
+      "22": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "65 et plus",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "Total (L.22 à L.27)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    }
+   ]
+  },
+  "13": {
+   "titre": "USAGERS AVEC TROUBLE ENVAHISSANT DU DÉVELOPPEMENT EN LISTE D'ATTENTE",
+   "pdf_pages": [
+    17
+   ],
+   "blocs": [
+    {
+     "titre": "TED-Serv. d'intégration résidentielle",
+     "lignes": {
+      "1": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "65 ans et plus",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Total (L.01 à L.06)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    },
+    {
+     "titre": "TED-Serv. d'intégration communautaires",
+     "lignes": {
+      "8": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "65 ans et plus",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.08 à L.13)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    },
+    {
+     "titre": "TED-Serv. d'intégration au travail",
+     "lignes": {
+      "15": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "65 ans et plus",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Total (L.15 à L.20)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    },
+    {
+     "titre": "TED-Serv. d'adaptation et de réadaptation à la personne",
+     "lignes": {
+      "22": {
+       "libelle": "0-4 ans",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "5-17 ans",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "18-21 ans",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "22-44 ans",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "45-64 ans",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "65 ans et plus",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "Total (L.22 + L.27)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
+     }
+    }
+   ]
+  },
+  "14": {
+   "titre": "JOURS-PRÉSENCE ET USAGERS EN RESSOURCES NON INSTITUTIONNELLES (1ER AVRIL AU 31 MARS)",
+   "pdf_pages": [
+    18
+   ],
+   "blocs": [
+    {
+     "titre": "RESSOURCES ------------------ PROGRAMMES-SERVICES",
+     "lignes": {
+      "1": {
+       "libelle": "RTF-Familles d'accueil (s/a 5520) Déficience physique (5527)",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Déficience intellectuelle (5526)",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Trouble envahissant du développement (TED)(5526)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Jeunes en difficulté (5521)",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Dépendances (5525)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Santé mentale (5523)",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Total (L.01 à L.06)",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "RTF-Résidences d'accueil (c/a 5530) Perte d'autonomie liée au vieillissement (5534)",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Déficience physique (5537)",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Déficience intellectuelle (5536)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Trouble envahissant du développement (TED)(5536)",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Dépendances (5535)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Santé mentale (5533)",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Santé physique (5532)",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Total (L.08 à L.14)",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Ressources non institutionnelles autres que ressources de type familial (RTF) et ressources intermédiaires (RI) (c/a",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Déficience physique (5547)",
+       "groupe": "5540) Perte d'autonomie liée au vieillissement (5544)"
+      },
+      "18": {
+       "libelle": "Déficience intellectuelle (5546)",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Trouble envahissant du développement (TED)(5546)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Jeunes en difficulté (5541)",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Dépendances (5545)",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "Santé mentale (5543)",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "Santé physique (5542)",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "Total (L.16 à L.23)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "USAGERS Début d'année",
+      "2": "USAGERS Nouveaux durant l'année",
+      "3": "USAGERS Départs durant l'année",
+      "4": "USAGERS Fin d'année C.01+C.02-C.03",
+      "5": "Jours- présence Jours- présence",
+      "6": "Places reconnues au 31 mars Place reconnues au 31 mars",
+      "7": "Ressources reconnues au 31 mars Ressources reconnues au 31 mars"
+     }
+    }
+   ]
+  },
+  "15": {
+   "titre": "JOURS-PRÉSENCE ET USAGERS EN RESSOURCES NON INSTITUTIONNELLES (1er AVRIL AU 31 MARS)",
+   "pdf_pages": [
+    19
+   ],
+   "blocs": [
+    {
+     "titre": "RESSOURCES ---------------- PROGRAMMES- SERVICES",
+     "lignes": {
+      "1": {
+       "libelle": "Ressources intermédiaires (c/a 5510) Perte d'autonomie liée au vieillissement (5514)",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Déficience physique (5517)",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Déficience intellectuelle (5516)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Trouble envahissant du développement (TED) (5516)",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Jeunes en difficulté (5511)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Dépendances (5515)",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Santé mentale (5513)",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Santé physique (5512)",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Total (L.01 à L.08)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "USAGERS Début d'année",
+      "2": "USAGERS Nouveaux durant l'année",
+      "3": "USAGERS Départs durant l'année",
+      "4": "USAGERS Fin d'année C.01+C.02-C.03",
+      "5": "Jour présence Jours- présence",
+      "6": "Places reconnues au 31 mars Place reconnues au 31 mars",
+      "7": "Ressources reconnues au 31 mars Ressources reconnues au 31 mars"
+     }
+    },
+    {
+     "titre": "TYPE D'ORGANISATION EN RESSOURCES INTERMÉDIAIRES AU 31 MARS",
+     "lignes": {
+      "10": {
+       "libelle": "Appartement supervisé",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Maison de chambre",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Maison d'accueil",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Résidence de groupe",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Autres types",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Total (L.10 à L.14)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Usagers DI",
+      "2": "Usagers TED",
+      "3": "Autres usagers",
+      "4": "TOTAL"
+     }
+    }
+   ]
+  },
+  "21": {
+   "titre": "DISTRIBUTION DU PERSONNEL PAR TITRES D'EMPLOI (a) (Le 31 mars)",
+   "pdf_pages": [
+    20
+   ],
+   "blocs": [
+    {
+     "titre": "Nombre de postes affectés aux activités principales du CR 1. Personnel clinique",
+     "lignes": {
+      "1": {
+       "libelle": "Éducateurs /techniciens en éducation spécialisée",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Préposés aux bénéficiaires",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Auxiliaires aux services de santé et sociaux",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Infirmières et infirmières cliniciennes",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Moniteurs et instructeurs",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Technicien en assistance sociale",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Infirmières auxiliaires",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Responsables d'unités de vie",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Assistant en réadaptation",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Agents d'intégration",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Psychoéducateurs",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Psychologues",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Conseillers en enfance inadaptée",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Agents de relations humaines",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Ergothérapeutes",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Spécialistes en activités cliniques",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Orthophonistes-audiologistes",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Physiothérapeutes",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Travailleurs sociaux",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Autre personnel clinique",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Agent de planification, de programmation et de recherche",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "Total personnel clinique (L.01 à L.21)",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "Techniciens en administration",
+       "groupe": "2. Personnel de soutien administratif"
+      },
+      "24": {
+       "libelle": "Employés de bureau",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "Autre personnel de soutien administratif",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "Total personnel de soutien administratif (L.23 à L.25)",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "Métiers et services auxiliaires",
+       "groupe": "3. Personnel de soutien technique"
+      },
+      "28": {
+       "libelle": "Cadres supérieurs",
+       "groupe": "4. Personnel d'encadrement"
+      },
+      "29": {
+       "libelle": "Cadres intermédiaires",
+       "groupe": null
+      },
+      "30": {
+       "libelle": "Hors-cadres",
+       "groupe": null
+      },
+      "31": {
+       "libelle": "Total personnel d'encadrement (L.28 à L.30)",
+       "groupe": null
+      },
+      "32": {
+       "libelle": "Total (L.22 + L.26 + L.27 + L.31)",
+       "groupe": null
+      }
+     },
+     "colonnes": {}
+    }
+   ]
+  },
+  "22": {
+   "titre": "JOURS-PRÉSENCE SELON LA PROVENANCE RÉGIONALE DES USAGERS (TOUS LES USAGERS : DI, TED ET SANTÉ MENTALE) (1er avril au 31 mars)",
+   "pdf_pages": [
+    21
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "01",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "02",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "03",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "04",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "05",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "06",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "07",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "08",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "09",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "10",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "11",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "12",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "13",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "14",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "15",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "16",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "17",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "18",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Sous-total",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Hors-Québec",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Total",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Jours-présence en internat",
+      "2": "Jours-présence en foyers de groupe",
+      "3": "Total des jours-présence (C.01 et C.02)"
+     }
+    }
+   ]
+  },
+  "23": {
+   "titre": "DONNÉES REQUISES AUX FINS D'APPLICATION D'ENTENTES FÉDÉRALES-PROVINCIALES USAGERS DE 18 À 64 ANS RECEVANT DES SERVICES DES SOUS-CENTRES D'ACTIVITÉS 7024, 7025 ET 7031 DÉFICIENCE INTELLECTUELLE ET TROUBLE ENVAHISSANT DU DÉVELOPPEMENT",
+   "pdf_pages": [
+    22
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'exercice",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'exercice Motifs du départ A)Réussites: -Atteinte d'objectifs fixés dans le cadre d'un plan d'intervention",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "-Contrat, stage ou participation à une activité complété",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "-Interruption de la participation pour en entreprendre une nouvelle dans un programme mieux adapté à leurs besoins",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Interruption de la participation pour occuper un emploi",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Sous-total (L.04 à L.07)",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "B)Autres motifs valables (neutres)",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "C)Autres mofits (insuccès)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Total (L.08 à L.10)",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'exercice (L.03 - L.11)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "S-c/a 7024 Support des stages individuels",
+      "2": "S-c/a 7025 Support des plateaux de travail",
+      "3": "S-c/a 7031 Intégration à l'emploi"
+     }
+    }
+   ]
+  },
+  "24": {
+   "titre": "SANTÉ MENTALE - USAGERS ADMIS",
+   "pdf_pages": [
+    23
+   ],
+   "blocs": [
+    {
+     "titre": "Provenance des usagers admis et destinations des sorties",
+     "lignes": {
+      "2": {
+       "libelle": "Ventilation des lignes 03 et 12, colonne",
+       "groupe": "DONNÉES REQUISES POUR FINS D'APPLICATION D'ENTENTES FÉDÉRALES- PROVINCIALES"
+      },
+      "19": {
+       "libelle": "Domicile",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "CH",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "CHSLD",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "RTF ou RI",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "Autres",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "Total (L.19 à L.23)",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "Usagers de 5 à 15 ans",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "Usagers de 16 et 17 ans",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "Total (L.25 + L.26)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre Admissions",
+      "2": "Nombre Sorties"
+     }
+    },
+    {
+     "titre": "SANTÉ MENTALE-USAGERS ADMIS EN INSTALLATION DE 10 PLACES ET PLUS (1er avril au 31 mars) DESCRIPTION Nombre au début de l'année 01 Admissions durant l'année 02 Total (L.01 + L.02) 03 Sorties durant l'année 04 Décès 05 Total (L.04 + L.05) 06 Usagers à la fin de l'année (L.03 - L.06) 07 Répartis: -Hommes 08 -Femmes 09 SANTÉ MENTALE-USAGERS ADMIS EN INSTALLATION DE 9 PLACES ET MOINS (1er avril au 31 mars)",
+     "lignes": {
+      "10": {
+       "libelle": "Nombre au début de l'année",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Admission durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Total (L.10 + L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Sorties durant l'année",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Décès",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Total (L.13 + L.14)",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Usagers à la fin de l'année (L.12 - L.15)",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans (1) 0-4 ans",
+      "2": "5-17 ans (2) 5-17 ans",
+      "3": "18-21 ans (3) 18-21 ans",
+      "4": "22-44 ans (4) 22-44 ans",
+      "5": "45-64 ans (5) 45-64 ans",
+      "6": "65 ans et plus (6) 65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "25": {
+   "titre": "SANTÉ MENTALE - USAGERS INSCRITS ET USAGERS RECEVANT DE L'ASSISTANCE RÉSIDENTIELLE CONTINUE",
+   "pdf_pages": [
+    25
+   ],
+   "blocs": [
+    {
+     "titre": "SANTÉ MENTALE - USAGERS INSCRITS (nombre d'usagers différents inscrits, du 1er avril au 31 mars, excluant les usagers admis) (page 25) DESCRIPTION Usagers au début de l'année 01 Nouveaux usagers durant l'année 02 Total (L.01 + L.02) 03 Départs d'usagers durant l'année 04 Usagers à la fin de l'année (L.03-L.04) 05 Répartis: -Hommes 06 -Femmes 07 Lieu de résidence des usagers inscrits le 31 mars (L.07) Domicile 08 RTF ou RI 09 Autres 10 Total (L.08 à L.10) 11 SANTÉ MENTALE-USAGERS RECEVANT DE L'ASSISTANCE RÉSIDENTIELLE CONTINUE (s-c/a 7043 et 7053) (1er avril au 31 mars)",
+     "lignes": {
+      "2": {
+       "libelle": "Ventilation de la ligne 03, colonne",
+       "groupe": "DONNÉES REQUISES POUR FINS D'APPLICATIION D'ENTENTES FÉDÉRALES-PROVINCIALES"
+      },
+      "12": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.12 + L.13)",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Usagers à la fin de l'année (L.14 - L.15)",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "-Femmes",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Usagers de 5 à 15 ans",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Usagers de 16 à 17 ans",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Total (L.19 + L.20)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans (1) 0-4 ans",
+      "2": "5-17 ans (2) 5-17 ans",
+      "3": "18-21 ans (3) 18-21 ans",
+      "4": "22-44 ans (4) 22-44 ans",
+      "5": "45-64 ans (5) 45-64 ans",
+      "6": "65 ans et plus (6) 65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "26": {
+   "titre": "SANTÉ MENTALE - USAGERS PARTICIPANT AUX ACTIVITÉS DU PROGRAMME SOCIOPROFESSIONNEL",
+   "pdf_pages": [
+    26
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": "Atelier de travail (sous-centre d'activités 7013)"
+      },
+      "9": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'année (L.10 - L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Répartis : -Hommes",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "-Femmes",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": "Support des stages en milieu de travail (sous-centre d'activités 7023)"
+      },
+      "16": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Total (L.15 + L.16)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Usagers à la fin de l'année (L.17 - L.18)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "-Femmes",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": "Intégration à l'emploi (sous-centre d'activités 7033)"
+      },
+      "23": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "Total (L.22 + L.23)",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "Usagers à la fin de l'année (L.24 - L.25)",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    }
+   ]
+  },
+  "27": {
+   "titre": "SANTÉ MENTALE - USAGERS RECEVANT DES SERVICES D'ADAPTATION ET DE SOUTIEN À LA PERSONNE, À LA FAMILLE ET AUX PROCHES (s-c/a 7105)",
+   "pdf_pages": [
+    27
+   ],
+   "blocs": [
+    {
+     "titre": "",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "270) 45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    }
+   ]
+  },
+  "28": {
+   "titre": "SANTÉ MENTALE - USAGERS EN RESSOURCES NON INSTITUTIONNELLES",
+   "pdf_pages": [
+    28
+   ],
+   "blocs": [
+    {
+     "titre": "SANTÉ MENTALE - RÉPARTION DES USAGERS EN RESSOURCES INTERMÉDIAIRES (s-c/a 5513)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.01 + L.02)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Usagers à la fin de l'année (L.03 - L.04)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "Total"
+     }
+    },
+    {
+     "titre": "SANTÉ MENTALE - RÉPARTITION DES USAGERS EN RESSOURCES DE TYPE FAMILIAL (s-c/a 5523 et 5533)",
+     "lignes": {
+      "8": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Total (L.08 + L.09)",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Usagers à la fin de l'année (L.10 - L.11)",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    },
+    {
+     "titre": "SANTÉ MENTALE - RÉPARTITION DES USAGERS EN RESSOURCES NON INSTITUTIONNELLES AUTRES QUE RESSOURCES INTERMÉDIAIRES ET RESSOURCES DE TYPE FAMILIAL (s-c/a 5543)",
+     "lignes": {
+      "15": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "Nouveaux usagers durant l'année",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Total (L.15 + L.16)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Départs d'usagers durant l'année",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Usagers à la fin de l'année (L.17 - L.18)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Répartis: -Hommes",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "-Femmes",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0-4 ans",
+      "2": "5-17 ans",
+      "3": "18-21 ans",
+      "4": "22-44 ans",
+      "5": "45-64 ans",
+      "6": "65 ans et plus",
+      "7": "TOTAL"
+     }
+    }
+   ]
+  },
+  "29": {
+   "titre": "NOTES EXPLICATIVES",
+   "pdf_pages": [
+    4,
+    29
+   ],
+   "blocs": []
+  }
+ }
+}

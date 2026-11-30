@@ -1,0 +1,94 @@
+:root {
+  --encre: #1b1f24;
+  --doux: #5b6470;
+  --trait: #b9c0c8;
+  --fond: #eef1f4;
+  --feuille: #ffffff;
+  --bande: #dfe6ee;
+  --accent: #1f4e79;
+  --alerte: #fff4d6;
+  --alerte-trait: #e0b44c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--encre);
+  background: var(--fond);
+}
+.barre {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--accent); color: #fff;
+  padding: 10px 16px;
+  display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: end;
+}
+.barre h1 { font-size: 17px; margin: 0; flex: 1 1 100%; }
+.barre h1 small { font-weight: normal; opacity: .8; font-size: 13px; margin-left: 8px; }
+.choix { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.choix label { display: flex; flex-direction: column; font-size: 12px; gap: 2px; }
+.choix label[hidden] { display: none; }
+.choix select { font: inherit; font-size: 14px; padding: 3px 4px; max-width: 360px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+button {
+  font: inherit; font-size: 13px; cursor: pointer;
+  border: 1px solid #fff6; background: #ffffff1f; color: inherit;
+  padding: 4px 10px; border-radius: 4px;
+}
+button:hover { background: #ffffff38; }
+dialog button, .avis button { border-color: var(--trait); background: #f6f8fa; color: var(--encre); }
+
+main { padding: 16px; }
+.avis {
+  max-width: 1100px; margin: 0 auto 12px; padding: 8px 12px;
+  background: var(--alerte); border: 1px solid var(--alerte-trait); border-radius: 4px;
+}
+.feuille {
+  max-width: 1100px; margin: 0 auto; background: var(--feuille);
+  border: 1px solid var(--trait); padding: 20px 24px 28px;
+  box-shadow: 0 1px 3px #0001;
+}
+.entete {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 16px;
+  border: 1px solid var(--encre); padding: 8px 10px; margin-bottom: 14px; font-size: 13px;
+}
+.entete .code { text-align: right; font-weight: 600; white-space: nowrap; }
+.entete .etiq { color: var(--doux); }
+h2.titre-page {
+  font-size: 15px; text-align: center; text-transform: none; margin: 6px 0 16px;
+}
+.bloc { margin: 0 0 20px; overflow-x: auto; }
+.bloc h3 { font-size: 13px; margin: 0 0 4px; background: var(--bande); padding: 4px 6px; }
+table.form { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+table.form th, table.form td { border: 1px solid var(--trait); padding: 3px 6px; vertical-align: bottom; }
+table.form thead th { background: #f4f6f8; font-weight: 600; text-align: center; font-size: 11.5px; }
+table.form thead tr.nums th { font-weight: normal; color: var(--doux); }
+table.form td.lib { min-width: 220px; }
+table.form td.no, table.form th.no { width: 3em; text-align: center; color: var(--doux); font-variant-numeric: tabular-nums; }
+table.form td.v { text-align: right; font-variant-numeric: tabular-nums; min-width: 4.5em; white-space: nowrap; }
+table.form td.v.vide { color: #c3c8ce; }
+table.form td.v.corrige { background: #e8f1fb; cursor: help; }
+table.form td.v.ambigu { background: var(--alerte); text-align: center; }
+table.form tr.groupe td { background: #fafbfc; font-style: italic; }
+.hors h3 { background: var(--alerte); }
+.notes { font-size: 12px; color: var(--doux); border-top: 1px solid var(--trait); padding-top: 8px; margin-top: 16px; }
+.notes p { margin: 4px 0; }
+.pied { max-width: 1100px; margin: 0 auto; padding: 0 16px 24px; font-size: 12px; color: var(--doux); }
+dialog { max-width: 720px; width: calc(100% - 32px); border: 1px solid var(--trait); border-radius: 6px; }
+dialog pre { white-space: pre-wrap; background: #f6f8fa; padding: 8px; border-radius: 4px; font-size: 12.5px; }
+dialog h2 { font-size: 16px; margin-top: 0; }
+.aide { color: var(--doux); margin: 10px 0 4px; font-size: 12px; }
+.charge { color: var(--doux); text-align: center; padding: 40px; }
+
+@media (max-width: 640px) {
+  main { padding: 8px; }
+  .feuille { padding: 12px; }
+  .barre { position: static; }
+  .choix, .actions { width: 100%; }
+  .choix label { flex: 1 1 140px; min-width: 0; }
+  .choix select { width: 100%; max-width: 100%; }
+}
+@media print {
+  .barre, .pied, .avis { display: none; }
+  body { background: #fff; }
+  .feuille { border: 0; box-shadow: none; max-width: none; padding: 0; }
+}

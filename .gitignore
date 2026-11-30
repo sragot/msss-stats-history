@@ -1,0 +1,4 @@
+# Base générée par explorer/build_db.py (reproductible)
+explorer/*.sqlite
+__pycache__/
+explorer/validation/cache_ocr/

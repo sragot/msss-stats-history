@@ -1,0 +1,2290 @@
+{
+ "famille": "2023-2025",
+ "annees": [
+  "2023-2024",
+  "2024-2025"
+ ],
+ "note": "Rapports remplis 2023-2024 et 2024-2025.",
+ "alias": {},
+ "source": [
+  "AS485/2024-2025/AS-485_2024-2025_02_11045127.pdf",
+  "AS485/2023-2024/AS-485_23-24_02_11045127.pdf",
+  "AS485/2024-2025/AS-485_2024-2025_06_11045184.pdf"
+ ],
+ "pages": {
+  "1": {
+   "titre": "Places autorisées en installation et services externes pour la clientèle ayant une déficience intellectuelle et un trouble du",
+   "pdf_pages": [
+    6
+   ],
+   "blocs": [
+    {
+     "titre": "Places autorisées en spectre de l'autisme",
+     "lignes": {
+      "1": {
+       "libelle": "",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "",
+       "groupe": null
+      },
+      "29": {
+       "libelle": "",
+       "groupe": null
+      },
+      "30": {
+       "libelle": "",
+       "groupe": null
+      },
+      "31": {
+       "libelle": "",
+       "groupe": null
+      },
+      "32": {
+       "libelle": "",
+       "groupe": null
+      },
+      "33": {
+       "libelle": "",
+       "groupe": null
+      },
+      "34": {
+       "libelle": "",
+       "groupe": null
+      },
+      "35": {
+       "libelle": "",
+       "groupe": null
+      },
+      "36": {
+       "libelle": "",
+       "groupe": null
+      },
+      "37": {
+       "libelle": "",
+       "groupe": null
+      },
+      "38": {
+       "libelle": "",
+       "groupe": null
+      },
+      "39": {
+       "libelle": "",
+       "groupe": null
+      },
+      "40": {
+       "libelle": "",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "installation et services Code de l'installation (99999999)",
+      "2": "externes pour la clientèle ayant Nom de l'installation",
+      "3": "une déficience Places autorisées au permis Internat",
+      "4": "intellectuelle et un Places autorisées au permis Atelier de travail",
+      "5": "trouble du Places autorisées au permis Centre pour activités de jour"
+     }
+    },
+    {
+     "titre": "",
+     "lignes": {
+      "41": {
+       "libelle": "",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Personne habilitée à fournir les",
+      "2": "RENSEIGNEMENTS"
+     }
+    }
+   ]
+  },
+  "2": {
+   "titre": "Jours-présence et taux d'occupation en installation de la clientèle ayant une déficience intellectuelle ou un trouble du spectre de l'autisme",
+   "pdf_pages": [
+    7
+   ],
+   "blocs": [
+    {
+     "titre": "Jours-présence et taux",
+     "lignes": {
+      "1": {
+       "libelle": "",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "",
+       "groupe": null
+      },
+      "29": {
+       "libelle": "",
+       "groupe": null
+      },
+      "30": {
+       "libelle": "",
+       "groupe": null
+      },
+      "31": {
+       "libelle": "",
+       "groupe": null
+      },
+      "32": {
+       "libelle": "",
+       "groupe": null
+      },
+      "33": {
+       "libelle": "",
+       "groupe": null
+      },
+      "34": {
+       "libelle": "",
+       "groupe": null
+      },
+      "35": {
+       "libelle": "",
+       "groupe": null
+      },
+      "36": {
+       "libelle": "",
+       "groupe": null
+      },
+      "37": {
+       "libelle": "",
+       "groupe": null
+      },
+      "38": {
+       "libelle": "",
+       "groupe": null
+      },
+      "39": {
+       "libelle": "",
+       "groupe": null
+      },
+      "40": {
+       "libelle": "",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "d'occupation en installation Code de l'installation (99999999)",
+      "2": "de la clientèle ayant une Nom de l'installation",
+      "3": "déficience intellectuelle Jours- présence Internat",
+      "4": "ou un trouble Nombre de lits dressés (au 31 mars)",
+      "5": "du spectre de Taux d'occupation (C.3 / C.6 x 100)",
+      "6": "l'autisme Nombre potentiel maximal de jours- présence (C.4 x 366 )"
+     }
+    }
+   ]
+  },
+  "5": {
+   "titre": "Sommaire du mouvement des usagers admis en internat-DITSA par groupe d'âge",
+   "pdf_pages": [
+    8
+   ],
+   "blocs": [
+    {
+     "titre": "Usagers",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Admissions durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Sous-total (L.1 + L.2)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Décès",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Sous-total (L.4 + L.5)",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Usagers à la fin de l'année",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Classement des départs et des dècès durant l'année selon la durée du séjour (2) Total (L.3 - L.6)",
+     "lignes": {
+      "8": {
+       "libelle": "0 à 45 jours",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "46 à 90 jours",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "91 à 180 jours",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "181 à 365 jours",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "366 à 730 jours",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "731 jours et plus",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.8 à L.13)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "",
+     "lignes": {
+      "15": {
+       "libelle": "Durée moyenne de séjour des départs et des décès dans les internats",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre (3) de jours"
+     }
+    },
+    {
+     "titre": "Orientation au départ (3)",
+     "lignes": {
+      "16": {
+       "libelle": "Milieu de vie naturel",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Ressource intermédiaire (RI)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Ressource de type familial (RTF)",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Ressource résidentielle avec assistance résidentielle continue (RRAC)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Ressource résidentielle avec allocations pour assistance résidentielle continue (RRAAC)",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Autre RNI gérée par CR",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "RNI gérée par un autre établissement",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "Centre hospitalier",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "Hébergement en CHSLD",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "Internat",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "Foyer de groupe",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "Autre CR",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "Milieu résidentiel non identifié",
+       "groupe": null
+      },
+      "29": {
+       "libelle": "Autre",
+       "groupe": null
+      },
+      "30": {
+       "libelle": "Total (L.16 à L.29)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "Nombre de départs"
+     }
+    }
+   ]
+  },
+  "5-1": {
+   "titre": "Mouvement des usagers admis en internat-DI par groupe d'âge",
+   "pdf_pages": [
+    4,
+    9
+   ],
+   "blocs": [
+    {
+     "titre": "Mouvement des usagers admis en Code de l'établissement déclarant",
+     "lignes": {
+      "0": {
+       "libelle": "Format (99999999)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "internat-DI par",
+      "2": "groupe d'âge"
+     }
+    },
+    {
+     "titre": "Usagers",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Admissions durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Sous-total (L.1 + L.2)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Décès",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Usagers",
+     "lignes": {
+      "6": {
+       "libelle": "Sous-total (L.4 + L.5)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Sous-total (L.4 + L.5) 6",
+     "lignes": {
+      "7": {
+       "libelle": "Usagers à la fin de l'année",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "X 8A 2T 0",
+      "2": "0",
+      "3": "0",
+      "4": "0",
+      "5": "0",
+      "6": "0",
+      "7": "0",
+      "8": "0",
+      "9": "0"
+     }
+    }
+   ]
+  },
+  "5-2": {
+   "titre": "Mouvement des usagers admis en internat-TSA par groupe d'âge",
+   "pdf_pages": [
+    10
+   ],
+   "blocs": [
+    {
+     "titre": "Mouvement des usagers admis en Code de l'établissement déclarant",
+     "lignes": {
+      "0": {
+       "libelle": "Format (99999999)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "internat-TSA par",
+      "2": "groupe d'âge"
+     }
+    },
+    {
+     "titre": "Usagers",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers au début de l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Admissions durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Sous-total (L.1 + L.2)",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Décès",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Usagers",
+     "lignes": {
+      "6": {
+       "libelle": "Sous-total (L.4 + L.5)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Sous-total (L.4 + L.5) 6",
+     "lignes": {
+      "7": {
+       "libelle": "Usagers à la fin de l'année",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "X 9A 2T 0",
+      "2": "0",
+      "3": "0",
+      "4": "0",
+      "5": "0",
+      "6": "0",
+      "7": "0",
+      "8": "0",
+      "9": "0"
+     }
+    }
+   ]
+  },
+  "9": {
+   "titre": "Répartition des usagers desservis en externe par s-c/a (du 1er avril au 31 mars)",
+   "pdf_pages": [
+    11
+   ],
+   "blocs": [
+    {
+     "titre": "Répartition des usagers desservis en Services d'adaptation et de réadaptation à la personne-DITSA (s-c/a 8050)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers différents desservis durant l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Nombre total de HPS",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Services d'adaptation et de réadaptation à la personne-DI (s-c/a 8051)",
+     "lignes": {
+      "4": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Nombre total de HPS",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Services d'intervention comportementale intensive-TSA (s-c/a 8052)",
+     "lignes": {
+      "7": {
+       "libelle": "Enfants desservis durant l'année",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Nombres d'heures totales d'intervention comportementale intensive",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nombres de semaines totales d'intervention comportementale intensive",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "1 an",
+      "2": "2 ans",
+      "3": "3 ans",
+      "4": "4 ans",
+      "5": "5 ans",
+      "6": "Total (C.1 à C.5)"
+     }
+    },
+    {
+     "titre": "Services d'adaptation et de réadaptation à la personne-TSA (s-c/a 8053)",
+     "lignes": {
+      "11": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Nombre total de HPS",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "10": {
+   "titre": "Répartition des usagers desservis selon le lieu de résidence (au 31 mars)",
+   "pdf_pages": [
+    12
+   ],
+   "blocs": [
+    {
+     "titre": "Répartition des usagers desservis Lieu de résidence des usagers DITSA desservis",
+     "lignes": {
+      "1": {
+       "libelle": "Milieu naturel (parents)",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Milieu naturel (autonome)",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Ressources non institutionnelles (RNI) gérée par un autre établissement",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "Autres RNI gérée par le CR",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Ressource résidentielle avec assistance résidentielle continue (RRAC)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Ressource résidentielle avec allocations pour assistance résidentielle continue (RRAAC)",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Admis dans un autre établissement",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Ressource intermédiaire (RI)",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Ressource de type familial (RTF)",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "Internat",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Foyer de groupe",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Autres - Préciser",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Total (L.1 à L.12)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "11": {
+   "titre": "Usagers recevant des services de l'assistance résidentielle en DITSA par s-c/a (du 1er avril au 31 mars)",
+   "pdf_pages": [
+    13
+   ],
+   "blocs": [
+    {
+     "titre": "Usagers recevant des services de l'assistance Ressources résidentielles - Assistance résidentielle continue-DI (s-c/a 7041)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Nombre de jours-présence",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Ressources résidentielles - Assistance résidentielle continue-TSA (s-c/a 7041)",
+     "lignes": {
+      "4": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Nombre de jours-présence",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Ressources résidentielles avec allocations pour assistance résidentielle continue-DI (s-c/a 7051)",
+     "lignes": {
+      "7": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nombre de jours-présence",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "allocations pour assistance résidentielle continue-TSA Ressources résidentielles avec (s-c/a 7051)",
+     "lignes": {
+      "10": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "Nombre de jours-présence",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Ressources résidentielles - Assistance résidentielle",
+     "lignes": {
+      "13": {
+       "libelle": "continue-DITSA (s-c/a 7041) Usagers desservis durant l'année (L.1 + L.4)",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Départs durant l'année (L.2 + L.5)",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Nbre de jours-présence (L.3 + L.6)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "allocations pour assistance résidentielle continue-DITSA",
+     "lignes": {
+      "16": {
+       "libelle": "Ressources résidentielles avec (s-c/a 7051) Usagers desservis durant l'année (L.7 + L.10)",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Départs durant l'année (L.8 + L.11)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Nbre de jours-présence (L.9 + L.12)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "12": {
+   "titre": "Usagers inscrits aux services d'adaptation et de réadaptation en contexte d'intégration communautaire - DITSA (s-c/a 7001)",
+   "pdf_pages": [
+    14
+   ],
+   "blocs": [
+    {
+     "titre": "Usagers inscrits aux services d'adaptation (du 1 er avril au 31 mars) Déficience intellectuelle",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers différents desservis durant l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "- DITSA 22 à 44 ans",
+      "6": "(s-c/a 7001) 45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Trouble du spectre de l'autisme",
+     "lignes": {
+      "4": {
+       "libelle": "Usagers différents desservis durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Total – DITSA",
+     "lignes": {
+      "7": {
+       "libelle": "Usagers différents desservis durant l'année (L.1 + L.4)",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Départs durant l'année (L.2 + L.5)",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nombre de présences (L.3 + L.6)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "13": {
+   "titre": "Sommaire des usagers inscrits aux services d'intégration au travail en DITSA (du 1er avril au 31 mars)",
+   "pdf_pages": [
+    15
+   ],
+   "blocs": [
+    {
+     "titre": "Sommaire des usagers inscrits aux Atelier de travail - DITSA (s-c/a 7011)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "(1) mars) 22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Support des stages individuels - DITSA (s- c/a 7024)",
+     "lignes": {
+      "4": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Support des plateaux de travail - DITSA (s- c/a 7025)",
+     "lignes": {
+      "7": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Intégration à l'emploi - DITSA (s-c/a 7031)",
+     "lignes": {
+      "10": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "13-1": {
+   "titre": "Usagers inscrits aux services d'intégration au travail en DI (du 1er avril au 31 mars)",
+   "pdf_pages": [
+    16
+   ],
+   "blocs": [
+    {
+     "titre": "Usagers inscrits aux services d'intégration Atelier de travail - DI (s-c/a 7011)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Support des stages individuels - DI (s-c/a 7024)",
+     "lignes": {
+      "4": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Support des plateaux de travail - DI (s-c/a 7025)",
+     "lignes": {
+      "7": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Intégration à l'emploi - DI (s-c/a 7031)",
+     "lignes": {
+      "10": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "13-2": {
+   "titre": "Usagers inscrits aux services d'intégration au travail en TSA (du 1er avril au 31 mars)",
+   "pdf_pages": [
+    17
+   ],
+   "blocs": [
+    {
+     "titre": "Usagers inscrits aux services d'intégration Atelier de travail - TSA (s-c/a 7011)",
+     "lignes": {
+      "1": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Support des stages - TSA individuels (s-c/a 7024)",
+     "lignes": {
+      "4": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Support des plateaux de travail - TSA (s-c/a 7025)",
+     "lignes": {
+      "7": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Nombre de présences",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Intégration à l'emploi - TSA (s-c/a 7031)",
+     "lignes": {
+      "10": {
+       "libelle": "Usagers desservis durant l'année",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "Départs durant l'année",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "14": {
+   "titre": "Répartition des usagers ayant des services d'intégration au travail selon la provenance régionale et le s-c/a",
+   "pdf_pages": [
+    18
+   ],
+   "blocs": [
+    {
+     "titre": "Répartition des usagers ayant Région socio-sanitaire de provenance",
+     "lignes": {
+      "1": {
+       "libelle": "01 – Bas-Saint-Laurent",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "02 – Saguenay-Lac-Saint-Jean",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "03 – Capitale-Nationale",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "04 – Mauricie et Centre-du-Québec",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "05 – Estrie",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "06 – Montréal",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "07 – Outaouais",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "08 – Abitibi-Témiscamingue",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "09 – Côte-Nord",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "10 – Nord-du-Québec",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "11 – Gaspésie-Îles-de-la-Madeleine",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "12 – Chaudières-Appalaches",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "13 – Laval",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "14 – Lanaudière",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "15 – Laurentides",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "16 – Montérégie",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "17 – Nunavik",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "18 – Terres-Cries-de-la-Baie-James",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Sous-total (L.1 à L.18)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Hors Québec",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Total (L.19 + L.20)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "des services Services d'adaptation et de réadaptation en contexte d'intégration communautaire- DITSA (s-c/a 7001) Nombre d'usagers",
+      "2": "d'intégration au Services d'adaptation et de réadaptation en contexte d'intégration communautaire- DITSA (s-c/a 7001) Nombre de présences",
+      "3": "travail selon la Atelier de travail- DITSA (s-c/a 7011) Nombre d'usagers",
+      "4": "provenance régionale Atelier de travail- DITSA (s-c/a 7011) Nombre de présences",
+      "5": "et le s-c/a Support des stages individuels- DITSA (s-c/a 7024) Nombre d'usagers",
+      "6": "Support des stages individuels- DITSA (s-c/a 7024) Nombre de présences",
+      "7": "Support des plateaux de travail- DITSA (s-c/a 7025) Nombre d'usagers",
+      "8": "Support des plateaux de travail- DITSA (s-c/a 7025) Nombre de présences",
+      "9": "Intégration à l'emploi- DITSA (s-c/a 7031) Nombre d'usagers"
+     }
+    }
+   ]
+  },
+  "15": {
+   "titre": "Répartition des demandes de services en adaptation/réadaptation à la personne selon la provenance régionale et le s-c/a",
+   "pdf_pages": [
+    19
+   ],
+   "blocs": [
+    {
+     "titre": "Répartition des demandes de services Région socio-sanitaire de provenance",
+     "lignes": {
+      "1": {
+       "libelle": "01 – Bas-Saint-Laurent",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "02 – Saguenay-Lac-Saint-Jean",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "03 – Capitale-Nationale",
+       "groupe": null
+      },
+      "4": {
+       "libelle": "04 – Mauricie et Centre-du-Québec",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "05 – Estrie",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "06 – Montréal",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "07 – Outaouais",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "08 – Abitibi-Témiscamingue",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "09 – Côte-Nord",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "10 – Nord-du-Québec",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "11 – Gaspésie-Îles-de-la-Madeleine",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "12 – Chaudières-Appalaches",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "13 – Laval",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "14 – Lanaudière",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "15 – Laurentides",
+       "groupe": null
+      },
+      "16": {
+       "libelle": "16 – Montérégie",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "17 – Nunavik",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "18 – Terres-Cries-de-la-Baie-James",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Sous-total (L.1 à L.18)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Hors Québec",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Total (L.19 + L.20)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "en Services d'adaptation et de réadaptation à la personne DI (s-c/a 8051) Nombre d'usagers",
+      "2": "adaptation/réadaptation Services d'adaptation et de réadaptation à la personne DI (s-c/a 8051) Nombre de HPS",
+      "3": "à la personne Services d'intervention comportementale intensive TSA (s-c/a 8052) Nombre d'usagers",
+      "4": "selon la provenance Services d'intervention comportementale intensive TSA (s-c/a 8052) Nombre de HPS",
+      "5": "régionale Services d'adaptation et de réadaptation à la personne TSA (s-c/a 8053) Nombre d'usagers",
+      "6": "et le s-c/a Services d'adaptation et de réadaptation à la personne TSA (s-c/a 8053) Nombre de HPS"
+     }
+    }
+   ]
+  },
+  "16": {
+   "titre": "Répartition des demandes de services",
+   "pdf_pages": [
+    20
+   ],
+   "blocs": [
+    {
+     "titre": "Répartition des demandes de services Par type de déficience Reçues",
+     "lignes": {
+      "1": {
+       "libelle": "– Déficience intellectuelle (DI)",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "– Trouble du spectre de l'autisme (TSA)",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.1 + L.2)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Reçues dont les services ont débutés",
+     "lignes": {
+      "4": {
+       "libelle": "– Déficience intellectuelle (DI)",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "– Trouble du spectre de l'autisme (TSA)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Total (L.4 + L.5)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Fermées",
+     "lignes": {
+      "7": {
+       "libelle": "– Déficience intellectuelle (DI)",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "– Trouble du spectre de l'autisme (TSA)",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Total (L.7 + L.8)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "17": {
+   "titre": "Nombre d'usagers différents en attente d'un premier service du CRDITSA pour les programmes (au 31 mars)",
+   "pdf_pages": [
+    21
+   ],
+   "blocs": [
+    {
+     "titre": "Nombre d'usagers différents Déficience intellectuelle (DI)",
+     "lignes": {
+      "1": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Trouble du spectre de l'autisme (TSA)",
+     "lignes": {
+      "4": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Total (L.1 + L.4)",
+       "groupe": "Nombre de personnes"
+      },
+      "8": {
+       "libelle": "Délai moyen – Total",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "Délai médian – Total",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "18": {
+   "titre": "Nombre d'usagers en attente d'un service avec une DI (au 31 mars)",
+   "pdf_pages": [
+    22
+   ],
+   "blocs": [
+    {
+     "titre": "Nombre d'usagers en attente réadaptation en contexte d’intégration communautaire Services d’adaptation et de (s-c/a 7001)",
+     "lignes": {
+      "1": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Service d’intégration au travail (s-c/a 7011, 7024, 7025 et 7031)",
+     "lignes": {
+      "4": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Services d’intégration résidentielle (s-c/a 5516, 5526, 5536, 5546, 6945, 7041 et 7051)",
+     "lignes": {
+      "7": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Services d’adaptation et de réadaptation à la personne (s-c/a 8051)",
+     "lignes": {
+      "10": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Total (L.1 + L.4 + L.7 + L.10)",
+       "groupe": "Nombre de personnes"
+      },
+      "14": {
+       "libelle": "Délai moyen – Total",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Délai médian – Total",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "19": {
+   "titre": "Nombre d'usagers en attente d'un service avec un TSA (au 31 mars)",
+   "pdf_pages": [
+    23
+   ],
+   "blocs": [
+    {
+     "titre": "Nombre d'usagers en attente réadaptation en contexte d’intégration communautaire Services d’adaptation et de (s-c/a 7001)",
+     "lignes": {
+      "1": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Service d’intégration au travail (s-c/a 7011, 7024, 7025 et 7031)",
+     "lignes": {
+      "4": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Services d’intégration résidentielle (s-c/a 5516, 5526, 5536, 5546, 6945, 7041 et 7051)",
+     "lignes": {
+      "7": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Services d’adaptation et de réadaptation à la personne (s-c/a 8052 et 8053)",
+     "lignes": {
+      "10": {
+       "libelle": "– Nombre de personnes",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "– Délai moyen",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "– Délai médian",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "Total (L.1 + L.4 + L.7 + L.10)",
+       "groupe": "Nombre de personnes"
+      },
+      "14": {
+       "libelle": "Délai moyen – Total",
+       "groupe": null
+      },
+      "15": {
+       "libelle": "Délai médian – Total",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    }
+   ]
+  },
+  "23": {
+   "titre": "Répartition des usagers différents desservis par groupe d'âge et par déficience pour tous les centres d'activités",
+   "pdf_pages": [
+    24
+   ],
+   "blocs": [
+    {
+     "titre": "Répartition des usagers différents (du 1 er avril au 31 mars) Déficience (1)",
+     "lignes": {
+      "1": {
+       "libelle": "Déficience intellectuelle",
+       "groupe": null
+      },
+      "2": {
+       "libelle": "Trouble du spectre de l'autisme",
+       "groupe": null
+      },
+      "3": {
+       "libelle": "Total (L.1 + L.2)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     }
+    },
+    {
+     "titre": "Type de résidence (2) CLIENTÈLE HISTORIQUE",
+     "lignes": {
+      "4": {
+       "libelle": "Ressource de type familial (RTF)",
+       "groupe": null
+      },
+      "5": {
+       "libelle": "Ressource intermédiaire (RI)",
+       "groupe": null
+      },
+      "6": {
+       "libelle": "Ressource avec assistance continue (RAC)",
+       "groupe": null
+      },
+      "7": {
+       "libelle": "Admis dans une institution",
+       "groupe": null
+      },
+      "8": {
+       "libelle": "Total (L.4 à L.7)",
+       "groupe": null
+      }
+     },
+     "colonnes": {
+      "1": "22 à 30 ans",
+      "2": "31 à 40 ans",
+      "3": "41 à 50 ans",
+      "4": "51 à 60 ans",
+      "5": "61 à 70 ans",
+      "6": "71 à 80 ans",
+      "7": "81 ans et plus",
+      "8": "Total (C.1 à C.7)"
+     }
+    }
+   ]
+  }
+ }
+}
