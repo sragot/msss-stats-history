@@ -33,7 +33,7 @@ Lecture : *Cellules en double* = même établissement, installation, page, ligne
 
 En 2011-2012 et 2012-2013, les doublons sont sur la page 1 (liste des installations : plusieurs installations sur la même ligne).
 
-En 2023-2024, le CSV publié a perdu les numéros de ligne de certaines sections. Exemple, CISSS du Bas-Saint-Laurent, page 9, colonne 1 : le CSV donne trois valeurs pour la ligne 1 (78, 85, 153), alors que le PDF rempli les place aux lignes 11 (TSA), 4 (DI) et 1 (DITSA). Les additionner serait faux, et l'ordre du fichier ne permet pas de les reclasser. Ces cellules devront être reprises des PDF remplis de 2023-2024, qui sont lisibles.
+En 2023-2024, le CSV publié a perdu les numéros de ligne de certaines sections. Exemple, CISSS du Bas-Saint-Laurent, page 9, colonne 1 : le CSV donne trois valeurs pour la ligne 1 (78, 85, 153), alors que le PDF rempli les place aux lignes 11 (TSA), 4 (DI) et 1 (DITSA). En fait, chaque ligne d'un groupe reçoit les valeurs de toutes les lignes du groupe, et les pages 14 et 15 sont croisées entre elles. Ces pages (9, 11, 13, 13-1, 13-2, 14, 15) sont reprises des PDF remplis par `recuperer_2023_2024.py` (fichier `corrections/2023-2024_pdf.csv`, table `corrections`) : pour chaque établissement et colonne, les valeurs lues dans le PDF sont exactement celles du CSV, seule leur ligne change.
 
 ## Pages présentes par exercice
 

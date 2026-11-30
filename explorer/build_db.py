@@ -79,12 +79,51 @@ CREATE INDEX idx_valeurs_etab ON valeurs (annee, no_etab);
 -- Une valeur par cellule et par établissement. Une cellule présente plusieurs fois
 -- (installations ou doublons) est additionnée, sauf quand ces doublons sont ambigus :
 -- alors valeur = NULL et ambigu = 1 (voir le rapport de contrôle).
+-- Les pages reprises des PDF (table corrections) remplacent celles du CSV pour l'établissement.
+CREATE TABLE corrections (
+    annee        TEXT NOT NULL,
+    no_etab      TEXT NOT NULL,
+    page_code    TEXT NOT NULL,
+    ligne        INTEGER NOT NULL,
+    colonne      INTEGER NOT NULL,
+    valeur       REAL,
+    source       TEXT NOT NULL,         -- PDF d'où vient la valeur
+    PRIMARY KEY (annee, no_etab, page_code, ligne, colonne)
+);
+
+-- Corrections ponctuelles de valeurs publiées (voir corrections/valeurs.csv).
+CREATE TABLE corrections_cellules (
+    annee        TEXT NOT NULL,
+    no_etab      TEXT NOT NULL,
+    page_code    TEXT NOT NULL,
+    ligne        INTEGER NOT NULL,
+    colonne      INTEGER NOT NULL,
+    valeur       REAL NOT NULL,
+    valeur_publiee REAL,
+    note         TEXT NOT NULL,
+    PRIMARY KEY (annee, no_etab, page_code, ligne, colonne)
+);
+
 CREATE VIEW cellules AS
+SELECT b.annee, b.no_etab, b.page_code, b.ligne, b.colonne,
+       COALESCE(k.valeur, b.valeur) AS valeur, b.ambigu, b.nb_lignes_source,
+       CASE WHEN k.valeur IS NULL THEN b.source ELSE 'correction' END AS source,
+       k.note AS note
+FROM cellules_brutes b
+LEFT JOIN corrections_cellules k USING (annee, no_etab, page_code, ligne, colonne);
+
+CREATE VIEW cellules_brutes AS
 SELECT annee, no_etab, page_code, ligne, colonne,
        CASE WHEN MAX(rang) > 1 THEN NULL ELSE SUM(valeur) END AS valeur,
        MAX(rang) > 1 AS ambigu,
-       COUNT(*) AS nb_lignes_source
-FROM valeurs GROUP BY annee, no_etab, page_code, ligne, colonne;
+       COUNT(*) AS nb_lignes_source,
+       'csv' AS source
+FROM valeurs v
+WHERE NOT EXISTS (SELECT 1 FROM corrections c
+                  WHERE c.annee = v.annee AND c.no_etab = v.no_etab AND c.page_code = v.page_code)
+GROUP BY annee, no_etab, page_code, ligne, colonne
+UNION ALL
+SELECT annee, no_etab, page_code, ligne, colonne, valeur, 0, 1, 'pdf' FROM corrections;
 
 -- Totaux par région (RSS) et pour tout le Québec.
 CREATE VIEW cellules_region AS
@@ -253,6 +292,7 @@ def build(out: Path) -> dict:
     con.executescript(SCHEMA)
 
     stats = {}
+    stats_corr = {}
     seen_names = defaultdict(dict)       # no_etab -> {annee: nom}
     etab_rss = {}
     etab_years = defaultdict(set)
@@ -334,6 +374,24 @@ def build(out: Path) -> dict:
         con.executemany("INSERT INTO noms_etablissements VALUES (?,?,?)",
                         [(e, a, n) for a, n in sorted(names.items())])
 
+    # corrections ponctuelles de valeurs
+    fv = ROOT / "explorer" / "corrections" / "valeurs.csv"
+    if fv.exists():
+        with open(fv, encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh, delimiter=";"))
+        con.executemany("INSERT INTO corrections_cellules VALUES (?,?,?,?,?,?,?,?)",
+                        [(r["exercice"], r["no_etab"], r["page"], int(r["ligne"]), int(r["colonne"]),
+                          float(r["valeur"]), float(r["valeur_publiee"]) if r["valeur_publiee"] else None,
+                          r["note"]) for r in rows])
+        stats_corr[fv.name] = len(rows)
+    # pages reprises des PDF (voir recuperer_2023_2024.py)
+    for f in sorted((ROOT / "explorer" / "corrections").glob("*_pdf.csv")):
+        with open(f, encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh, delimiter=";"))
+        con.executemany("INSERT INTO corrections VALUES (?,?,?,?,?,?,?)",
+                        [(r["exercice"], r["no_etab"], r["page"], int(r["ligne"]), int(r["colonne"]),
+                          float(r["valeur"]), r["pdf"]) for r in rows])
+        stats_corr[f.name] = len(rows)
     con.commit()
     stats["_etabs"] = [dict(zip(("no_etab", "nom", "rss", "type", "successeur", "lien_note",
                                   "premiere_annee", "derniere_annee"), row))
@@ -399,8 +457,11 @@ def write_report(stats: dict, path: Path, db_name: str):
     L.append("En 2023-2024, le CSV publié a perdu les numéros de ligne de certaines sections. Exemple, "
              "CISSS du Bas-Saint-Laurent, page 9, colonne 1 : le CSV donne trois valeurs pour la ligne 1 "
              "(78, 85, 153), alors que le PDF rempli les place aux lignes 11 (TSA), 4 (DI) et 1 (DITSA). "
-             "Les additionner serait faux, et l'ordre du fichier ne permet pas de les reclasser. Ces "
-             "cellules devront être reprises des PDF remplis de 2023-2024, qui sont lisibles.\n")
+             "En fait, chaque ligne d'un groupe reçoit les valeurs de toutes les lignes du groupe, et les "
+             "pages 14 et 15 sont croisées entre elles. Ces pages (9, 11, 13, 13-1, 13-2, 14, 15) sont "
+             "reprises des PDF remplis par `recuperer_2023_2024.py` (fichier `corrections/2023-2024_pdf.csv`, "
+             "table `corrections`) : pour chaque établissement et colonne, les valeurs lues dans le PDF sont "
+             "exactement celles du CSV, seule leur ligne change.\n")
 
     L.append("## Pages présentes par exercice\n")
     L.append("| Exercice | Pages |")

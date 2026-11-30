@@ -30,7 +30,8 @@ function charger(src) {
 async function donnees(annee) {
   const fam = META.annees[annee].famille;
   await Promise.all([charger(`data/${annee}.js`), charger(`data/gabarits/${fam}.js`)]);
-  return { cellules: window.AS485["annee:" + annee].cellules, gabarit: window.AS485["gabarit:" + fam] };
+  const d = window.AS485["annee:" + annee];
+  return { cellules: d.cellules, corrections: d.corrections || {}, gabarit: window.AS485["gabarit:" + fam] };
 }
 
 /* ---------- utilitaires ---------- */
@@ -74,9 +75,10 @@ function etabsDeLaPortee(cellules) {
   return tous;
 }
 /* Renvoie { page: { "ligne.col": {v, ambigu, n} } } */
-function agreger(cellules, etabs) {
+function agreger(cellules, etabs, corrections) {
   const out = {};
   for (const no of etabs) {
+    const corr = (corrections || {})[no] || {};
     for (const [page, cs] of Object.entries(cellules[no])) {
       const dest = (out[page] = out[page] || {});
       for (const [k, v] of Object.entries(cs)) {
@@ -84,6 +86,8 @@ function agreger(cellules, etabs) {
         c.n++;
         if (v === null) c.ambigu = true;
         else c.v += v;
+        const k2 = corr[`${page}:${k}`];
+        if (k2) (c.corrections = c.corrections || []).push(k2);
       }
     }
   }
@@ -146,6 +150,10 @@ function colonnesDuBloc(bloc, cells) {
 function valeurHTML(c) {
   if (!c) return `<td class="v vide"></td>`;
   if (c.ambigu) return `<td class="v ambigu" title="Valeur ambiguë dans le CSV source (lignes fusionnées)">?</td>`;
+  if (c.corrections) {
+    const t = c.corrections.map((k) => `${k.note} Valeur publiée : ${NF.format(k.publiee)}.`).join(" ");
+    return `<td class="v corrige" title="${esc(t)}">${NF.format(c.v)}*</td>`;
+  }
   return `<td class="v">${NF.format(c.v)}</td>`;
 }
 
@@ -217,6 +225,12 @@ function rendre() {
     h += `</tbody></table></section>`;
   }
   const notes = [];
+  const corr = Object.values(cells).filter((c) => c.corrections).flatMap((c) => c.corrections);
+  if (corr.length)
+    notes.push("* Valeur corrigée : " + corr.map((k) => `${esc(k.note)} Valeur publiée : ${NF.format(k.publiee)}.`).join(" "));
+  if ((ann.pages_pdf || []).includes(etat.page))
+    notes.push("Valeurs de cette page lues dans les rapports PDF de chaque établissement : le CSV publié pour " +
+      "cet exercice a perdu les numéros de ligne de cette page.");
   if (ann.zeros_omis) notes.push("Le fichier de cet exercice omet les zéros : une case vide vaut 0.");
   if (Object.values(cells).some((c) => c.ambigu))
     notes.push("« ? » : dans le CSV publié de cet exercice, plusieurs valeurs portent le même numéro de ligne et de " +
@@ -262,7 +276,7 @@ async function actualiser(pousser = true) {
   $("feuille").innerHTML = `<p class="charge">Chargement…</p>`;
   const d = await donnees(etat.annee);
   const etabs = etabsDeLaPortee(d.cellules);
-  courant = { ...d, etabs, agrege: agreger(d.cellules, etabs) };
+  courant = { ...d, etabs, agrege: agreger(d.cellules, etabs, d.corrections) };
   const g = d.gabarit;
   const alias = g.alias || {};
   const cibles = new Set(Object.values(alias));
@@ -302,7 +316,10 @@ function lignesExport(pages) {
           const cell = cells[`${l.no}.${c}`];
           let v = "", rem = "";
           if (cell && cell.ambigu) rem = "ambigu";
-          else if (cell) v = String(cell.v).replace(".", ",");
+          else if (cell) {
+            v = String(cell.v).replace(".", ",");
+            if (cell.corrections) rem = "corrigé : " + cell.corrections.map((k) => `${k.note} Valeur publiée : ${k.publiee}`).join(" ");
+          }
           else if (ann.zeros_omis) rem = "absent (zéro omis)";
           else continue;
           out.push([etat.annee, etat.portee, etat.portee === "quebec" ? "" : etat.id, nomEntite(), p, s.titre,

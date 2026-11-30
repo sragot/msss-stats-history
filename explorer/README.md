@@ -56,3 +56,15 @@ Exporte la base et les gabarits dans `explorer/site/data/` (fichiers `.js`, envi
 - Toute la vue est dans l'URL (`?annee=2024-2025&portee=etab&id=11045127&page=9`), d'où « Copier le lien ».
 - Export CSV (séparateur `;`, UTF-8) de la page ou de toutes les pages de la vue, avec libellés.
 - « Citer » : référence APA et BibTeX avec le lien stable.
+
+## Validation
+
+```
+python3 explorer/recuperer_2023_2024.py   # pages 2023-2024 reprises des PDF -> corrections/2023-2024_pdf.csv
+python3 explorer/build_db.py
+python3 explorer/valider.py               # -> validation/RAPPORT.md (Stats.xlsx, PDF, valeurs aberrantes)
+python3 explorer/verifier_visualiseur.py  # échantillon aléatoire affiché dans le visualiseur (Node + Playwright)
+```
+
+- `valeurs_pdf.py` lit les valeurs des rapports PDF remplis (texte avec pdfplumber ; OCR Tesseract pour les PDF numérisés de 2022-2023, mis en cache dans `validation/cache_ocr/`, non versionné).
+- `corrections/` : `2023-2024_pdf.csv` remplace, par établissement, les pages 9, 11, 13 à 15 du CSV 2023-2024 (lignes croisées dans le CSV publié) ; `valeurs.csv` contient les corrections ponctuelles (avec la valeur publiée et une note), signalées par « * » dans le visualiseur. La table `valeurs` garde toujours le CSV tel que publié ; la vue `cellules_brutes` donne les valeurs avant corrections ponctuelles.

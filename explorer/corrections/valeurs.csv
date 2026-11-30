@@ -1,0 +1,3 @@
+exercice;no_etab;page;ligne;colonne;valeur;valeur_publiee;note
+2021-2022;11045317;17;2;9;601;4808;Correction de Samuel (Stats.xlsx) : la colonne Total additionne les délais moyens des 8 groupes d'âge (601 = 4 808 ÷ 8).
+2021-2022;11045317;17;3;9;521;3304;Correction de Samuel (Stats.xlsx) : la colonne Total additionne les délais médians (521 = médiane des 8 groupes d'âge).

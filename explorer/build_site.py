@@ -68,11 +68,19 @@ def main():
         for no, page, ligne, col, val, amb in con.execute(
                 "SELECT no_etab, page_code, ligne, colonne, valeur, ambigu FROM cellules WHERE annee=?", (annee,)):
             cells[no][page][f"{ligne}.{col}"] = None if amb else num(val)
-        (data / f"{annee}.js").write_text(js("annee:" + annee, {"annee": annee, "cellules": cells}),
+        corr = defaultdict(dict)
+        for no, page, ligne, col, pub, note in con.execute(
+                "SELECT no_etab, page_code, ligne, colonne, valeur_publiee, note FROM corrections_cellules "
+                "WHERE annee=?", (annee,)):
+            corr[no][f"{page}:{ligne}.{col}"] = {"publiee": num(pub), "note": note}
+        (data / f"{annee}.js").write_text(js("annee:" + annee, {"annee": annee, "cellules": cells,
+                                                                "corrections": corr}),
                                           encoding="utf-8")
         par_annee[annee] = {"famille": famille_de.get(annee), "source": sources[annee],
                             "etablissements": {no: noms[annee].get(no, etabs[no]["nom"]) for no in sorted(cells)},
-                            "zeros_omis": annee == "2024-2025"}
+                            "zeros_omis": annee == "2024-2025",
+                            "pages_pdf": [p for (p,) in con.execute(
+                                "SELECT DISTINCT page_code FROM corrections WHERE annee=?", (annee,))]}
 
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,

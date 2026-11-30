@@ -56,7 +56,7 @@ FAMILLES = {
                     "AS485/2020-2021/AS-485-2020-2021-11045127.pdf",
                     "AS485/2021-2022/AS-485_2021-2022_06_11045184.pdf"],
         "note": ("Rapports remplis 2020-2021 et 2021-2022. Aucun formulaire n'existe pour 2015-2016 à "
-                 "2019-2020 : ces années suivent la même numérotation (vérifié par la couverture "
+                 "2019-2020 : ces années suivent la même numérotation (vérifié sur les CSV) "
                  "ci-dessous) et leurs libellés sont repris de 2020-2022."),
     },
     "2023-2025": {

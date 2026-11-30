@@ -66,6 +66,7 @@ table.form td.lib { min-width: 220px; }
 table.form td.no, table.form th.no { width: 3em; text-align: center; color: var(--doux); font-variant-numeric: tabular-nums; }
 table.form td.v { text-align: right; font-variant-numeric: tabular-nums; min-width: 4.5em; white-space: nowrap; }
 table.form td.v.vide { color: #c3c8ce; }
+table.form td.v.corrige { background: #e8f1fb; cursor: help; }
 table.form td.v.ambigu { background: var(--alerte); text-align: center; }
 table.form tr.groupe td { background: #fafbfc; font-style: italic; }
 .hors h3 { background: var(--alerte); }
