@@ -14,6 +14,7 @@ Usage :
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -92,6 +93,27 @@ def merge_into(base: dict, extra: dict):
         bp["blocs"].sort(key=lambda b: min(int(k) for k in b["lignes"]))
 
 
+def nettoyer_entetes(g: dict):
+    """Un en-tête qui se termine par l'en-tête d'un autre bloc de la famille (« externe par s-c/a
+    0 à 4 ans » / « 0 à 4 ans ») a capté une partie du titre de la page : on garde la fin."""
+    for _ in range(3):   # un en-tête « coupé » peut lui-même servir de fin à un autre
+        connus = {lab for p in g["pages"].values() for b in p["blocs"] for lab in b["colonnes"].values() if lab}
+        _nettoyer(g, connus)
+
+
+def _nettoyer(g, connus):
+    for p in g["pages"].values():
+        for b in p["blocs"]:
+            for c, lab in b["colonnes"].items():
+                if not lab:
+                    continue
+                # le morceau retiré doit commencer par une lettre (« 0 à 4 ans » reste intact)
+                fins = [k for k in connus if len(k) >= 4 and k != lab and lab.endswith(" " + k)
+                        and re.match(r"[A-Za-zÀ-ÿ]", lab)]
+                if fins:
+                    b["colonnes"][c] = max(fins, key=len)
+
+
 def page_key(code):
     import re
     m = re.match(r"^(\d+)([A-Z]?)(?:-(\d+))?$", code)
@@ -119,6 +141,7 @@ def main():
             e = extracted[s]
             g["source"].append(s)
             merge_into(g, json.loads(json.dumps(e)))
+        nettoyer_entetes(g)
         g["pages"] = dict(sorted(g["pages"].items(), key=lambda kv: page_key(kv[0])))
         (OUT / f"{fam}.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
         for annee in cfg["annees"]:

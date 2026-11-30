@@ -73,7 +73,7 @@
       "4": "22-44 ans 22-44 ans",
       "5": "45-64 ans 45-64 ans",
       "6": "65 ans et plus 65 ans et plus",
-      "7": "Total TOTAL"
+      "7": "TOTAL"
      }
     },
     {
@@ -1493,7 +1493,7 @@
       "2": "Nombre de clients par type de résidence RI",
       "3": "Nombre de clients par type de résidence RAC",
       "4": "Nombre de clients par type de résidence Admis dans une institution",
-      "5": "Nombre de clients par type de résidence Total"
+      "5": "Total"
      }
     }
    ]
@@ -1537,10 +1537,10 @@
       }
      },
      "colonnes": {
-      "1": "Usagers en liste d'attente au début de l'année (1er avril) Nombre de personnes",
+      "1": "Nombre de personnes",
       "2": "(no page : 110) Usagers en liste d'attente au début de l'année (1er avril) Durée moyenne en jours",
-      "3": "Usagers en liste d'attente à la fin de l'année (31 mars) Nombre de personnes",
-      "4": "Usagers en liste d'attente à la fin de l'année (31 mars) Durée moyenne en jours"
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
      }
     },
     {
@@ -1576,10 +1576,10 @@
       }
      },
      "colonnes": {
-      "1": "Usagers en liste d'attente au début de l'année (1er avril) Nombre de personnes",
-      "2": "Usagers en liste d'attente au début de l'année (1er avril) Durée moyenne en jours",
-      "3": "Usagers en liste d'attente à la fin de l'année (31 mars) Nombre de personnes",
-      "4": "Usagers en liste d'attente à la fin de l'année (31 mars) Durée moyenne en jours"
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
      }
     }
    ]
@@ -1623,10 +1623,10 @@
       }
      },
      "colonnes": {
-      "1": "Usagers en liste d'attente au début de l'année (1er avril) Nombre de personnes",
-      "2": "Usagers en liste d'attente au début de l'année (1er avril) Durée moyenne en jours",
-      "3": "Usagers en liste d'attente à la fin de l'année (31 mars) Nombre de personnes",
-      "4": "Usagers en liste d'attente à la fin de l'année (31 mars) Durée moyenne en jours"
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
      }
     },
     {
@@ -1787,10 +1787,10 @@
       }
      },
      "colonnes": {
-      "1": "Usagers en liste d'attente au début de l'année (1er avril) Nombre de personnes",
-      "2": "Usagers en liste d'attente au début de l'année (1er avril) Durée moyenne en jours",
-      "3": "Usagers en liste d'attente à la fin de l'année (31 mars) Nombre de personnes",
-      "4": "Usagers en liste d'attente à la fin de l'année (31 mars) Durée moyenne en jours"
+      "1": "Nombre de personnes",
+      "2": "Durée moyenne en jours",
+      "3": "Nombre de personnes",
+      "4": "Durée moyenne en jours"
      }
     },
     {
@@ -2535,7 +2535,7 @@
       "4": "22-44 ans (4) 22-44 ans",
       "5": "45-64 ans (5) 45-64 ans",
       "6": "65 ans et plus (6) 65 ans et plus",
-      "7": "Total (7) TOTAL"
+      "7": "TOTAL"
      }
     }
    ]
@@ -2601,7 +2601,7 @@
       "4": "22-44 ans (4) 22-44 ans",
       "5": "45-64 ans (5) 45-64 ans",
       "6": "65 ans et plus (6) 65 ans et plus",
-      "7": "Total (7) TOTAL"
+      "7": "TOTAL"
      }
     }
    ]

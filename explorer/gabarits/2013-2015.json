@@ -173,15 +173,15 @@
       }
      },
      "colonnes": {
-      "1": "ADMIS 0 - 4 ans",
-      "2": "EN 5 - 11 ans",
-      "3": "Région: INTERNAT OU 12 - 17 ans",
-      "4": "EN FOYER 18 - 21 ans",
-      "5": "DE 22 - 44 ans",
-      "6": "GROUPE- DITSA 45 - 64 ans",
-      "7": "PAR 65 - 74 ans",
-      "8": "GROUPE 75 ans et plus",
-      "9": "D'ÂGE Total (C.1 à C.8)"
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -225,7 +225,7 @@
       "6": "45-64 ans C 06 45 8 53 6 1 7 46 17 29 45-64 ans",
       "7": "65-74 ans C 07 5 2 7 1 1 2 5 2 3 65-74 ans",
       "8": "75 ans et plus C 08 1 1 1 1 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 72 12 84 9 6 15 69 32 37 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -245,7 +245,7 @@
       "6": "LES DONNÉES CETTE LIGNE 25 MÊME",
       "7": "DES 17 S'IL SE",
       "8": "DURÉES DOIVENT TROUVE",
-      "9": "ÊTRE DANS LA"
+      "9": "DANS LA"
      }
     },
     {
@@ -365,12 +365,12 @@
       }
      },
      "colonnes": {
-      "1": "USAGERS 0 - 4 ans",
-      "2": "ADMIS 5 - 11 ans",
-      "3": "Région: EN INTERNAT- 12 - 17 ans",
-      "4": "DI 18 - 21 ans",
-      "5": "PAR GROUPE 22 - 44 ans",
-      "6": "D'ÂGE 45 - 64 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
       "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
@@ -417,7 +417,7 @@
       "6": "45-64 ans C 06 41 8 49 5 1 6 43 16 27 45-64 ans",
       "7": "65-74 ans C 07 5 2 7 1 1 2 5 2 3 65-74 ans",
       "8": "75 ans et plus C 08 1 0 1 0 1 1 0 0 0 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 66 11 77 8 5 13 64 29 35 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -549,12 +549,12 @@
       }
      },
      "colonnes": {
-      "1": "USAGERS 0 - 4 ans",
-      "2": "ADMIS EN 5 - 11 ans",
-      "3": "Région: INTERNAT- 12 - 17 ans",
-      "4": "TSA 18 - 21 ans",
-      "5": "PAR GROUPE 22 - 44 ans",
-      "6": "D'ÂGE 45 - 64 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
       "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
@@ -601,7 +601,7 @@
       "6": "45-64 ans C 06 4 4 1 0 1 3 1 2 45-64 ans",
       "7": "65-74 ans C 07 0 0 0 0 0 0 0 0 65-74 ans",
       "8": "75 ans et plus C 08 0 0 0 0 0 0 0 0 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 5 5 1 1 2 3 1 2 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -733,13 +733,13 @@
       }
      },
      "colonnes": {
-      "1": "DES 0 - 4 ans",
-      "2": "USAGERS 5 - 11 ans",
-      "3": "Région: ADMIS EN 12 - 17 ans",
-      "4": "INTERNAT- 18 - 21 ans",
-      "5": "DITSA 22 - 44 ans",
-      "6": "PAR GROUPE 45 - 64 ans",
-      "7": "D'ÂGE 65 - 74 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
@@ -785,7 +785,7 @@
       "6": "45-64 ans C 06 45 8 53 6 1 7 46 17 29 45-64 ans",
       "7": "65-74 ans C 07 5 2 7 1 1 2 5 2 3 65-74 ans",
       "8": "75 ans et plus C 08 1 1 1 1 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 71 11 82 9 6 15 67 30 37 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -926,12 +926,12 @@
      },
      "colonnes": {
       "1": "0 - 4 ans",
-      "2": "ADMIS EN 5 - 11 ans",
-      "3": "Région: FOYER DE 12 - 17 ans",
-      "4": "GROUPE- 18 - 21 ans",
-      "5": "DI PAR 22 - 44 ans",
-      "6": "GROUPE 45 - 64 ans",
-      "7": "D'ÂGE 65 - 74 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
@@ -977,7 +977,7 @@
       "6": "45-64 ans C 06 0 0 0 0 0 45-64 ans",
       "7": "65-74 ans C 07 0 0 0 0 0 65-74 ans",
       "8": "75 ans et plus C 08 0 0 0 0 0 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 1 1 2 2 2 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -1065,7 +1065,7 @@
       }
      },
      "colonnes": {
-      "1": "Nombre de départs"
+      "1": "de départs"
      }
     }
    ]
@@ -1117,13 +1117,13 @@
       }
      },
      "colonnes": {
-      "1": "ADMIS 0 - 4 ans",
-      "2": "EN 5 - 11 ans",
-      "3": "Région: FOYER DE 12 - 17 ans",
-      "4": "GROUPE- 18 - 21 ans",
-      "5": "TSA PAR 22 - 44 ans",
-      "6": "GROUPE 45 - 64 ans",
-      "7": "D'ÂGE 65 - 74 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
@@ -1169,7 +1169,7 @@
       "6": "45-64 ans C 06 45-64 ans",
       "7": "65-74 ans C 07 65-74 ans",
       "8": "75 ans et plus C 08 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -1301,14 +1301,14 @@
       }
      },
      "colonnes": {
-      "1": "USAGERS 0 - 4 ans",
-      "2": "ADMIS 5 - 11 ans",
-      "3": "Région: EN FOYER 12 - 17 ans",
-      "4": "DE 18 - 21 ans",
-      "5": "GROUPE- DITSA 22 - 44 ans",
-      "6": "PAR 45 - 64 ans",
-      "7": "GROUPE 65 - 74 ans",
-      "8": "D'ÂGE 75 ans et plus",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
+      "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
     },
@@ -1353,7 +1353,7 @@
       "6": "45-64 ans C 06 45-64 ans",
       "7": "65-74 ans C 07 65-74 ans",
       "8": "75 ans et plus C 08 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 1 1 2 2 2 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -1373,7 +1373,7 @@
       "6": "LES DONNÉES CETTE LIGNE 25 MÊME",
       "7": "DES 17 S'IL SE",
       "8": "DURÉES DOIVENT TROUVE",
-      "9": "ÊTRE DANS LA"
+      "9": "DANS LA"
      }
     },
     {
@@ -1542,9 +1542,9 @@
      },
      "colonnes": {
       "1": "SELON Internat DI-TSA Nombre d'usagers",
-      "2": "Région: LA Jours- présence",
+      "2": "Jours- présence",
       "3": "PROVENANCE Foyers de DI-TSA Nombre d'usagers",
-      "4": "RÉGIONALE groupe Jours- présence",
+      "4": "Jours- présence",
       "5": "Total Nombre d'usagers",
       "6": "Jours- présence (C.2 + C.4)"
      }
@@ -1647,13 +1647,13 @@
      },
      "colonnes": {
       "1": "Internat-DI Nombre d'usagers",
-      "2": "DES USAGERS Jours- présence",
+      "2": "Jours- présence",
       "3": "ADMIS Internat-TSA Nombre d'usagers",
-      "4": "Région: SELON Jours- présence",
+      "4": "Jours- présence",
       "5": "LA PROVENANCE Foyer de Nombre d'usagers",
-      "6": "groupe-DI Jours- présence",
+      "6": "Jours- présence",
       "7": "RÉGIONALE Foyer de Nombre d'usagers",
-      "8": "groupe-TSA Jours- présence",
+      "8": "Jours- présence",
       "9": "Total Nombre d'usagers",
       "10": "DI-TSA Jours- présence (C.2 + C.4 + C.6 + C.8)"
      }
@@ -1691,15 +1691,15 @@
       }
      },
      "colonnes": {
-      "1": "EN 0 - 4 ans",
-      "2": "EXTERNE PAR 5 - 11 ans",
-      "3": "Région: SOUS-CENTRE 12 - 17 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
       "4": "18 - 21 ans",
-      "5": "D'ACTIVITÉS 22 - 44 ans",
-      "6": "ENTRE LE 45 - 64 ans",
-      "7": "ER 1 AVRIL 65 - 74 ans",
-      "8": "ET LE 31 75 ans et plus",
-      "9": "MARS Total (C.1 à C.8)"
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -1913,11 +1913,11 @@
      },
      "colonnes": {
       "1": "0 - 4 ans",
-      "2": "DESSERVIS 5 - 11 ans",
-      "3": "Région: AU 31 MARS 12 - 17 ans",
-      "4": "SELON 18 - 21 ans",
-      "5": "LE LIEU 22 - 44 ans",
-      "6": "DE RÉSIDENCE 45 - 64 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
       "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
@@ -1936,7 +1936,7 @@
       }
      },
      "colonnes": {
-      "1": "FAMILLES, Nombre",
+      "1": "Nombre",
       "2": "AUX",
       "3": "PROCHES",
       "4": "ET AUX",
@@ -1993,13 +1993,13 @@
      },
      "colonnes": {
       "1": "0 - 4 ans",
-      "2": "DE D'ACTIVITÉS DU 5 - 11 ans",
-      "3": "Région: L'ASSISTANCE ER 1 AVRIL 12 - 17 ans",
-      "4": "RÉSIDENTIELLE AU 31 18 - 21 ans",
-      "5": "EN MARS 22 - 44 ans",
-      "6": "DITSA PAR 45 - 64 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
       "7": "65 - 74 ans",
-      "8": "SOUS-CENTRE 75 ans et plus",
+      "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
     },
@@ -2036,7 +2036,7 @@
       "6": "45-64 ans C 06 58 23 35 10 18307 45-64 ans",
       "7": "65-74 ans C 07 9 2 7 2 2666 65-74 ans",
       "8": "75 ans et plus C 08 1 0 1 0 365 75 ans et plus",
-      "9": "Total C.1 à C.8) C 09 128 64 64 16 40815 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -2217,13 +2217,13 @@
      },
      "colonnes": {
       "1": "0 - 4 ans",
-      "2": "D'ADAPTATION (S-C/A 5 - 11 ans",
-      "3": "Région: ET DE 7001) DU 12 - 17 ans",
-      "4": "RÉADAPTATION ER 1 AVRIL 18 - 21 ans",
-      "5": "EN AU 31 22 - 44 ans",
-      "6": "CONTEXTE MARS 45 - 64 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
       "7": "65 - 74 ans",
-      "8": "D'INTÉGRATION 75 ans et plus",
+      "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
     },
@@ -2260,7 +2260,7 @@
       "6": "45-64 ans C 06 245 111 134 13 0 45-64 ans",
       "7": "65-74 ans C 07 42 21 21 1 0 65-74 ans",
       "8": "75 ans et plus C 08 5 3 2 0 0 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 475 224 251 21 0 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -2332,13 +2332,13 @@
       }
      },
      "colonnes": {
-      "1": "INSCRITS ACTIVITÉS 0 - 4 ans",
-      "2": "AUX SERVICES ER DU 1 D'INTÉGRATION 5 - 11 ans",
-      "3": "Région: AVRIL AU AU 12 - 17 ans",
-      "4": "D'INTÉGRATION 31 MARS TRAVAIL 18 - 21 ans",
-      "5": "AU PAR 22 - 44 ans",
-      "6": "TRAVAIL EN SOUS-CENTRE 45 - 64 ans",
-      "7": "DI D'ACTIVITÉS 65 - 74 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
@@ -2480,13 +2480,13 @@
       }
      },
      "colonnes": {
-      "1": "ACTIVITÉS 0 - 4 ans",
-      "2": "AUX SERVICES ER DU 1 D'INTÉGRATION 5 - 11 ans",
-      "3": "Région: AVRIL AU AU 12 - 17 ans",
-      "4": "D'INTÉGRATION 31 MARS TRAVAIL 18 - 21 ans",
-      "5": "AU TRAVAIL PAR 22 - 44 ans",
-      "6": "EN SOUS-CENTRE 45 - 64 ans",
-      "7": "TSA D'ACTIVITÉS 65 - 74 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
@@ -2524,7 +2524,7 @@
       "6": "45-64 ans C 06 8 8 0 2 45-64 ans",
       "7": "65-74 ans C 07 0 0 0 0 65-74 ans",
       "8": "75 ans et plus C 08 0 0 0 0 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 50 39 11 7 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -2628,15 +2628,15 @@
       }
      },
      "colonnes": {
-      "1": "AUX ACTIVITÉS 0 - 4 ans",
-      "2": "SERVICES D'INTÉGRATION 5 - 11 ans",
-      "3": "Région: D'INTÉGRATION AU 12 - 17 ans",
-      "4": "AU TRAVAIL 18 - 21 ans",
-      "5": "TRAVAIL PAR 22 - 44 ans",
-      "6": "EN DITSA SOUS-CENTRE 45 - 64 ans",
-      "7": "ER DU 1 D'ACTIVITÉS 65 - 74 ans",
-      "8": "AVRIL AU 31 75 ans et plus",
-      "9": "MARS Total (C.1 à C.8)"
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -2672,7 +2672,7 @@
       "6": "45-64 ans C 06 102 50 52 15 45-64 ans",
       "7": "65-74 ans C 07 6 3 3 65-74 ans",
       "8": "75 ans et plus C 08 1 1 1 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 265 147 118 37 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -2982,12 +2982,12 @@
      },
      "colonnes": {
       "1": "0 - 4 ans",
-      "2": "DE DEMANDES DE 5 - 11 ans",
-      "3": "Région: SERVICES PAR SERVICES 12 - 17 ans",
-      "4": "GROUPE REÇUES 18 - 21 ans",
-      "5": "D'ÂGE 22 - 44 ans",
-      "6": "ET LA 45 - 64 ans",
-      "7": "DÉFICIENCE 65 - 74 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
@@ -3017,7 +3017,7 @@
       "6": "45-64 ans C 06 50 5 55 45-64 ans",
       "7": "65-74 ans C 07 7 0 7 65-74 ans",
       "8": "75 ans et plus C 08 0 0 0 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 368 418 786 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -3073,13 +3073,13 @@
       }
      },
      "colonnes": {
-      "1": "DIFFÉRENTS POUR TOUS EN 0 - 4 ans",
-      "2": "EN LES ATTENTE D'UN 5 - 11 ans",
-      "3": "Région: ATTENTE PROGRAMMES PREMIER 12 - 17 ans",
-      "4": "D'UN PREMIER AU 31 SERVICE 18 - 21 ans",
-      "5": "SERVICE MARS AU 31 22 - 44 ans",
-      "6": "DU MARS 45 - 64 ans",
-      "7": "CRDITED 65 - 74 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
@@ -3109,7 +3109,7 @@
       "6": "45-64 ans C 06 19 564.1 700 45-64 ans",
       "7": "65-74 ans C 07 1 770 770 65-74 ans",
       "8": "75 ans et plus C 08 0 0 0 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 262 332.5 238.5 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -3165,11 +3165,11 @@
       }
      },
      "colonnes": {
-      "1": "D'USAGERS 0 - 4 ans",
-      "2": "EN 5 - 11 ans",
-      "3": "Région: ATTENTE D'UN 12 - 17 ans",
-      "4": "SERVICE 18 - 21 ans",
-      "5": "EN DI AU 22 - 44 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
       "6": "31 MARS 45 - 64 ans",
       "7": "65 - 74 ans",
       "8": "75 ans et plus",
@@ -3201,7 +3201,7 @@
       "6": "45-64 ans C 06 23 1663 1224 45-64 ans",
       "7": "65-74 ans C 07 3 1594 1913 65-74 ans",
       "8": "75 ans et plus C 08 1 3436 3436 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 66 1322 999 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -3314,12 +3314,12 @@
      },
      "colonnes": {
       "1": "0 - 4 ans",
-      "2": "EN ATTENTE 5 - 11 ans",
-      "3": "Région: D'UN 12 - 17 ans",
-      "4": "SERVICE 18 - 21 ans",
-      "5": "AVEC UN 22 - 44 ans",
-      "6": "TSA AU 31 45 - 64 ans",
-      "7": "MARS 65 - 74 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
@@ -3349,7 +3349,7 @@
       "6": "45-64 ans C 06 2 1751 1751 45-64 ans",
       "7": "65-74 ans C 07 0 0 0 65-74 ans",
       "8": "75 ans et plus C 08 0 0 0 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 21 899.7 408 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -3509,12 +3509,12 @@
       }
      },
      "colonnes": {
-      "1": "POUR 0 - 4 ans",
-      "2": "LA ATTENTE 5 - 11 ans",
-      "3": "Région: RÉPONSE À D'ADMISSIONS 12 - 17 ans",
-      "4": "UNE DEMANDE 18 - 21 ans",
-      "5": "DE 22 - 44 ans",
-      "6": "SERVICES 45 - 64 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
       "7": "65 - 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
@@ -3562,8 +3562,8 @@
      },
      "colonnes": {
       "1": "0 - 4 ans",
-      "2": "ATTENTE 5 - 11 ans",
-      "3": "D'INSCRIPTIONS 12 - 17 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
       "4": "18 - 21 ans",
       "5": "22 - 44 ans",
       "6": "45 - 64 ans",
@@ -3685,9 +3685,9 @@
       "2": "Région: Nouveaux durant l'année",
       "3": "NON-INSTITUTIONNELLES Usagers Départs durant l'année",
       "4": "Fin d'année C.01+C 02 ̶̶̶̶ C.03",
-      "5": "ER DU 1 Jours- présence",
-      "6": "AVRIL AU 31 Places reconnues au 31 mars",
-      "7": "MARS Ressources reconnues au 31 mars"
+      "5": "Jours- présence",
+      "6": "Places reconnues au 31 mars",
+      "7": "Ressources reconnues au 31 mars"
      }
     },
     {
@@ -3898,14 +3898,14 @@
       }
      },
      "colonnes": {
-      "1": "DES 0 - 4 ans",
-      "2": "USAGERS 5 - 11 ans",
-      "3": "Région: DIFFÉRENTS 12 - 17 ans",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
       "4": "18 - 21 ans",
-      "5": "DESSERVIS 22 - 44 ans",
-      "6": "ER DU 1 AVRIL 45 - 64 ans",
-      "7": "AU 31 65 - 74 ans",
-      "8": "MARS 75 ans et plus",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
+      "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
     },
@@ -3974,7 +3974,7 @@
       "6": "45-64 ans C 06 45-64 ans",
       "7": "65-74 ans C 07 65-74 ans",
       "8": "75 ans et plus C 08 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     }
    ]
@@ -4010,14 +4010,14 @@
       }
      },
      "colonnes": {
-      "1": "DES ACTIVITÉS 0 - 4 ans",
-      "2": "USAGERS D'INTÉGRATION 5 - 11 ans",
-      "3": "Région: PARTICIPANT AU 12 - 17 ans",
-      "4": "AU TRAVAIL 18 - 21 ans",
-      "5": "PROGRAMME PAR 22 - 44 ans",
-      "6": "SOUS-CENTRE 45 - 64 ans",
-      "7": "D'INTÉGRATION D'ACTIVITÉS 65 - 74 ans",
-      "8": "AU TRAVAIL 75 ans et plus",
+      "1": "0 - 4 ans",
+      "2": "5 - 11 ans",
+      "3": "12 - 17 ans",
+      "4": "18 - 21 ans",
+      "5": "22 - 44 ans",
+      "6": "45 - 64 ans",
+      "7": "65 - 74 ans",
+      "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
      }
     },
@@ -4054,7 +4054,7 @@
       "6": "45-64 ans C 06 0 0 0 45-64 ans",
       "7": "65-74 ans C 07 0 0 0 65-74 ans",
       "8": "75 ans et plus C 08 0 0 0 75 ans et plus",
-      "9": "Total (C.1 à C.8) C 09 0 0 0 Total (C.1 à C.8)"
+      "9": "Total (C.1 à C.8)"
      }
     },
     {
@@ -4158,7 +4158,7 @@
       }
      },
      "colonnes": {
-      "1": "Nbre de jours",
+      "1": "de jours",
       "2": "MOYENNES",
       "3": "DE SÉJOUR",
       "4": "PRÉVUES",

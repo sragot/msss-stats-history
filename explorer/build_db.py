@@ -100,6 +100,26 @@ FROM cellules GROUP BY annee, page_code, ligne, colonne;
 
 # --------------------------------------------------------------------------- lecture des sources
 
+def decode(raw: bytes) -> str:
+    """Les fichiers sont surtout en Windows-1252 (tiret « – » = 0x96), quelques-uns en UTF-8."""
+    for enc in ("utf-8", "cp1252"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            pass
+    return raw.decode("latin-1")
+
+
+def repair(s: str) -> str:
+    """Certains noms ont été encodés deux fois dans la source (« QuÃ©bec ») : on les répare."""
+    if "Ã" in s or "Â" in s:
+        try:
+            return s.encode("cp1252").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+    return s
+
+
 def find_source(year_dir: Path) -> tuple[str, str]:
     """Retourne (étiquette du fichier, texte décodé) de la BD de l'année."""
     csvs = sorted(year_dir.glob("*.csv"))
@@ -107,13 +127,13 @@ def find_source(year_dir: Path) -> tuple[str, str]:
     if csvs:
         if len(csvs) > 1:
             raise SystemExit(f"Plusieurs CSV dans {year_dir}: {csvs}")
-        return str(csvs[0].relative_to(ROOT)), csvs[0].read_bytes().decode("latin-1")
+        return str(csvs[0].relative_to(ROOT)), decode(csvs[0].read_bytes())
     if zips:
         with zipfile.ZipFile(zips[0]) as z:
             members = [m for m in z.namelist() if m.lower().endswith(".csv")]
             if len(members) != 1:
                 raise SystemExit(f"ZIP inattendu {zips[0]}: {members}")
-            data = z.read(members[0]).decode("latin-1")
+            data = decode(z.read(members[0]))
         return f"{zips[0].relative_to(ROOT)}!{members[0]}", data
     raise SystemExit(f"Aucune BD trouvée dans {year_dir}")
 
@@ -158,7 +178,7 @@ def read_year(annee: str, text: str):
     for r in reader:
         if fmt == "ancien":
             no_etab = r["CorrespEtabInstal"].strip()
-            nom = r["NomAbreg"].strip()
+            nom = repair(r["NomAbreg"].strip())
             page, sous = page_parts(r["P"], None)
             ligne, col = r["L"], r["C"]
             inst, inst_nom = "", ""
@@ -167,11 +187,11 @@ def read_year(annee: str, text: str):
                 raise SystemExit(f"{annee}: PeriodeFinanciere inattendue {per!r}")
         else:
             no_etab = r["NoEtablissement"].strip()
-            nom = r["NomEtablissement"].strip()
+            nom = repair(r["NomEtablissement"].strip())
             page, sous = page_parts(r["Page"], r["SousPage"])
             ligne, col = r["Ligne"], r["Colonne"]
             inst = (r.get("NoInstallation") or "").strip()
-            inst_nom = (r.get("NomInstallation") or "").strip()
+            inst_nom = repair((r.get("NomInstallation") or "").strip())
             deb = r["DateDebutAnneeFinanciere"][:4]
             if deb != annee[:4]:
                 raise SystemExit(f"{annee}: DateDebutAnneeFinanciere inattendue {deb!r}")

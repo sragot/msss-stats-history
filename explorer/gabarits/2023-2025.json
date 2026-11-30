@@ -780,9 +780,9 @@
       }
      },
      "colonnes": {
-      "1": "externe par s-c/a 0 à 4 ans",
-      "2": "er (du 1 avril 5 à 11 ans",
-      "3": "au 31 mars) 12 à 17 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
       "4": "18 à 21 ans",
       "5": "22 à 44 ans",
       "6": "45 à 64 ans",
@@ -941,9 +941,9 @@
       }
      },
      "colonnes": {
-      "1": "selon le lieu de 0 à 4 ans",
-      "2": "résidence (au 31 5 à 11 ans",
-      "3": "mars) 12 à 17 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
       "4": "18 à 21 ans",
       "5": "22 à 44 ans",
       "6": "45 à 64 ans",
@@ -978,10 +978,10 @@
      },
      "colonnes": {
       "1": "0 à 4 ans",
-      "2": "résidentielle en DITSA 5 à 11 ans",
-      "3": "par s-c/a (du 12 à 17 ans",
-      "4": "er 1 avril au 31 18 à 21 ans",
-      "5": "mars) 22 à 44 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
       "6": "45 à 64 ans",
       "7": "65 à 74 ans",
       "8": "75 ans et plus",
@@ -1153,10 +1153,10 @@
       }
      },
      "colonnes": {
-      "1": "et de 0 à 4 ans",
-      "2": "réadaptation en 5 à 11 ans",
-      "3": "contexte d'intégration 12 à 17 ans",
-      "4": "communautaire 18 à 21 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
       "5": "- DITSA 22 à 44 ans",
       "6": "(s-c/a 7001) 45 à 64 ans",
       "7": "65 à 74 ans",
@@ -1245,10 +1245,10 @@
       }
      },
      "colonnes": {
-      "1": "services 0 à 4 ans",
-      "2": "d'intégration au travail 5 à 11 ans",
-      "3": "en DITSA (du 1 12 à 17 ans",
-      "4": "er avril au 31 18 à 21 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
       "5": "(1) mars) 22 à 44 ans",
       "6": "45 à 64 ans",
       "7": "65 à 74 ans",
@@ -1361,9 +1361,9 @@
       }
      },
      "colonnes": {
-      "1": "au travail 0 à 4 ans",
-      "2": "er en DI (du 1 5 à 11 ans",
-      "3": "avril au 31 mars) 12 à 17 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
       "4": "18 à 21 ans",
       "5": "22 à 44 ans",
       "6": "45 à 64 ans",
@@ -1477,9 +1477,9 @@
       }
      },
      "colonnes": {
-      "1": "au travail 0 à 4 ans",
-      "2": "er en TSA (du 1 5 à 11 ans",
-      "3": "avril au 31 mars) 12 à 17 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
       "4": "18 à 21 ans",
       "5": "22 à 44 ans",
       "6": "45 à 64 ans",
@@ -1898,12 +1898,12 @@
       }
      },
      "colonnes": {
-      "1": "en attente d'un 0 à 4 ans",
-      "2": "premier service 5 à 11 ans",
-      "3": "du CRDITSA 12 à 17 ans",
-      "4": "pour les 18 à 21 ans",
-      "5": "programmes (au 31 22 à 44 ans",
-      "6": "mars) 45 à 64 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
       "7": "65 à 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
@@ -1974,9 +1974,9 @@
       }
      },
      "colonnes": {
-      "1": "d'un service avec 0 à 4 ans",
-      "2": "une DI (au 31 5 à 11 ans",
-      "3": "mars) 12 à 17 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
       "4": "18 à 21 ans",
       "5": "22 à 44 ans",
       "6": "45 à 64 ans",
@@ -2106,9 +2106,9 @@
       }
      },
      "colonnes": {
-      "1": "d'un service avec 0 à 4 ans",
-      "2": "un TSA (au 31 5 à 11 ans",
-      "3": "mars) 12 à 17 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
       "4": "18 à 21 ans",
       "5": "22 à 44 ans",
       "6": "45 à 64 ans",
@@ -2238,12 +2238,12 @@
       }
      },
      "colonnes": {
-      "1": "desservis 0 à 4 ans",
-      "2": "par groupe d'âge 5 à 11 ans",
-      "3": "et par déficience 12 à 17 ans",
-      "4": "pour tous 18 à 21 ans",
-      "5": "les centres 22 à 44 ans",
-      "6": "d'activités 45 à 64 ans",
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
       "7": "65 à 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"

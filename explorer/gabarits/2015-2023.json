@@ -1555,11 +1555,11 @@
       }
      },
      "colonnes": {
-      "1": "Internat DI Nombre",
+      "1": "Nombre",
       "2": "Internat DI Jours- d'usagersprésenced'usagersprésence",
-      "3": "Internat TSA Nombre",
+      "3": "Nombre",
       "4": "Internat TSA Jours-",
-      "5": "Foyer de groupe DI Nombre",
+      "5": "Nombre",
       "6": "Foyer de groupe DI Jours-",
       "7": "Foyer de groupe TSA Nombre d'usagersprésenced'usagersprésencedifférents",
       "8": "Foyer de groupe TSA Jours-",

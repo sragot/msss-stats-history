@@ -42,3 +42,17 @@ Extrait des PDF (`extract_gabarits.py`, pdfplumber) les titres de pages, en-têt
 | 2023-2025 | 2023-2024, 2024-2025 | rapports remplis |
 
 `explorer/gabarits/COUVERTURE.md` donne, par exercice, la part des cellules des CSV qui ont un libellé ; `couverture.py` refait ce contrôle pour un gabarit (`--detail` liste les lignes et colonnes manquantes).
+
+## Visualiseur web (étape 3)
+
+```
+python3 explorer/build_site.py
+```
+
+Exporte la base et les gabarits dans `explorer/site/data/` (fichiers `.js`, environ 4 Mo). Ouvrir ensuite `explorer/site/index.html` : la page fonctionne directement depuis le disque, sans serveur, et sur GitHub Pages (`/explorer/site/`).
+
+- Sélection de l'exercice, de la portée (Québec, région, établissement) et de la page. Les régions et le Québec sont des sommes des établissements.
+- Un CRDITED choisi pour une année postérieure à 2015 bascule vers son CISSS/CIUSSS successeur, et inversement.
+- Toute la vue est dans l'URL (`?annee=2024-2025&portee=etab&id=11045127&page=9`), d'où « Copier le lien ».
+- Export CSV (séparateur `;`, UTF-8) de la page ou de toutes les pages de la vue, avec libellés.
+- « Citer » : référence APA et BibTeX avec le lien stable.

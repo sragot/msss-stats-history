@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Exporte la base et les gabarits pour le visualiseur web (explorer/site/).
+
+Les données sont écrites en fichiers .js (et non .json) pour que la page fonctionne aussi
+ouverte directement depuis le disque (file://), sans serveur.
+
+Sorties :
+    explorer/site/data/meta.js           exercices, familles, régions, établissements
+    explorer/site/data/<exercice>.js     cellules par établissement
+    explorer/site/data/gabarits/<famille>.js
+
+Usage :
+    python3 explorer/build_db.py        # si la base n'existe pas encore
+    python3 explorer/build_gabarits.py  # si les gabarits ont changé
+    python3 explorer/build_site.py
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DB = ROOT / "explorer" / "as485.sqlite"
+GAB = ROOT / "explorer" / "gabarits"
+SITE = ROOT / "explorer" / "site"
+
+
+def js(var: str, obj) -> str:
+    return f"window.AS485 = window.AS485 || {{}};\nAS485[{json.dumps(var)}] = " + \
+        json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ";\n"
+
+
+def num(v):
+    if v is None:
+        return None
+    return int(v) if float(v).is_integer() else round(v, 4)
+
+
+def main():
+    con = sqlite3.connect(DB)
+    data = SITE / "data"
+    (data / "gabarits").mkdir(parents=True, exist_ok=True)
+
+    familles = {}
+    for f in sorted(GAB.glob("*.json")):
+        g = json.loads(f.read_text(encoding="utf-8"))
+        familles[g["famille"]] = {"annees": g["annees"], "note": g["note"], "source": g["source"]}
+        (data / "gabarits" / f"{g['famille']}.js").write_text(js("gabarit:" + g["famille"], g), encoding="utf-8")
+    famille_de = {a: fam for fam, cfg in familles.items() for a in cfg["annees"]}
+
+    annees = [a for (a,) in con.execute("SELECT annee FROM annees ORDER BY annee")]
+    sources = {a: f for a, f in con.execute("SELECT annee, fichier FROM annees")}
+    regions = {r: n for r, n in con.execute("SELECT rss, nom FROM regions ORDER BY rss")}
+    etabs = {}
+    for no, nom, rss, typ, succ, prem, der in con.execute(
+            "SELECT no_etab, nom, rss, type, successeur, premiere_annee, derniere_annee FROM etablissements"):
+        etabs[no] = {"nom": nom, "rss": rss, "type": typ, "successeur": succ, "premiere": prem, "derniere": der}
+    noms = defaultdict(dict)
+    for no, annee, nom in con.execute("SELECT no_etab, annee, nom FROM noms_etablissements"):
+        noms[annee][no] = nom
+
+    par_annee = {}
+    for annee in annees:
+        cells = defaultdict(lambda: defaultdict(dict))
+        for no, page, ligne, col, val, amb in con.execute(
+                "SELECT no_etab, page_code, ligne, colonne, valeur, ambigu FROM cellules WHERE annee=?", (annee,)):
+            cells[no][page][f"{ligne}.{col}"] = None if amb else num(val)
+        (data / f"{annee}.js").write_text(js("annee:" + annee, {"annee": annee, "cellules": cells}),
+                                          encoding="utf-8")
+        par_annee[annee] = {"famille": famille_de.get(annee), "source": sources[annee],
+                            "etablissements": {no: noms[annee].get(no, etabs[no]["nom"]) for no in sorted(cells)},
+                            "zeros_omis": annee == "2024-2025"}
+
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
+                                text=True, check=True).stdout.strip()
+    except Exception:  # noqa: BLE001
+        commit = ""
+    meta = {"annees": par_annee, "familles": familles, "regions": regions, "etablissements": etabs,
+            "commit": commit}
+    (data / "meta.js").write_text(js("meta", meta), encoding="utf-8")
+    total = sum(p.stat().st_size for p in data.rglob("*.js"))
+    print(f"{len(annees)} exercices, {len(etabs)} établissements, {total / 1e6:.1f} Mo dans {data}")
+
+
+if __name__ == "__main__":
+    main()

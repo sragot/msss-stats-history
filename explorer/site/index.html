@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorateur AS-485</title>
+<link rel="stylesheet" href="style.css">
+<script src="data/meta.js"></script>
+</head>
+<body>
+<header class="barre">
+  <h1>Explorateur AS-485 <small>Rapport statistique annuel des centres de réadaptation en DI et TSA</small></h1>
+  <form id="choix" class="choix" onsubmit="return false">
+    <label>Exercice <select id="annee"></select></label>
+    <label>Portée
+      <select id="portee">
+        <option value="quebec">Ensemble du Québec</option>
+        <option value="region">Région</option>
+        <option value="etab">Établissement</option>
+      </select>
+    </label>
+    <label id="lab-region" hidden>Région <select id="region"></select></label>
+    <label id="lab-etab" hidden>Établissement <select id="etab"></select></label>
+    <label>Page <select id="page"></select></label>
+  </form>
+  <div class="actions">
+    <button type="button" id="prec" title="Page précédente">‹</button>
+    <button type="button" id="suiv" title="Page suivante">›</button>
+    <button type="button" id="export-page">Exporter la page (CSV)</button>
+    <button type="button" id="export-tout">Exporter toutes les pages (CSV)</button>
+    <button type="button" id="lien">Copier le lien</button>
+    <button type="button" id="citer">Citer</button>
+  </div>
+</header>
+
+<main>
+  <div id="avis" class="avis" hidden></div>
+  <article id="feuille" class="feuille" aria-live="polite"></article>
+</main>
+
+<dialog id="dlg-citer">
+  <h2>Citer cette vue</h2>
+  <p class="aide">Référence (style APA, à adapter)</p>
+  <pre id="cit-apa"></pre>
+  <button type="button" data-copie="cit-apa">Copier</button>
+  <p class="aide">BibTeX</p>
+  <pre id="cit-bib"></pre>
+  <button type="button" data-copie="cit-bib">Copier</button>
+  <form method="dialog"><button>Fermer</button></form>
+</dialog>
+
+<footer class="pied">
+  <p>Données : Ministère de la Santé et des Services sociaux du Québec, fichiers AS-485 publiés (dossier
+    <code>AS485/</code> du dépôt). Libellés repris des formulaires et rapports PDF de chaque famille de formulaires.
+    <span id="version"></span></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

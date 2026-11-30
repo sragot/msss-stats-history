@@ -63,7 +63,7 @@ Noms de référence tirés de l'onglet Tech data de `AS485/Stats.xlsx` quand le 
 |---:|---|---|---|---|---|---|
 | 1 | 11044054 | CRDITED du Bas-St-Laurent | Avant la réforme | 2010-2011 → 2017-2018 | 11045119 (CISSS du Bas-St-Laurent) | par région (un seul CISSS/CIUSSS déclarant dans la RSS) |
 | 1 | 11045119 | CISSS du Bas-Saint-Laurent | CISSS/CIUSSS | 2018-2019 → 2024-2025 |  | toujours actif |
-| 2 | 11043585 | CRDITED du Saguenay–Lac-St-Jean | Avant la réforme | 2010-2011 → 2017-2018 | 11045127 (CIUSSS du SaguenayLac-St-Jean) | par région (un seul CISSS/CIUSSS déclarant dans la RSS) |
+| 2 | 11043585 | CRDITED du Saguenay–Lac-St-Jean | Avant la réforme | 2010-2011 → 2017-2018 | 11045127 (CIUSSS du Saguenay–Lac-St-Jean) | par région (un seul CISSS/CIUSSS déclarant dans la RSS) |
 | 2 | 11045127 | CIUSSS du Saguenay – Lac-Saint-Jean | CISSS/CIUSSS | 2018-2019 → 2024-2025 |  | toujours actif |
 | 3 | 11043908 | CRDI de Québec | Avant la réforme | 2010-2011 → 2017-2018 | 11045135 (CIUSSS de la Capitale-Nationale) | par région (un seul CISSS/CIUSSS déclarant dans la RSS) |
 | 3 | 11044336 | CSSS de Charlevoix | Avant la réforme | 2010-2011 → 2017-2018 | 11045135 (CIUSSS de la Capitale-Nationale) | par région (un seul CISSS/CIUSSS déclarant dans la RSS) |
