@@ -61,6 +61,7 @@ Exporte la base et les gabarits dans `explorer/site/data/` (fichiers `.js`, envi
 
 ```
 python3 explorer/recuperer_2023_2024.py   # pages 2023-2024 reprises des PDF -> corrections/2023-2024_pdf.csv
+python3 explorer/corriger_totaux.py      # totaux de délais additionnés -> corrections/valeurs.csv
 python3 explorer/build_db.py
 python3 explorer/valider.py               # -> validation/RAPPORT.md (Stats.xlsx, PDF, valeurs aberrantes)
 python3 explorer/verifier_visualiseur.py  # échantillon aléatoire affiché dans le visualiseur (Node + Playwright)

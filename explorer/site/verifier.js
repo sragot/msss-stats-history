@@ -21,7 +21,7 @@ const fs=require('fs');
       }
       return null;
     },[l,c]);
-    const num = shown==null?null:Number(shown.replace(/\s| | /g,'').replace(',','.'));
+    const num = shown==null?null:Number(shown.replace(/\s| | /g,'').replace('*','').replace(',','.'));
     if (num!==null && Math.abs(num-v)<0.006) ok++; else ko.push({portee,annee,id,page,l,c,v,shown});
   }
   console.log(JSON.stringify({total:s.length, ok, ko:ko.slice(0,20), nko:ko.length}));

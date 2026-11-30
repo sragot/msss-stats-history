@@ -55,7 +55,7 @@ def lire(args):
 def comparer(con, annee, etab, pdf):
     db = {}
     amb = {}
-    for p, l, c, v, a in con.execute("SELECT page_code, ligne, colonne, valeur, ambigu FROM cellules "
+    for p, l, c, v, a in con.execute("SELECT page_code, ligne, colonne, valeur, ambigu FROM cellules_brutes "
                                      "WHERE annee=? AND no_etab=?", (annee, etab)):
         (amb if a else db)[(p, l, c)] = v
     pages = {k[0] for k in pdf}

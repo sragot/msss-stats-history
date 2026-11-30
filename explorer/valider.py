@@ -50,11 +50,11 @@ def aberrations(con):
                         continue
                     for tc in tot:
                         for e, v in con.execute(
-                                "SELECT no_etab, valeur FROM cellules WHERE annee=? AND page_code=? AND ligne=? "
-                                "AND colonne=? AND valeur IS NOT NULL AND source <> 'correction'",
+                                "SELECT no_etab, valeur FROM cellules_brutes WHERE annee=? AND page_code=? AND ligne=? "
+                                "AND colonne=? AND valeur IS NOT NULL",
                                 (a, code, int(ln), int(tc))):
                             xs = [x for (x,) in con.execute(
-                                "SELECT valeur FROM cellules WHERE annee=? AND no_etab=? AND page_code=? "
+                                "SELECT valeur FROM cellules_brutes WHERE annee=? AND no_etab=? AND page_code=? "
                                 "AND ligne=? AND colonne<? AND valeur>0", (a, e, code, int(ln), int(tc)))]
                             if len(xs) >= 2 and v > max(xs) * 1.01:
                                 res.append((a, e, noms.get(e, e), code, int(ln), int(tc), v, max(xs),
@@ -87,13 +87,14 @@ def main():
         L.append(f"- Écart : {e[0]}, établissement {e[1]}, page {e[2]}, ligne {e[3]}, colonne {e[4]} : "
                  f"Stats.xlsx = {e[5]:g}, CSV = {e[6]:g}.")
     L.append("\nLes deux écarts sont des corrections faites à la main dans Stats.xlsx : le total des délais "
-             "moyen et médian avait été additionné (4 808 = somme des 8 groupes d'âge ; 601 = 4 808 ÷ 8, "
-             "521 = médiane). Ils sont repris dans `corrections/valeurs.csv` et signalés dans le visualiseur.\n")
+             "moyen et médian avait été additionné (4 808 = somme des 8 groupes d'âge). Ces cellules font "
+             "partie des totaux corrigés de la section 3 (601 y devient 701,94, la moyenne pondérée).\n")
     L.append("Les cellules ambiguës de 2011-2012 et 2012-2013 sont sur la page 1 (plusieurs installations "
              "sur la même ligne).\n")
 
     L += ["## 2. Rapports PDF remplis\n",
-          "Chaque cellule lue dans le PDF d'un établissement est comparée à la même cellule de la base. "
+          "Chaque cellule lue dans le PDF d'un établissement est comparée à la même cellule de la base, "
+          "avant les corrections ponctuelles de la section 3. "
           "Une case vide du PDF vaut 0. 2022-2023 est lu par OCR (PDF numérisés) : les cellules non lues "
           "ne sont pas comptées, seules les valeurs lues sont comparées.\n",
           "| Exercice | PDF | Identiques | Arrondi d'affichage | Écarts de valeur | Base seulement | PDF seulement |",
@@ -107,8 +108,6 @@ def main():
     L += ["",
           "- **Arrondi d'affichage** : le PDF affiche 1 décimale (ou un entier) et le CSV 2 décimales, ou "
           "l'inverse (en 2014-2015, le CSV arrondit les moyennes à l'entier).",
-          "- **Écarts de valeur 2021-2022** : les 2 corrections de Samuel (la base contient la valeur corrigée, "
-          "le PDF la valeur publiée).",
           "- **Écarts de valeur 2022-2023** : lecture OCR ; 59 des 64 sont sur la page 17, où des lignes ont été "
           "mal attribuées par l'OCR. Ils ne sont pas vérifiés un par un ; aucun écart de ce type n'existe "
           "dans les exercices lus en texte.",
@@ -120,10 +119,14 @@ def main():
           "(`recuperer_2023_2024.py`) ; la comparaison porte donc sur les autres pages.",
           f"- Détail cellule par cellule : `validation/ecarts_pdf.csv` ({n(len(ecarts))} lignes).\n"]
 
-    L += ["## 3. Valeurs aberrantes probables\n",
-          "Lignes de délai, durée ou taux dont la colonne « Total » dépasse toutes les autres colonnes : "
-          "le total a vraisemblablement été additionné. Ces valeurs sont publiées telles quelles (CSV et "
-          "PDF concordent) ; elles ne sont pas corrigées, faute de pouvoir recalculer une moyenne pondérée.\n",
+    L += ["## 3. Totaux de délais additionnés (corrigés)\n",
+          "Lignes de délai moyen ou médian dont la colonne « Total » dépasse toutes les colonnes d'âge, ce "
+          "qui est impossible pour une moyenne ou une médiane d'ensemble : le total publié est la somme des "
+          "groupes (CSV et PDF concordent). `corriger_totaux.py` les remplace dans `corrections/valeurs.csv` : "
+          "délai moyen = moyenne pondérée par le nombre de personnes (le calcul observé dans environ 90 % des "
+          "totaux corrects) ; délai médian = médiane des médianes des groupes (approximation : la vraie "
+          "médiane ne peut pas être recalculée). La valeur publiée reste dans la note de chaque cellule et "
+          "dans la table `valeurs`.\n",
           "| Exercice | Établissement | Page | Lignes | Cellules |", "|---|---|---|---|---:|"]
     groupes = {}
     for a, e, nom, p, l, c, v, m, lib in ab:

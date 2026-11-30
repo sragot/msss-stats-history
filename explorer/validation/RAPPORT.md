@@ -25,33 +25,32 @@ Toutes les cellules, additionnées par établissement et par cellule des deux c�
 - Écart : 2021-2022, établissement 11045317, page 17, ligne 2, colonne 9 : Stats.xlsx = 601, CSV = 4808.
 - Écart : 2021-2022, établissement 11045317, page 17, ligne 3, colonne 9 : Stats.xlsx = 521, CSV = 3304.
 
-Les deux écarts sont des corrections faites à la main dans Stats.xlsx : le total des délais moyen et médian avait été additionné (4 808 = somme des 8 groupes d'âge ; 601 = 4 808 ÷ 8, 521 = médiane). Ils sont repris dans `corrections/valeurs.csv` et signalés dans le visualiseur.
+Les deux écarts sont des corrections faites à la main dans Stats.xlsx : le total des délais moyen et médian avait été additionné (4 808 = somme des 8 groupes d'âge). Ces cellules font partie des totaux corrigés de la section 3 (601 y devient 701,94, la moyenne pondérée).
 
 Les cellules ambiguës de 2011-2012 et 2012-2013 sont sur la page 1 (plusieurs installations sur la même ligne).
 
 ## 2. Rapports PDF remplis
 
-Chaque cellule lue dans le PDF d'un établissement est comparée à la même cellule de la base. Une case vide du PDF vaut 0. 2022-2023 est lu par OCR (PDF numérisés) : les cellules non lues ne sont pas comptées, seules les valeurs lues sont comparées.
+Chaque cellule lue dans le PDF d'un établissement est comparée à la même cellule de la base, avant les corrections ponctuelles de la section 3. Une case vide du PDF vaut 0. 2022-2023 est lu par OCR (PDF numérisés) : les cellules non lues ne sont pas comptées, seules les valeurs lues sont comparées.
 
 | Exercice | PDF | Identiques | Arrondi d'affichage | Écarts de valeur | Base seulement | PDF seulement |
 |---|---:|---:|---:|---:|---:|---:|
 | 2014-2015 | 24 | 22 958 | 1 370 | 0 | 126 | 1 081 |
 | 2020-2021 | 19 | 23 378 | 0 | 0 | 0 | 0 |
-| 2021-2022 | 19 | 24 113 | 0 | 2 | 0 | 0 |
+| 2021-2022 | 19 | 24 115 | 0 | 0 | 0 | 0 |
 | 2022-2023 | 19 | 17 709 | 0 | 64 | 1 409 | 243 |
 | 2023-2024 | 19 | 24 483 | 800 | 0 | 232 | 11 |
 | 2024-2025 | 19 | 24 015 | 636 | 0 | 255 | 23 |
 
 - **Arrondi d'affichage** : le PDF affiche 1 décimale (ou un entier) et le CSV 2 décimales, ou l'inverse (en 2014-2015, le CSV arrondit les moyennes à l'entier).
-- **Écarts de valeur 2021-2022** : les 2 corrections de Samuel (la base contient la valeur corrigée, le PDF la valeur publiée).
 - **Écarts de valeur 2022-2023** : lecture OCR ; 59 des 64 sont sur la page 17, où des lignes ont été mal attribuées par l'OCR. Ils ne sont pas vérifiés un par un ; aucun écart de ce type n'existe dans les exercices lus en texte.
 - **Base seulement / PDF seulement** : surtout des cellules que le lecteur de PDF ne trouve pas (ligne de total au bas d'une page, liste d'installations des pages 1 et 2) ; en 2014-2015, le PDF contient les pages de détail 5A, 5B, 6A, 6B, 13A et 13B, absentes du CSV publié (seuls les sommaires 4T, 5T, 6T et 13T y sont).
 - **2023-2024** : les pages 9, 11, 13, 13-1, 13-2, 14 et 15 du CSV sont reprises des PDF (`recuperer_2023_2024.py`) ; la comparaison porte donc sur les autres pages.
-- Détail cellule par cellule : `validation/ecarts_pdf.csv` (3 446 lignes).
+- Détail cellule par cellule : `validation/ecarts_pdf.csv` (3 444 lignes).
 
-## 3. Valeurs aberrantes probables
+## 3. Totaux de délais additionnés (corrigés)
 
-Lignes de délai, durée ou taux dont la colonne « Total » dépasse toutes les autres colonnes : le total a vraisemblablement été additionné. Ces valeurs sont publiées telles quelles (CSV et PDF concordent) ; elles ne sont pas corrigées, faute de pouvoir recalculer une moyenne pondérée.
+Lignes de délai moyen ou médian dont la colonne « Total » dépasse toutes les colonnes d'âge, ce qui est impossible pour une moyenne ou une médiane d'ensemble : le total publié est la somme des groupes (CSV et PDF concordent). `corriger_totaux.py` les remplace dans `corrections/valeurs.csv` : délai moyen = moyenne pondérée par le nombre de personnes (le calcul observé dans environ 90 % des totaux corrects) ; délai médian = médiane des médianes des groupes (approximation : la vraie médiane ne peut pas être recalculée). La valeur publiée reste dans la note de chaque cellule et dans la table `valeurs`.
 
 | Exercice | Établissement | Page | Lignes | Cellules |
 |---|---|---|---|---:|
@@ -62,7 +61,7 @@ Lignes de délai, durée ou taux dont la colonne « Total » dépasse toutes les
 | 2020-2021 | CISSS de la Montérégie-Ouest | 18 | 2, 3, 5, 6, 8, 9, 11, 12, 14, 15 | 10 |
 | 2020-2021 | CISSS de la Montérégie-Ouest | 19 | 2, 3, 5, 6, 8, 9, 11, 12, 14, 15 | 10 |
 | 2020-2021 | CISSS de la Montérégie-Ouest | 20 | 17, 18, 20, 21, 23, 24 | 6 |
-| 2021-2022 | CISSS de la Montérégie-Ouest | 17 | 5, 6, 8, 9 | 4 |
+| 2021-2022 | CISSS de la Montérégie-Ouest | 17 | 2, 3, 5, 6, 8, 9 | 6 |
 | 2021-2022 | CISSS de la Montérégie-Ouest | 18 | 2, 3, 5, 6, 8, 9, 11, 12, 14, 15 | 10 |
 | 2021-2022 | CISSS de la Montérégie-Ouest | 19 | 2, 3, 5, 6, 8, 9, 11, 12, 14, 15 | 10 |
 | 2021-2022 | CISSS de la Montérégie-Ouest | 20 | 17, 18, 20, 21, 23, 24 | 6 |
@@ -72,4 +71,4 @@ Lignes de délai, durée ou taux dont la colonne « Total » dépasse toutes les
 | 2024-2025 | CISSS de Laval | 18 | 14 | 1 |
 | 2024-2025 | CIUSSS du Centre-Ouest-de-l'Île-de-Montréal | 19 | 5, 8, 15 | 3 |
 
-Liste complète : `validation/aberrations.csv` (73 cellules).
+Liste complète : `validation/aberrations.csv` (75 cellules).
