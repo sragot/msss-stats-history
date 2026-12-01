@@ -54,6 +54,16 @@ h2 { font-size: 22px; margin: 0 0 6px; }
 .fonctions span { color: var(--doux); font-size: 14px; }
 .notes { background: var(--accent-doux); border-radius: 8px; padding: 16px 20px; font-size: 15px; }
 .notes p { margin: 0 0 8px; } .notes p:last-child { margin: 0; }
+.texte { max-width: 50em; }
+.texte p { margin: 0 0 12px; }
+.parties { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.parties article { background: var(--feuille); border: 1px solid var(--trait); border-radius: 8px;
+  padding: 18px 20px; display: flex; flex-direction: column; }
+.parties article p:last-child { margin-top: auto; padding-top: 8px; }
+.parties h3 { margin: 0 0 8px; font-size: 18px; }
+.parties p { margin: 0 0 8px; font-size: 15px; }
+.etiquette { color: var(--accent); font-size: 13px !important; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .04em; }
 footer { color: var(--doux); font-size: 13px; padding: 32px 0 40px; }
 code { font-size: .92em; }
 </style>
@@ -77,9 +87,78 @@ code { font-size: .92em; }
 </header>
 <main class="contenu">
   <section>
+    <h2>De quoi s'agit-il ?</h2>
+    <div class="texte">
+      <p>Chaque année, les établissements du réseau de la santé et des services sociaux du Québec remplissent des
+        <strong>rapports statistiques annuels</strong> : des formulaires normalisés (AS-478, AS-480, AS-481,
+        AS-484, AS-485) qui décrivent leurs activités — usagers desservis, places et jours de présence,
+        admissions et départs, lieux de résidence, intégration au travail, demandes de services, listes et délais
+        d'attente. Le ministère de la Santé et des Services sociaux (MSSS) publie ensuite, pour chaque exercice
+        financier, une base de données qui regroupe tous les établissements et les rapports PDF de chacun.</p>
+      <p>Ce dépôt rassemble ces publications depuis 2010-2011, ainsi que les Contours financiers et les Comptes
+        de la santé, et ajoute des outils pour les lire et les comparer.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Pourquoi ce dépôt ?</h2>
+    <div class="texte">
+      <p><strong>Garder une trace.</strong> La page du MSSS ne présente plus que les exercices récents (depuis
+        2020-2021) ; les fichiers plus anciens sont difficiles à retrouver et peuvent disparaître. Ici, chaque
+        fichier est conservé tel que publié, daté et versionné, et reste lisible hors ligne.</p>
+      <p><strong>Rendre les années comparables.</strong> D'un exercice à l'autre, le formulaire change (pages
+        renumérotées, groupes d'âge redéfinis), les fichiers changent de format, et les établissements ont été
+        fusionnés dans les CISSS et CIUSSS en 2015. Comparer 2012 et 2024 demande donc de reconstituer les
+        formulaires et de relier les données équivalentes.</p>
+      <p><strong>Vérifier les chiffres.</strong> En recoupant les bases de données et les rapports PDF, on repère
+        les erreurs des fichiers publiés ; elles sont documentées et corrigées à part, sans toucher aux
+        originaux.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Les trois parties du dépôt</h2>
+    <div class="parties">
+      <article>
+        <p class="etiquette">1 · Archives statiques</p>
+        <h3>Les fichiers tels que publiés</h3>
+        <p>Un dossier par rapport, un sous-dossier par exercice : la base de données (CSV, parfois dans un ZIP)
+          et les rapports PDF par établissement. Rien n'y est modifié. Tous les rapports sont concernés.</p>
+        <p><a class="btn sec" href="#rapports">Voir la liste des rapports</a></p>
+      </article>
+      <article>
+        <p class="etiquette">2 · Visualisation dynamique</p>
+        <h3>L'explorateur de formulaires AS-485</h3>
+        <p>Les pages du formulaire AS-485 reconstituées pour les 15 exercices, avec leurs libellés : choisissez
+          l'exercice, la page et la portée (Québec, région ou établissement, avant ou après la réforme de 2015).
+          Lien stable, export CSV et référence à citer pour chaque vue.</p>
+        <p><a class="btn" href="explorer/site/">Ouvrir l'explorateur</a></p>
+      </article>
+      <article>
+        <p class="etiquette">3 · Vue thématique</p>
+        <h3>L'évolution dans le temps</h3>
+        <p>Les données AS-485 regroupées par thème (logement, internat et foyers, travail, services externes,
+          listes d'attente, population, santé mentale) et suivies d'un exercice à l'autre malgré les changements
+          de formulaire. Chaque valeur renvoie à la page brute d'où elle vient.</p>
+        <p><a class="btn" href="explorer/site/temps.html">Ouvrir les thèmes</a></p>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>Utiliser ces données</h2>
+    <div class="notes">
+      <p>Ce dépôt est un miroir fidèle, pas une publication scientifique : la source est le MSSS
+        (<a href="https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/rapports-statistiques-annuels">page des rapports statistiques annuels</a>). Citez le MSSS et l'exercice ; le bouton
+        « Citer » de l'explorateur produit la référence.</p>
+      <p>Les fichiers publiés ne sont jamais modifiés. Les corrections de l'explorateur AS-485 (pages reprises
+        des PDF, totaux additionnés par erreur) sont dans <a href="https://github.com/sragot/msss-stats-history/tree/main/explorer/corrections">
+        <code>explorer/corrections/</code></a>, et la validation dans
+        <a href="https://github.com/sragot/msss-stats-history/blob/main/explorer/validation/RAPPORT.md"><code>explorer/validation/RAPPORT.md</code></a>.</p>
+      <p>Mise à jour des fichiers : voir <a href="https://github.com/sragot/msss-stats-history/blob/main/MISE-A-JOUR.md"><code>MISE-A-JOUR.md</code></a>.</p>
+    </div>
+  </section>
+  <section id="rapports">
     <h2>Rapports archivés</h2>
-    <p class="intro">Chaque dossier contient, par exercice financier, la base de données publiée (CSV, parfois
-      dans un ZIP) et les rapports PDF remplis par les établissements, tels que publiés par le MSSS.</p>
+    <p class="intro">Par exercice financier : la base de données publiée et les rapports PDF remplis par les
+      établissements.</p>
     <div class="grille">
       <article class="carte vedette">
         <h3>AS-485</h3>
@@ -160,38 +239,10 @@ code { font-size: .92em; }
       </article>
     </div>
   </section>
-  <section>
-    <h2>Explorateur AS-485</h2>
-    <p class="intro">Le formulaire AS-485 (centres de réadaptation en déficience intellectuelle et en trouble du
-      spectre de l'autisme) est reconstitué page par page pour les 15 exercices, de 2010-2011 à 2024-2025.</p>
-    <ul class="fonctions">
-      <li><strong>Pages fidèles au formulaire</strong><span>Chaque page avec ses libellés, pour le Québec, une
-        région ou un établissement, avant et après la réforme de 2015.</span></li>
-      <li><strong>Évolution et thèmes</strong><span>Logement, travail, listes d'attente, population… suivis
-        d'un exercice à l'autre, avec un lien vers chaque page brute.</span></li>
-      <li><strong>Lien stable, export et citation</strong><span>Toute vue a son adresse, s'exporte en CSV et
-        donne une référence APA ou BibTeX.</span></li>
-      <li><strong>Données vérifiées</strong><span>Comparées cellule par cellule aux rapports PDF ; les erreurs
-        des fichiers publiés sont corrigées à part et signalées.</span></li>
-    </ul>
-  </section>
-  <section>
-    <h2>Utiliser ces données</h2>
-    <div class="notes">
-      <p>Ce dépôt est un miroir fidèle, pas une publication scientifique : la source est le MSSS
-        (<a href="https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/rapports-statistiques-annuels">page des rapports statistiques annuels</a>). Citez le MSSS et l'exercice ; le bouton
-        « Citer » de l'explorateur produit la référence.</p>
-      <p>Les fichiers publiés ne sont jamais modifiés. Les corrections de l'explorateur AS-485 (pages reprises
-        des PDF, totaux additionnés par erreur) sont dans <a href="https://github.com/sragot/msss-stats-history/tree/main/explorer/corrections">
-        <code>explorer/corrections/</code></a>, et la validation dans
-        <a href="https://github.com/sragot/msss-stats-history/blob/main/explorer/validation/RAPPORT.md"><code>explorer/validation/RAPPORT.md</code></a>.</p>
-      <p>Mise à jour des fichiers : voir <a href="https://github.com/sragot/msss-stats-history/blob/main/MISE-A-JOUR.md"><code>MISE-A-JOUR.md</code></a>.</p>
-    </div>
-  </section>
 </main>
 <footer class="contenu">
   Données : Ministère de la Santé et des Services sociaux du Québec. Page générée par
-  <code>explorer/build_accueil.py</code> au commit a3b1351 (2026-12-01).
+  <code>explorer/build_accueil.py</code> au commit d7fb587 (2026-12-01).
 </footer>
 </body>
 </html>
