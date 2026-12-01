@@ -240,6 +240,11 @@ code {{ font-size: .92em; }}
         des PDF, totaux additionnés par erreur) sont dans <a href="{DEPOT}/tree/main/explorer/corrections">
         <code>explorer/corrections/</code></a>, et la validation dans
         <a href="{DEPOT}/blob/main/explorer/validation/RAPPORT.md"><code>explorer/validation/RAPPORT.md</code></a>.</p>
+      <p>Licence : le travail de transformation (gabarits, équivalences, corrections, données du visualiseur et
+        exports) est sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>,
+        © Samuel Ragot ; le code est sous licence MIT. Les fichiers du MSSS restent soumis aux conditions du MSSS.
+        Toute réutilisation crédite le MSSS pour les données et Samuel Ragot pour la transformation
+        (<a href="{DEPOT}/blob/main/LICENCE-DONNEES.md"><code>LICENCE-DONNEES.md</code></a>).</p>
       <p>Mise à jour des fichiers : voir <a href="{DEPOT}/blob/main/MISE-A-JOUR.md"><code>MISE-A-JOUR.md</code></a>.</p>
     </div>
   </section>
@@ -252,7 +257,8 @@ code {{ font-size: .92em; }}
   </section>
 </main>
 <footer class="contenu">
-  Données : Ministère de la Santé et des Services sociaux du Québec. Page générée par
+  Données : Ministère de la Santé et des Services sociaux du Québec. Transformation : Samuel Ragot,
+  <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Page générée par
   <code>explorer/build_accueil.py</code>{f" au commit {h} ({date})" if h else ""}.
 </footer>
 </body>

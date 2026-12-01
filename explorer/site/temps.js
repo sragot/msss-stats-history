@@ -420,12 +420,13 @@ function citations() {
   const per = `${ANNEES[0]} à ${ANNEES[ANNEES.length - 1]}`;
   const titre = `${FORM_NOM}, exercices ${per}, ${quoi}, ${nomEntite()}`;
   const apa = `Ministère de la Santé et des Services sociaux du Québec. (${ANNEES[0].slice(0, 4)}-${ANNEES[ANNEES.length - 1].slice(5)}). ` +
-    `${titre} [Données]. Consulté avec l'Explorateur AS-485, msss-stats-history${ver}. ${url} (consulté le ${date})`;
+    `${titre} [Données]. Transformation : S. Ragot, Explorateur AS-485, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
   const bib = `@misc{as485_evolution_${(etat.vue === "serie" ? etat.serie : etat.theme).replace(/[^A-Za-z0-9]/g, "_")},
   author       = {{Ministère de la Santé et des Services sociaux du Québec}},
   title        = {{${titre}}},
   year         = {${ANNEES[ANNEES.length - 1].slice(5)}},
-  howpublished = {Explorateur AS-485, msss-stats-history${ver}},
+  howpublished = {Transformation : Samuel Ragot, Explorateur AS-485, msss-stats-history${ver}},
+  note         = {Données transformées sous licence CC BY 4.0},
   url          = {${url}},
   urldate      = {${auj.toISOString().slice(0, 10)}}
 }`;

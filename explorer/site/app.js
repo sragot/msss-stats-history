@@ -379,16 +379,16 @@ function citations() {
   const ver = META.commit ? ` (version ${META.commit})` : "";
   const titre = `${FORM_NOM}, exercice ${etat.annee}, page ${etat.page}, ${nomEntite()}`;
   const apa = `Ministère de la Santé et des Services sociaux du Québec. (${etat.annee}). ${titre} [Données]. ` +
-    `Consulté avec l'Explorateur AS-485, msss-stats-history${ver}. ${url} (consulté le ${date})`;
+    `Transformation : S. Ragot, Explorateur AS-485, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
   const cle = `as485_${etat.annee.replace("-", "_")}_p${etat.page.replace("-", "_")}`;
   const bib = `@misc{${cle},
   author       = {{Ministère de la Santé et des Services sociaux du Québec}},
   title        = {{${titre}}},
   year         = {${etat.annee.slice(5)}},
-  howpublished = {Explorateur AS-485, msss-stats-history${ver}},
+  howpublished = {Transformation : Samuel Ragot, Explorateur AS-485, msss-stats-history${ver}},
   url          = {${url}},
   urldate      = {${auj.toISOString().slice(0, 10)}},
-  note         = {Exercice financier ${etat.annee}}
+  note         = {Exercice financier ${etat.annee}. Données transformées sous licence CC BY 4.0}
 }`;
   return { apa, bib };
 }
