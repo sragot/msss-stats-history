@@ -139,12 +139,26 @@ def lire_page(lines, start, suite=None):
     return vals, (cur[0], cur[1]) if cur else None
 
 
+CODE_SEUL = re.compile(r"\((\d{1,2}[A-Z])\)\s*$")
+
+
+def code_sans_page(lines):
+    """Titre terminé par « (13A) » sans le mot PAGE (page 13A des rapports 2014-2015)."""
+    for i, ln in enumerate(lines[:3]):
+        m = CODE_SEUL.search(" ".join(w["text"] for w in ln["words"]))
+        if m:
+            return m.group(1), i
+    return None, None
+
+
 def lire_pages(pages_lines) -> dict:
     """Parcourt les pages d'un PDF ; une page sans en-tête AS-485 continue la page précédente."""
     out = {}
     code, suite = None, None
     for lines in pages_lines:
         c, idx, _ = find_page(lines)
+        if c is None:
+            c, idx = code_sans_page(lines)
         if c is not None:
             code, start, init = c, idx + 1, None
         elif code is not None and suite is not None and not any(

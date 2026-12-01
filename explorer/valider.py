@@ -112,9 +112,10 @@ def main():
           "mal attribuées par l'OCR. Ils ne sont pas vérifiés un par un ; aucun écart de ce type n'existe "
           "dans les exercices lus en texte.",
           "- **Base seulement / PDF seulement** : surtout des cellules que le lecteur de PDF ne trouve pas "
-          "(ligne de total au bas d'une page, liste d'installations des pages 1 et 2) ; en 2014-2015, le "
-          "PDF contient les pages de détail 5A, 5B, 6A, 6B, 13A et 13B, absentes du CSV publié (seuls les "
-          "sommaires 4T, 5T, 6T et 13T y sont).",
+          "(ligne de total au bas d'une page, liste d'installations des pages 1 et 2).",
+          "- **2014-2015** : les pages de détail 5A, 5B, 6A, 6B, 13A et 13B, absentes du CSV publié (seuls les "
+          "sommaires 5T, 6T et 13T y sont), sont reprises des PDF (`recuperer_2014_2015.py`) ; pour chaque "
+          "établissement, ligne et colonne, A + B = T publié (2 713 cellules, aucun écart).",
           "- **2023-2024** : les pages 9, 11, 13, 13-1, 13-2, 14 et 15 du CSV sont reprises des PDF "
           "(`recuperer_2023_2024.py`) ; la comparaison porte donc sur les autres pages.",
           f"- Détail cellule par cellule : `validation/ecarts_pdf.csv` ({n(len(ecarts))} lignes).\n"]

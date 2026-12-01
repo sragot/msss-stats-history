@@ -35,6 +35,8 @@ En 2011-2012 et 2012-2013, les doublons sont sur la page 1 (liste des installati
 
 En 2023-2024, le CSV publié a perdu les numéros de ligne de certaines sections. Exemple, CISSS du Bas-Saint-Laurent, page 9, colonne 1 : le CSV donne trois valeurs pour la ligne 1 (78, 85, 153), alors que le PDF rempli les place aux lignes 11 (TSA), 4 (DI) et 1 (DITSA). En fait, chaque ligne d'un groupe reçoit les valeurs de toutes les lignes du groupe, et les pages 14 et 15 sont croisées entre elles. Ces pages (9, 11, 13, 13-1, 13-2, 14, 15) sont reprises des PDF remplis par `recuperer_2023_2024.py` (fichier `corrections/2023-2024_pdf.csv`, table `corrections`) : pour chaque établissement et colonne, les valeurs lues dans le PDF sont exactement celles du CSV, seule leur ligne change.
 
+En 2014-2015, le CSV publié ne contient que les sommaires 5T, 6T et 13T ; les pages de détail 5A, 5B, 6A, 6B, 13A et 13B (DI et TSA) sont reprises des PDF remplis par `recuperer_2014_2015.py` (fichier `corrections/2014-2015_pdf.csv`). Pour chaque établissement, ligne et colonne, A + B égale le sommaire publié.
+
 ## Pages présentes par exercice
 
 | Exercice | Pages |

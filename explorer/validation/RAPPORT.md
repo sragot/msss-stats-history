@@ -35,7 +35,7 @@ Chaque cellule lue dans le PDF d'un établissement est comparée à la même cel
 
 | Exercice | PDF | Identiques | Arrondi d'affichage | Écarts de valeur | Base seulement | PDF seulement |
 |---|---:|---:|---:|---:|---:|---:|
-| 2014-2015 | 24 | 22 958 | 1 370 | 0 | 126 | 1 081 |
+| 2014-2015 | 24 | 26 228 | 1 370 | 0 | 126 | 23 |
 | 2020-2021 | 19 | 23 378 | 0 | 0 | 0 | 0 |
 | 2021-2022 | 19 | 24 115 | 0 | 0 | 0 | 0 |
 | 2022-2023 | 19 | 17 709 | 0 | 64 | 1 409 | 243 |
@@ -44,9 +44,10 @@ Chaque cellule lue dans le PDF d'un établissement est comparée à la même cel
 
 - **Arrondi d'affichage** : le PDF affiche 1 décimale (ou un entier) et le CSV 2 décimales, ou l'inverse (en 2014-2015, le CSV arrondit les moyennes à l'entier).
 - **Écarts de valeur 2022-2023** : lecture OCR ; 59 des 64 sont sur la page 17, où des lignes ont été mal attribuées par l'OCR. Ils ne sont pas vérifiés un par un ; aucun écart de ce type n'existe dans les exercices lus en texte.
-- **Base seulement / PDF seulement** : surtout des cellules que le lecteur de PDF ne trouve pas (ligne de total au bas d'une page, liste d'installations des pages 1 et 2) ; en 2014-2015, le PDF contient les pages de détail 5A, 5B, 6A, 6B, 13A et 13B, absentes du CSV publié (seuls les sommaires 4T, 5T, 6T et 13T y sont).
+- **Base seulement / PDF seulement** : surtout des cellules que le lecteur de PDF ne trouve pas (ligne de total au bas d'une page, liste d'installations des pages 1 et 2).
+- **2014-2015** : les pages de détail 5A, 5B, 6A, 6B, 13A et 13B, absentes du CSV publié (seuls les sommaires 5T, 6T et 13T y sont), sont reprises des PDF (`recuperer_2014_2015.py`) ; pour chaque établissement, ligne et colonne, A + B = T publié (2 713 cellules, aucun écart).
 - **2023-2024** : les pages 9, 11, 13, 13-1, 13-2, 14 et 15 du CSV sont reprises des PDF (`recuperer_2023_2024.py`) ; la comparaison porte donc sur les autres pages.
-- Détail cellule par cellule : `validation/ecarts_pdf.csv` (3 444 lignes).
+- Détail cellule par cellule : `validation/ecarts_pdf.csv` (2 386 lignes).
 
 ## 3. Totaux de délais additionnés (corrigés)
 

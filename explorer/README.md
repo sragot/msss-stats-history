@@ -60,6 +60,7 @@ Exporte la base et les gabarits dans `explorer/site/data/` (fichiers `.js`, envi
 ## Validation
 
 ```
+python3 explorer/recuperer_2014_2015.py   # pages de détail 2014-2015 (5A … 13B) reprises des PDF -> corrections/2014-2015_pdf.csv
 python3 explorer/recuperer_2023_2024.py   # pages 2023-2024 reprises des PDF -> corrections/2023-2024_pdf.csv
 python3 explorer/corriger_totaux.py      # totaux de délais additionnés -> corrections/valeurs.csv
 python3 explorer/build_db.py
