@@ -1,20 +1,26 @@
-/* Explorateur AS-485, évolution dans le temps.
+/* Évolution dans le temps pour le jeu courant du registre window.SITE (data/site.js).
    Deux vues, tous les paramètres dans l'URL :
      ?vue=theme&theme=logement&portee=…&id=…&col=total|toutes   lignes d'un thème × exercices
      ?vue=serie&serie=<famille:page:ligne.colonne>&portee=…&id=…  une cellule × exercices
    Une « série » relie les cellules équivalentes des familles de formulaires
-   (explorer/equivalences/series.json, exporté dans data/series.js). */
+   (explorer/equivalences/series.json, exporté dans data/series.js).
+   Le jeu courant et ses valeurs (nom du formulaire, préfixe des exports, vues) sont lus
+   dans le registre window.SITE, généré depuis explorer/datasets/. */
 "use strict";
 
-const META = window.AS485.meta;
-const SER = window.AS485.series;
+const SITE = window.SITE;
+const DS = SITE.datasets[SITE.courant];   // jeu courant (déclaration explorer/datasets/<id>/dataset.json)
+const NS = window[DS.prefixe_export];      // namespace des données exportées (window.AS485)
+const META = NS.meta;
+const SER = NS.series;
 const $ = (id) => document.getElementById(id);
+const PAGE = location.pathname.split("/").pop() || "index.html";
+const VUE = (DS.vues || []).find((v) => v.page === PAGE) || {};
 const NF = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 2 });
 const ANNEES = Object.keys(META.annees).sort();
 const THEMES = SER.themes.themes;
 const NON_ADDITIF = /moyen|médian|median|durée|duree|taux|délai|delai|%/i;
-const FORM_NOM = "Rapport statistique annuel des centres de réadaptation en déficience intellectuelle " +
-  "et en trouble du spectre de l'autisme (AS-485)";
+const FORM_NOM = DS.form_nom;
 
 let etat = { vue: "theme", theme: THEMES[0].id, serie: "", portee: "quebec", id: "", col: "total" };
 const DATA = {};   // annee -> cellules
@@ -49,8 +55,8 @@ function charger(src) {
 async function toutCharger() {
   const fams = [...new Set(ANNEES.map((a) => META.annees[a].famille))];
   await Promise.all([...ANNEES.map((a) => charger(`data/${a}.js`)), ...fams.map((f) => charger(`data/gabarits/${f}.js`))]);
-  for (const a of ANNEES) DATA[a] = window.AS485["annee:" + a].cellules;
-  for (const f of fams) GAB[f] = window.AS485["gabarit:" + f];
+  for (const a of ANNEES) DATA[a] = NS["annee:" + a].cellules;
+  for (const f of fams) GAB[f] = NS["gabarit:" + f];
 }
 function nomEtab(no) { return (META.etablissements[no] || {}).nom || no; }
 function nomEntite() {
@@ -269,7 +275,7 @@ function rendreTheme() {
   const lignes = lignesTheme(theme);
   const refAnnee = (fam) => META.familles[fam].annees.slice(-1)[0];
   let h = `<div class="entete"><div><span class="etiq">Territoire :</span> <strong>${esc(nomEntite())}</strong></div>
-    <div class="code">AS-485 · Thème</div>
+    <div class="code">${esc(DS.titre)} · Thème</div>
     <div><span class="etiq">Exercices :</span> ${ANNEES[0]} à ${ANNEES[ANNEES.length - 1]}</div>
     <div class="code etiq">${etat.col === "toutes" ? "Toutes les colonnes" : "Colonne Total"}</div></div>`;
   h += `<h2 class="titre-page">${esc(theme.titre)}</h2>`;
@@ -300,7 +306,7 @@ function rendreTheme() {
   h += fermer();
   h += notes();
   $("feuille").innerHTML = h;
-  document.title = `AS-485 · ${theme.titre} – ${nomEntite()}`;
+  document.title = `${DS.titre} · ${theme.titre} – ${nomEntite()}`;
   if ($("ariane-detail")) $("ariane-detail").textContent = `Thème : ${theme.titre} · ${nomEntite()}`;
 }
 
@@ -314,7 +320,7 @@ function rendreSerie() {
   const i0 = recent ? recent.info : infoCellule(fam0, page0, l0, c0);
   const nums = vals.map((v) => (v.absente || v.ambigu || v.nonAdditif ? null : v.v));
   let h = `<div class="entete"><div><span class="etiq">Territoire :</span> <strong>${esc(nomEntite())}</strong></div>
-    <div class="code">AS-485 · Évolution d'une cellule</div>
+    <div class="code">${esc(DS.titre)} · Évolution d'une cellule</div>
     <div><span class="etiq">Première forme :</span> famille ${esc(fam0)}, page ${esc(page0)}, ligne ${esc(l0)}, colonne ${esc(c0)}</div>
     <div class="code etiq">Série ${esc(etat.serie)}</div></div>`;
   h += `<h2 class="titre-page">${esc(i0.ligne)} · ${esc(i0.col)}</h2>`;
@@ -339,7 +345,7 @@ function rendreSerie() {
     h += `<p class="aide">Thème : ${themes.map((t) => `<a href="?${esc(new URLSearchParams({ vue: "theme", theme: t.id, col: "toutes", portee: etat.portee, ...(etat.portee !== "quebec" ? { id: etat.id } : {}) }))}">${esc(t.titre)}</a>`).join(", ")}</p>`;
   h += notes();
   $("feuille").innerHTML = h;
-  document.title = `AS-485 · ${i0.ligne} – ${nomEntite()}`;
+  document.title = `${DS.titre} · ${i0.ligne} – ${nomEntite()}`;
   if ($("ariane-detail")) $("ariane-detail").textContent = `${i0.ligne} · ${i0.col} · ${nomEntite()}`;
 }
 
@@ -441,7 +447,7 @@ function exporter() {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([contenu], { type: "text/csv;charset=utf-8" }));
   const ent = etat.portee === "quebec" ? "quebec" : `${etat.portee}-${etat.id}`;
-  a.download = `AS485_evolution_${etat.vue === "serie" ? etat.serie.replace(/[:.]/g, "_") : etat.theme}_${ent}.csv`;
+  a.download = `${DS.prefixe_export}_evolution_${etat.vue === "serie" ? etat.serie.replace(/[:.]/g, "_") : etat.theme}_${ent}.csv`;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -455,12 +461,12 @@ function citations() {
   const per = `${ANNEES[0]} à ${ANNEES[ANNEES.length - 1]}`;
   const titre = `${FORM_NOM}, exercices ${per}, ${quoi}, ${nomEntite()}`;
   const apa = `Ministère de la Santé et des Services sociaux du Québec. (${ANNEES[0].slice(0, 4)}-${ANNEES[ANNEES.length - 1].slice(5)}). ` +
-    `${titre} [Données]. Transformation : S. Ragot, Explorateur AS-485, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
-  const bib = `@misc{as485_evolution_${(etat.vue === "serie" ? etat.serie : etat.theme).replace(/[^A-Za-z0-9]/g, "_")},
+    `${titre} [Données]. Transformation : S. Ragot, ${DS.nom_explorateur}, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
+  const bib = `@misc{${DS.cle_citation}_evolution_${(etat.vue === "serie" ? etat.serie : etat.theme).replace(/[^A-Za-z0-9]/g, "_")},
   author       = {{Ministère de la Santé et des Services sociaux du Québec}},
   title        = {{${titre}}},
   year         = {${ANNEES[ANNEES.length - 1].slice(5)}},
-  howpublished = {Transformation : Samuel Ragot, Explorateur AS-485, msss-stats-history${ver}},
+  howpublished = {Transformation : Samuel Ragot, ${DS.nom_explorateur}, msss-stats-history${ver}},
   note         = {Données transformées sous licence CC BY 4.0},
   url          = {${url}},
   urldate      = {${auj.toISOString().slice(0, 10)}}
@@ -510,6 +516,15 @@ $("feuille").addEventListener("click", (e) => {
 window.addEventListener("popstate", () => { lireURL(); actualiser(false); });
 
 $("version").textContent = META.commit ? `Données générées au commit ${META.commit}.` : "";
+/* Titre et en-tête de la page : lus dans le registre du jeu courant */
+document.title = VUE.titre || DS.nom_explorateur;
+const h1 = $("titre-site");
+if (h1) {
+  h1.textContent = DS.nom_explorateur + " ";
+  const petit = document.createElement("small");
+  petit.textContent = VUE.sous_titre || "";
+  h1.appendChild(petit);
+}
 lireURL();
 toutCharger().then(() => actualiser(false))
   .catch((err) => { $("feuille").innerHTML = `<p class="charge">${esc(err.message)}</p>`; });

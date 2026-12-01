@@ -1,0 +1,33 @@
+{
+  "id": "as485",
+  "titre": "AS-485",
+  "nom_explorateur": "Explorateur AS-485",
+  "form_nom": "Rapport statistique annuel des centres de réadaptation en déficience intellectuelle et en trouble du spectre de l'autisme (AS-485)",
+  "prefixe_export": "AS485",
+  "cle_citation": "as485",
+  "db": "as485.sqlite",
+  "source": "https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/donnees-systeme-sante-quebecois-services/rapports-statistiques-annuels",
+  "dossier_source": "AS485/",
+  "licence_donnees": "Fichiers du MSSS soumis aux conditions du MSSS ; transformation (gabarits, équivalences, corrections, données du visualiseur) sous CC BY 4.0, © Samuel Ragot (LICENCE-DONNEES.md)",
+  "licence_code": "MIT (LICENSE)",
+  "vues": [
+    {
+      "page": "index.html",
+      "menu": "Explorateur AS-485",
+      "titre": "Explorateur AS-485",
+      "sous_titre": "Rapport statistique annuel des centres de réadaptation en DI et TSA"
+    },
+    {
+      "page": "temps.html",
+      "menu": "Évolution et thèmes",
+      "titre": "Évolution AS-485",
+      "sous_titre": "Évolution dans le temps"
+    },
+    {
+      "page": "demographie.html",
+      "menu": "Démographie",
+      "titre": "Démographie AS-485",
+      "sous_titre": "Données démographiques"
+    }
+  ]
+}

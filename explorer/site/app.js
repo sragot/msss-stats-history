@@ -1,13 +1,20 @@
-/* Explorateur AS-485 : rend une page du formulaire pour un exercice et une portée
-   (Québec, région ou établissement) à partir des gabarits et des cellules exportées
-   par explorer/build_site.py. Tous les paramètres sont dans l'URL. */
+/* Explorateur de formulaires : rend une page du formulaire du jeu courant pour un exercice
+   et une portée (Québec, région ou établissement) à partir des gabarits et des cellules
+   exportées par explorer/build_site.py. Tous les paramètres sont dans l'URL.
+   Le jeu courant et ses valeurs (nom du formulaire, préfixe des exports, vues) sont lus
+   dans le registre window.SITE (data/site.js, généré depuis explorer/datasets/). */
 "use strict";
 
-const META = window.AS485.meta;
+const SITE = window.SITE;
+const DS = SITE.datasets[SITE.courant];   // jeu courant (déclaration explorer/datasets/<id>/dataset.json)
+const NS = window[DS.prefixe_export];      // namespace des données exportées (window.AS485)
+const META = NS.meta;
+const PAGE = location.pathname.split("/").pop() || "index.html";
+const VUE = (DS.vues || []).find((v) => v.page === PAGE) || {};
+
 const $ = (id) => document.getElementById(id);
 const NF = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 2 });
-const FORM_NOM = "Rapport statistique annuel des centres de réadaptation en déficience intellectuelle " +
-  "et en trouble du spectre de l'autisme (AS-485)";
+const FORM_NOM = DS.form_nom;
 const ANNEES = Object.keys(META.annees).sort();
 
 let etat = { annee: ANNEES[ANNEES.length - 1], portee: "quebec", id: "", page: "" };
@@ -30,8 +37,8 @@ function charger(src) {
 async function donnees(annee) {
   const fam = META.annees[annee].famille;
   await Promise.all([charger(`data/${annee}.js`), charger(`data/gabarits/${fam}.js`)]);
-  const d = window.AS485["annee:" + annee];
-  return { cellules: d.cellules, corrections: d.corrections || {}, gabarit: window.AS485["gabarit:" + fam] };
+  const d = NS["annee:" + annee];
+  return { cellules: d.cellules, corrections: d.corrections || {}, gabarit: NS["gabarit:" + fam] };
 }
 
 /* ---------- utilitaires ---------- */
@@ -262,7 +269,7 @@ function rendre() {
   const s = structurePage(etat.page, cells);
   let h = `<div class="entete">
     <div><span class="etiq">Établissement / territoire :</span> <strong>${esc(nomEntite())}</strong></div>
-    <div class="code">AS-485 · Page ${esc(etat.page)}</div>
+    <div class="code">${esc(DS.titre)} · Page ${esc(etat.page)}</div>
     <div><span class="etiq">Exercice financier :</span> ${esc(etat.annee)}
       ${etat.portee !== "etab" ? `<span class="etiq"> · établissements agrégés :</span> ${courant.etabs.length}` : ""}</div>
     <div class="code etiq">Famille de formulaire ${esc(ann.famille)}</div>
@@ -319,7 +326,7 @@ function rendre() {
   notes.push(`Source : ${esc(ann.source)}. Libellés : ${esc(META.familles[ann.famille].note)}`);
   h += `<div class="notes">${notes.map((n) => `<p>${n}</p>`).join("")}</div>`;
   f.innerHTML = h;
-  document.title = `AS-485 ${etat.annee} p. ${etat.page} – ${nomEntite()}`;
+  document.title = `${DS.titre} ${etat.annee} p. ${etat.page} – ${nomEntite()}`;
   const fil = $("ariane-detail");
   if (fil) fil.textContent = `${etat.annee} · page ${etat.page} · ${nomEntite()}`;
 }
@@ -423,7 +430,7 @@ function telecharger(nom, contenu) {
 }
 function nomFichier(suffixe) {
   const ent = etat.portee === "quebec" ? "quebec" : `${etat.portee}-${etat.id}`;
-  return `AS485_${etat.annee}_${ent}_${suffixe}.csv`;
+  return `${DS.prefixe_export}_${etat.annee}_${ent}_${suffixe}.csv`;
 }
 
 /* ---------- citation ---------- */
@@ -434,13 +441,13 @@ function citations() {
   const ver = META.commit ? ` (version ${META.commit})` : "";
   const titre = `${FORM_NOM}, exercice ${etat.annee}, page ${etat.page}, ${nomEntite()}`;
   const apa = `Ministère de la Santé et des Services sociaux du Québec. (${etat.annee}). ${titre} [Données]. ` +
-    `Transformation : S. Ragot, Explorateur AS-485, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
-  const cle = `as485_${etat.annee.replace("-", "_")}_p${etat.page.replace("-", "_")}`;
+    `Transformation : S. Ragot, ${DS.nom_explorateur}, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
+  const cle = `${DS.cle_citation}_${etat.annee.replace("-", "_")}_p${etat.page.replace("-", "_")}`;
   const bib = `@misc{${cle},
   author       = {{Ministère de la Santé et des Services sociaux du Québec}},
   title        = {{${titre}}},
   year         = {${etat.annee.slice(5)}},
-  howpublished = {Transformation : Samuel Ragot, Explorateur AS-485, msss-stats-history${ver}},
+  howpublished = {Transformation : Samuel Ragot, ${DS.nom_explorateur}, msss-stats-history${ver}},
   url          = {${url}},
   urldate      = {${auj.toISOString().slice(0, 10)}},
   note         = {Exercice financier ${etat.annee}. Données transformées sous licence CC BY 4.0}
@@ -502,7 +509,7 @@ $("feuille").addEventListener("click", async (e) => {
   const td = e.target.closest("td.lien-serie");
   if (!td) return;
   await charger("data/series.js");
-  const ser = window.AS485.series;
+  const ser = NS.series;
   const fam = META.annees[etat.annee].famille;
   const pg = (courant.gabarit.alias || {})[etat.page] || etat.page;
   const i = (ser.familles[fam] || {})[`${pg}:${td.dataset.k}`];
@@ -517,5 +524,14 @@ document.addEventListener("keydown", (e) => {
 });
 
 $("version").textContent = META.commit ? `Données générées au commit ${META.commit}.` : "";
+/* Titre et en-tête de la page : lus dans le registre du jeu courant */
+document.title = VUE.titre || DS.nom_explorateur;
+const h1 = $("titre-site");
+if (h1) {
+  h1.textContent = DS.nom_explorateur + " ";
+  const petit = document.createElement("small");
+  petit.textContent = VUE.sous_titre || "";
+  h1.appendChild(petit);
+}
 lireURL();
 actualiser(false).catch((err) => { $("feuille").innerHTML = `<p class="charge">${esc(err.message)}</p>`; });

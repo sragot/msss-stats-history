@@ -1,4 +1,5 @@
-/* Explorateur AS-485, données démographiques (reconstruction des onglets « Populational data » et
+/* Données démographiques du jeu courant du registre window.SITE (data/site.js, généré depuis
+   explorer/datasets/) — reconstruction des onglets « Populational data » et
    « Population (historical) » du classeur Stats.xlsx).
      ?annee=2022-2023&portee=quebec|region|etab&id=…
    Portrait d'un exercice : page 23 du formulaire (2013-2014 et après) ou pages 4A et 4B, ligne 08 (avant),
@@ -7,15 +8,19 @@
    variation et vieillissement, de 2010-2011 au dernier exercice. */
 "use strict";
 
-const META = window.AS485.meta;
-const POP = window.AS485.population || { quebec: {}, regions: {}, annee: {}, statut: {} };
+const SITE = window.SITE;
+const DS = SITE.datasets[SITE.courant];   // jeu courant (déclaration explorer/datasets/<id>/dataset.json)
+const NS = window[DS.prefixe_export];      // namespace des données exportées (window.AS485)
+const META = NS.meta;
+const POP = NS.population || { quebec: {}, regions: {}, annee: {}, statut: {} };
 const $ = (id) => document.getElementById(id);
+const PAGE = location.pathname.split("/").pop() || "index.html";
+const VUE = (DS.vues || []).find((v) => v.page === PAGE) || {};
 const NF = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 });
 const NF2 = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const PC = new Intl.NumberFormat("fr-CA", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const ANNEES = Object.keys(META.annees).sort();
-const FORM_NOM = "Rapport statistique annuel des centres de réadaptation en déficience intellectuelle " +
-  "et en trouble du spectre de l'autisme (AS-485)";
+const FORM_NOM = DS.form_nom;
 
 let etat = { annee: ANNEES[ANNEES.length - 1], portee: "quebec", id: "" };
 const DATA = {};
@@ -44,8 +49,8 @@ function charger(src) {
 async function toutCharger() {
   const fams = [...new Set(ANNEES.map((a) => META.annees[a].famille))];
   await Promise.all([...ANNEES.map((a) => charger(`data/${a}.js`)), ...fams.map((f) => charger(`data/gabarits/${f}.js`))]);
-  for (const a of ANNEES) DATA[a] = window.AS485["annee:" + a].cellules;
-  for (const f of fams) GAB[f] = window.AS485["gabarit:" + f];
+  for (const a of ANNEES) DATA[a] = NS["annee:" + a].cellules;
+  for (const f of fams) GAB[f] = NS["gabarit:" + f];
 }
 function nomEtab(no) { return (META.etablissements[no] || {}).nom || no; }
 function nomEntite() {
@@ -165,7 +170,7 @@ function rendrePortrait() {
   const { rem } = entites(a);
   let h = `<div class="entete"><div><span class="etiq">Territoire :</span> <strong>${esc(nomEntite())}</strong>` +
     `${rem ? ` <small class="etiq">(${esc(rem)})</small>` : ""}</div>
-    <div class="code">AS-485 · Démographie</div>
+    <div class="code">${esc(DS.titre)} · Démographie</div>
     <div><span class="etiq">Exercice :</span> ${esc(a)} (formulaire ${esc(fam)})</div>
     <div class="code etiq">Du 1er avril au 31 mars</div></div>`;
   if (!avant2013(a)) {
@@ -415,7 +420,7 @@ function actualiser(pousser = true) {
   remplirSelecteurs();
   EXPORT = [];
   $("feuille").innerHTML = rendrePortrait() + rendreHistorique() + notes();
-  document.title = `AS-485 · Démographie – ${nomEntite()}`;
+  document.title = `${DS.titre} · Démographie – ${nomEntite()}`;
   if ($("ariane-detail")) $("ariane-detail").textContent = `${nomEntite()} · ${etat.annee}`;
   const url = urlEtat();
   if (pousser && url !== location.href) history.pushState(null, "", url);
@@ -431,7 +436,7 @@ function exporter() {
   const contenu = "﻿" + out.map((l) => l.map(q).join(";")).join("\r\n") + "\r\n";
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([contenu], { type: "text/csv;charset=utf-8" }));
-  a.download = `AS485_demographie_${etat.annee}_${etat.portee === "quebec" ? "quebec" : `${etat.portee}-${etat.id}`}.csv`;
+  a.download = `${DS.prefixe_export}_demographie_${etat.annee}_${etat.portee === "quebec" ? "quebec" : `${etat.portee}-${etat.id}`}.csv`;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -444,12 +449,12 @@ function citations() {
   const per = `${ANNEES[0]} à ${ANNEES[ANNEES.length - 1]}`;
   const titre = `${FORM_NOM}, données démographiques (page 23 et pages 4A-4B), exercices ${per}, ${nomEntite()}`;
   const apa = `Ministère de la Santé et des Services sociaux du Québec. (${ANNEES[0].slice(0, 4)}-${ANNEES[ANNEES.length - 1].slice(5)}). ` +
-    `${titre} [Données]. Transformation : S. Ragot, Explorateur AS-485, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
-  const bib = `@misc{as485_demographie_${(etat.portee + "_" + (etat.id || "qc")).replace(/[^A-Za-z0-9]/g, "_")},
+    `${titre} [Données]. Transformation : S. Ragot, ${DS.nom_explorateur}, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
+  const bib = `@misc{${DS.cle_citation}_demographie_${(etat.portee + "_" + (etat.id || "qc")).replace(/[^A-Za-z0-9]/g, "_")},
   author       = {{Ministère de la Santé et des Services sociaux du Québec}},
   title        = {{${titre}}},
   year         = {${ANNEES[ANNEES.length - 1].slice(5)}},
-  howpublished = {Transformation : Samuel Ragot, Explorateur AS-485, msss-stats-history${ver}},
+  howpublished = {Transformation : Samuel Ragot, ${DS.nom_explorateur}, msss-stats-history${ver}},
   note         = {Données transformées sous licence CC BY 4.0},
   url          = {${url}},
   urldate      = {${auj.toISOString().slice(0, 10)}}
@@ -489,6 +494,15 @@ document.querySelectorAll("[data-copie]").forEach((b) =>
 window.addEventListener("popstate", () => { lireURL(); actualiser(false); });
 
 $("version").textContent = META.commit ? `Données générées au commit ${META.commit}.` : "";
+/* Titre et en-tête de la page : lus dans le registre du jeu courant */
+document.title = VUE.titre || DS.nom_explorateur;
+const h1 = $("titre-site");
+if (h1) {
+  h1.textContent = DS.nom_explorateur + " ";
+  const petit = document.createElement("small");
+  petit.textContent = VUE.sous_titre || "";
+  h1.appendChild(petit);
+}
 lireURL();
 toutCharger().then(() => actualiser(false))
   .catch((err) => { $("feuille").innerHTML = `<p class="charge">${esc(err.message)}</p>`; });

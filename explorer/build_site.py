@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""Exporte la base et les gabarits pour le visualiseur web (explorer/site/).
+"""Exporte la base et les gabarits d'un jeu de données pour le visualiseur web (explorer/site/).
+
+Le jeu est déclaré dans explorer/datasets/<id>/dataset.json (id, titres, nom du formulaire,
+préfixe des exports, source, licences, vues). Le script en déduit le registre global
+window.SITE (jeux déclarés et jeu courant), exporté dans data/site.js : les pages du
+visualiseur y lisent leurs valeurs (nom du formulaire, préfixe des exports, libellés)
+au lieu de constantes en dur.
 
 Les données sont écrites en fichiers .js (et non .json) pour que la page fonctionne aussi
-ouverte directement depuis le disque (file://), sans serveur.
+ouverte directement depuis le disque (file://), sans serveur. Le namespace global des
+données est le préfixe d'export du jeu (window.AS485 pour l'AS-485).
 
 Sorties :
-    explorer/site/data/meta.js           exercices, familles, régions, établissements
+    explorer/site/data/site.js           registre window.SITE (jeux déclarés, jeu courant)
+    explorer/site/data/meta.js           id du jeu, exercices, familles, régions, établissements
     explorer/site/data/<exercice>.js     cellules par établissement
     explorer/site/data/gabarits/<famille>.js
     explorer/site/data/series.js         cellule -> série (equivalences/series.json) et thèmes
@@ -14,7 +22,7 @@ Usage :
     python3 explorer/build_db.py        # si la base n'existe pas encore
     python3 explorer/build_gabarits.py  # si les gabarits ont changé
     python3 explorer/build_equivalences.py  # si les gabarits ou les équivalences ont changé
-    python3 explorer/build_site.py
+    python3 explorer/build_site.py [id]   # id du jeu déclaré (as485 par défaut)
 """
 from __future__ import annotations
 
@@ -22,6 +30,7 @@ import json
 import re
 import sqlite3
 import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -61,13 +70,27 @@ def poids_gabarit(g):
     return out
 
 ROOT = Path(__file__).resolve().parent.parent
-DB = ROOT / "explorer" / "as485.sqlite"
+DATASETS = ROOT / "explorer" / "datasets"
 GAB = ROOT / "explorer" / "gabarits"
 SITE = ROOT / "explorer" / "site"
 
 
-def js(var: str, obj) -> str:
-    return f"window.AS485 = window.AS485 || {{}};\nAS485[{json.dumps(var)}] = " + \
+def charger_dataset(ds_id: str) -> dict:
+    """Lit la déclaration d'un jeu : explorer/datasets/<id>/dataset.json."""
+    return json.loads((DATASETS / ds_id / "dataset.json").read_text(encoding="utf-8"))
+
+
+def charger_datasets() -> dict:
+    """Tous les jeux déclarés, indexés par id (registre window.SITE)."""
+    out = {}
+    for f in sorted(DATASETS.glob("*/dataset.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        out[d["id"]] = d
+    return out
+
+
+def js(var: str, obj, ns: str) -> str:
+    return f"window.{ns} = window.{ns} || {{}};\n{ns}[{json.dumps(var)}] = " + \
         json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
 
@@ -78,9 +101,19 @@ def num(v):
 
 
 def main():
-    con = sqlite3.connect(DB)
+    ds_id = sys.argv[1] if len(sys.argv) > 1 else "as485"
+    ds = charger_dataset(ds_id)
+    ns = ds["prefixe_export"]  # namespace global des données (window.AS485 pour l'AS-485)
+    db = ROOT / "explorer" / ds["db"]
+    con = sqlite3.connect(db)
     data = SITE / "data"
     (data / "gabarits").mkdir(parents=True, exist_ok=True)
+
+    # registre global des jeux de données, lu par les pages du visualiseur
+    site = {"courant": ds_id, "datasets": charger_datasets()}
+    (data / "site.js").write_text("window.SITE = " +
+                                  json.dumps(site, ensure_ascii=False, separators=(",", ":")) + ";\n",
+                                  encoding="utf-8")
 
     familles = {}
     for f in sorted(GAB.glob("*.json")):
@@ -88,7 +121,7 @@ def main():
         familles[g["famille"]] = {"annees": g["annees"], "note": g["note"], "source": g["source"]}
         g["unites"] = unites_gabarit(g)
         g["poids"] = poids_gabarit(g)
-        (data / "gabarits" / f"{g['famille']}.js").write_text(js("gabarit:" + g["famille"], g), encoding="utf-8")
+        (data / "gabarits" / f"{g['famille']}.js").write_text(js("gabarit:" + g["famille"], g, ns), encoding="utf-8")
     famille_de = {a: fam for fam, cfg in familles.items() for a in cfg["annees"]}
 
     annees = [a for (a,) in con.execute("SELECT annee FROM annees ORDER BY annee")]
@@ -114,7 +147,7 @@ def main():
                 "WHERE annee=?", (annee,)):
             corr[no][f"{page}:{ligne}.{col}"] = {"publiee": num(pub), "note": note}
         (data / f"{annee}.js").write_text(js("annee:" + annee, {"annee": annee, "cellules": cells,
-                                                                "corrections": corr}),
+                                                                "corrections": corr}, ns),
                                           encoding="utf-8")
         par_annee[annee] = {"famille": famille_de.get(annee), "source": sources[annee],
                             "etablissements": {no: noms[annee].get(no, etabs[no]["nom"]) for no in sorted(cells)},
@@ -130,9 +163,9 @@ def main():
                                 text=True, check=True).stdout.strip()
     except Exception:  # noqa: BLE001
         commit = ""
-    meta = {"annees": par_annee, "familles": familles, "regions": regions, "etablissements": etabs,
-            "commit": commit}
-    (data / "meta.js").write_text(js("meta", meta), encoding="utf-8")
+    meta = {"dataset": ds_id, "annees": par_annee, "familles": familles, "regions": regions,
+            "etablissements": etabs, "commit": commit}
+    (data / "meta.js").write_text(js("meta", meta, ns), encoding="utf-8")
 
     # séries (équivalences entre familles) : identifiants numérotés pour alléger le fichier
     series = json.loads((ROOT / "explorer" / "equivalences" / "series.json").read_text(encoding="utf-8"))
@@ -141,9 +174,10 @@ def main():
         par_famille[fam] = {k: ids.setdefault(sid, len(ids)) for k, sid in cells.items()}
     themes = json.loads((ROOT / "explorer" / "themes.json").read_text(encoding="utf-8"))
     (data / "series.js").write_text(js("series", {"ids": list(ids), "familles": par_famille,
-                                                  "themes": themes}), encoding="utf-8")
+                                                  "themes": themes}, ns), encoding="utf-8")
     total = sum(p.stat().st_size for p in data.rglob("*.js"))
-    print(f"{len(annees)} exercices, {len(etabs)} établissements, {total / 1e6:.1f} Mo dans {data}")
+    print(f"{len(annees)} exercices, {len(etabs)} établissements, {total / 1e6:.1f} Mo dans {data} "
+          f"(jeu {ds_id}, registre window.SITE dans data/site.js)")
 
 
 if __name__ == "__main__":

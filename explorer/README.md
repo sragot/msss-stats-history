@@ -3,6 +3,24 @@
 Outils pour visualiser les rapports statistiques AS-485 (CRDITSA) du MSSS. Les fichiers
 du dossier `AS485/` sont les sources de vérité : les scripts les lisent sans jamais les modifier.
 
+## Jeux de données déclarés (`dataset.json` et registre `window.SITE`)
+
+Chaque jeu de données du visualiseur est déclaré dans `explorer/datasets/<id>/dataset.json`
+(id, titre, nom du formulaire, préfixe de nom des exports CSV, clé de citation BibTeX,
+base SQLite, source, licences, et vues : pages du site et libellés de menu). Pour l'instant,
+seul l'AS-485 est déclaré (`explorer/datasets/as485/dataset.json`) : aucun changement visible.
+
+`build_site.py` (et `build_demographie.py`) lisent ces déclarations et génèrent le registre
+global `explorer/site/data/site.js` : `window.SITE = { courant, datasets }`, où `courant` est
+l'id du jeu exporté et `datasets` reprend toutes les déclarations. Le namespace des données
+exportées est le préfixe d'export du jeu (`window.AS485` pour l'AS-485) ; `meta.js` porte aussi
+l'id du jeu (`dataset`). Les pages du visualiseur (`index.html`, `temps.html`,
+`demographie.html`) chargent `data/site.js` et lisent titre, en-tête, nom du formulaire,
+préfixe des exports et clés de citation dans ce registre au lieu de constantes en dur.
+`build_accueil.py` construit les entrées du menu consacrées aux vues déclarées dans les
+`dataset.json` ; le menu injecté dans les pages du visualiseur est régénéré à partir de la
+même liste.
+
 ## Étape 1 : base SQLite
 
 ```
