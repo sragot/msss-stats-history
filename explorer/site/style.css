@@ -123,3 +123,4 @@ table.form td.v.lien-serie:hover { outline: 1px solid var(--accent); }
 .u { font-weight: normal; font-size: .8em; color: var(--doux); }
 h3 .u { margin-left: .6em; }
 table.form td.unite, table.form th.unite { font-size: .85em; color: var(--doux); white-space: nowrap; }
+.v.estime a { font-style: italic; }

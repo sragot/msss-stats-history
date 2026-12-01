@@ -19,12 +19,46 @@ Usage :
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import subprocess
 from collections import defaultdict
 from pathlib import Path
 
 from unites import unites_gabarit
+
+NON_COMPTE = re.compile(r"jours|délai|delai|moyen|médian|median", re.I)
+
+
+def poids_gabarit(g):
+    """Pondération des moyennes et médianes pour les sommes régionales et québécoises.
+
+    {page: {ligne: [ligne_poids, colonne_poids ou None]}} : une ligne « Délai moyen/médian » est pondérée
+    par la ligne « Nombre de … » qui la précède dans le bloc (même colonne) ; la « Durée moyenne de séjour »
+    par le total des départs et décès classés selon la durée de séjour (colonne Total)."""
+    out = {}
+    for code, p in g["pages"].items():
+        d = {}
+        classement = None
+        for b in p["blocs"]:
+            if "durée de séjour" in (b.get("titre") or "").lower():
+                tot = [int(c) for c, v in b["colonnes"].items() if (v or "").lower().startswith("total")]
+                fin = [int(l) for l, i in b["lignes"].items() if (i.get("libelle") or "").lower().startswith("total")]
+                if tot and fin:
+                    classement = [fin[-1], tot[0]]
+        for b in p["blocs"]:
+            compte = None
+            for ln, info in sorted(b["lignes"].items(), key=lambda kv: int(kv[0])):
+                lab = (info.get("libelle") or "").lower()
+                if "nombre" in lab and not NON_COMPTE.search(lab):
+                    compte = int(ln)
+                elif "durée moyenne de séjour" in lab and classement:
+                    d[ln] = classement
+                elif re.search(r"moyen|médian|median", lab) and compte:
+                    d[ln] = [compte, None]
+        if d:
+            out[code] = d
+    return out
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "explorer" / "as485.sqlite"
@@ -53,6 +87,7 @@ def main():
         g = json.loads(f.read_text(encoding="utf-8"))
         familles[g["famille"]] = {"annees": g["annees"], "note": g["note"], "source": g["source"]}
         g["unites"] = unites_gabarit(g)
+        g["poids"] = poids_gabarit(g)
         (data / "gabarits" / f"{g['famille']}.js").write_text(js("gabarit:" + g["famille"], g), encoding="utf-8")
     famille_de = {a: fam for fam, cfg in familles.items() for a in cfg["annees"]}
 

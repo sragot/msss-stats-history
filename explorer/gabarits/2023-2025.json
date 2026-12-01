@@ -922,7 +922,7 @@
    ],
    "blocs": [
     {
-     "titre": "Répartition des usagers desservis en Services d'adaptation et de réadaptation à la personne-DITSA (s-c/a 8050)",
+     "titre": "Services d'adaptation et de réadaptation à la personne-DITSA (s-c/a 8050)",
      "lignes": {
       "1": {
        "libelle": "Usagers différents desservis durant l'année",
@@ -1043,7 +1043,7 @@
    ],
    "blocs": [
     {
-     "titre": "Répartition des usagers desservis Lieu de résidence des usagers DITSA desservis",
+     "titre": "Lieu de résidence des usagers DITSA desservis",
      "lignes": {
       "1": {
        "libelle": "Milieu naturel (parents)",
@@ -1119,7 +1119,7 @@
    ],
    "blocs": [
     {
-     "titre": "Usagers recevant des services de l'assistance Ressources résidentielles - Assistance résidentielle continue-DI (s-c/a 7041)",
+     "titre": "Ressources résidentielles - Assistance résidentielle continue-DI (s-c/a 7041)",
      "lignes": {
       "1": {
        "libelle": "Usagers desservis durant l'année",
@@ -1203,7 +1203,7 @@
      }
     },
     {
-     "titre": "allocations pour assistance résidentielle continue-TSA Ressources résidentielles avec (s-c/a 7051)",
+     "titre": "Ressources résidentielles avec allocations pour assistance résidentielle continue-TSA (s-c/a 7051)",
      "lignes": {
       "10": {
        "libelle": "Usagers desservis durant l'année",
@@ -1231,7 +1231,7 @@
      }
     },
     {
-     "titre": "Ressources résidentielles - Assistance résidentielle",
+     "titre": "Ressources résidentielles - Assistance résidentielle continue-DITSA (s-c/a 7041)",
      "lignes": {
       "13": {
        "libelle": "continue-DITSA (s-c/a 7041) Usagers desservis durant l'année (L.1 + L.4)",
@@ -1259,7 +1259,7 @@
      }
     },
     {
-     "titre": "allocations pour assistance résidentielle continue-DITSA",
+     "titre": "Ressources résidentielles avec allocations pour assistance résidentielle continue-DITSA (s-c/a 7051)",
      "lignes": {
       "16": {
        "libelle": "Ressources résidentielles avec (s-c/a 7051) Usagers desservis durant l'année (L.7 + L.10)",
@@ -1295,7 +1295,7 @@
    ],
    "blocs": [
     {
-     "titre": "Usagers inscrits aux services d'adaptation (du 1 er avril au 31 mars) Déficience intellectuelle",
+     "titre": "Déficience intellectuelle",
      "lignes": {
       "1": {
        "libelle": "Usagers différents desservis durant l'année",
@@ -1315,8 +1315,8 @@
       "2": "5 à 11 ans",
       "3": "12 à 17 ans",
       "4": "18 à 21 ans",
-      "5": "- DITSA 22 à 44 ans",
-      "6": "(s-c/a 7001) 45 à 64 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
       "7": "65 à 74 ans",
       "8": "75 ans et plus",
       "9": "Total (C.1 à C.8)"
@@ -1387,7 +1387,7 @@
    ],
    "blocs": [
     {
-     "titre": "Sommaire des usagers inscrits aux Atelier de travail - DITSA (s-c/a 7011)",
+     "titre": "Atelier de travail - DITSA (s-c/a 7011)",
      "lignes": {
       "1": {
        "libelle": "Usagers desservis durant l'année",
@@ -1415,7 +1415,7 @@
      }
     },
     {
-     "titre": "Support des stages individuels - DITSA (s- c/a 7024)",
+     "titre": "Support des stages individuels - DITSA (s-c/a 7024)",
      "lignes": {
       "4": {
        "libelle": "Usagers desservis durant l'année",
@@ -1443,7 +1443,7 @@
      }
     },
     {
-     "titre": "Support des plateaux de travail - DITSA (s- c/a 7025)",
+     "titre": "Support des plateaux de travail - DITSA (s-c/a 7025)",
      "lignes": {
       "7": {
        "libelle": "Usagers desservis durant l'année",
@@ -1503,7 +1503,7 @@
    ],
    "blocs": [
     {
-     "titre": "Usagers inscrits aux services d'intégration Atelier de travail - DI (s-c/a 7011)",
+     "titre": "Atelier de travail - DI (s-c/a 7011)",
      "lignes": {
       "1": {
        "libelle": "Usagers desservis durant l'année",
@@ -1619,7 +1619,7 @@
    ],
    "blocs": [
     {
-     "titre": "Usagers inscrits aux services d'intégration Atelier de travail - TSA (s-c/a 7011)",
+     "titre": "Atelier de travail - TSA (s-c/a 7011)",
      "lignes": {
       "1": {
        "libelle": "Usagers desservis durant l'année",
@@ -1647,7 +1647,7 @@
      }
     },
     {
-     "titre": "Support des stages - TSA individuels (s-c/a 7024)",
+     "titre": "Support des stages individuels - TSA (s-c/a 7024)",
      "lignes": {
       "4": {
        "libelle": "Usagers desservis durant l'année",
@@ -1735,7 +1735,7 @@
    ],
    "blocs": [
     {
-     "titre": "Répartition des usagers ayant Région socio-sanitaire de provenance",
+     "titre": "Région sociosanitaire de provenance",
      "lignes": {
       "1": {
        "libelle": "01 – Bas-Saint-Laurent",
@@ -1823,15 +1823,15 @@
       }
      },
      "colonnes": {
-      "1": "des services Services d'adaptation et de réadaptation en contexte d'intégration communautaire- DITSA (s-c/a 7001) Nombre d'usagers",
-      "2": "d'intégration au Services d'adaptation et de réadaptation en contexte d'intégration communautaire- DITSA (s-c/a 7001) Nombre de présences",
-      "3": "travail selon la Atelier de travail- DITSA (s-c/a 7011) Nombre d'usagers",
-      "4": "provenance régionale Atelier de travail- DITSA (s-c/a 7011) Nombre de présences",
-      "5": "et le s-c/a Support des stages individuels- DITSA (s-c/a 7024) Nombre d'usagers",
-      "6": "Support des stages individuels- DITSA (s-c/a 7024) Nombre de présences",
-      "7": "Support des plateaux de travail- DITSA (s-c/a 7025) Nombre d'usagers",
-      "8": "Support des plateaux de travail- DITSA (s-c/a 7025) Nombre de présences",
-      "9": "Intégration à l'emploi- DITSA (s-c/a 7031) Nombre d'usagers"
+      "1": "Services d'adaptation et de réadaptation en contexte d'intégration communautaire-DITSA (s-c/a 7001) Nombre d'usagers",
+      "2": "Services d'adaptation et de réadaptation en contexte d'intégration communautaire-DITSA (s-c/a 7001) Nombre de présences",
+      "3": "Atelier de travail-DITSA (s-c/a 7011) Nombre d'usagers",
+      "4": "Atelier de travail-DITSA (s-c/a 7011) Nombre de présences",
+      "5": "Support des stages individuels-DITSA (s-c/a 7024) Nombre d'usagers",
+      "6": "Support des stages individuels-DITSA (s-c/a 7024) Nombre de présences",
+      "7": "Support des plateaux de travail-DITSA (s-c/a 7025) Nombre d'usagers",
+      "8": "Support des plateaux de travail-DITSA (s-c/a 7025) Nombre de présences",
+      "9": "Intégration à l'emploi-DITSA (s-c/a 7031) Nombre d'usagers"
      }
     }
    ]
@@ -1843,7 +1843,7 @@
    ],
    "blocs": [
     {
-     "titre": "Répartition des demandes de services Région socio-sanitaire de provenance",
+     "titre": "Région sociosanitaire de provenance",
      "lignes": {
       "1": {
        "libelle": "01 – Bas-Saint-Laurent",
@@ -1931,12 +1931,12 @@
       }
      },
      "colonnes": {
-      "1": "en Services d'adaptation et de réadaptation à la personne DI (s-c/a 8051) Nombre d'usagers",
-      "2": "adaptation/réadaptation Services d'adaptation et de réadaptation à la personne DI (s-c/a 8051) Nombre de HPS",
-      "3": "à la personne Services d'intervention comportementale intensive TSA (s-c/a 8052) Nombre d'usagers",
-      "4": "selon la provenance Services d'intervention comportementale intensive TSA (s-c/a 8052) Nombre de HPS",
-      "5": "régionale Services d'adaptation et de réadaptation à la personne TSA (s-c/a 8053) Nombre d'usagers",
-      "6": "et le s-c/a Services d'adaptation et de réadaptation à la personne TSA (s-c/a 8053) Nombre de HPS"
+      "1": "Services d'adaptation et de réadaptation à la personne DI (s-c/a 8051) Nombre d'usagers",
+      "2": "Services d'adaptation et de réadaptation à la personne DI (s-c/a 8051) Nombre de HPS",
+      "3": "Services d'intervention comportementale intensive TSA (s-c/a 8052) Nombre d'usagers",
+      "4": "Services d'intervention comportementale intensive TSA (s-c/a 8052) Nombre de HPS",
+      "5": "Services d'adaptation et de réadaptation à la personne TSA (s-c/a 8053) Nombre d'usagers",
+      "6": "Services d'adaptation et de réadaptation à la personne TSA (s-c/a 8053) Nombre de HPS"
      }
     }
    ]
@@ -1948,7 +1948,7 @@
    ],
    "blocs": [
     {
-     "titre": "Répartition des demandes de services Par type de déficience Reçues",
+     "titre": "Par type de déficience : reçues",
      "lignes": {
       "1": {
        "libelle": "– Déficience intellectuelle (DI)",
@@ -1976,7 +1976,7 @@
      }
     },
     {
-     "titre": "Reçues dont les services ont débutés",
+     "titre": "Par type de déficience : reçues dont les services ont débuté",
      "lignes": {
       "4": {
        "libelle": "– Déficience intellectuelle (DI)",
@@ -2004,7 +2004,7 @@
      }
     },
     {
-     "titre": "Fermées",
+     "titre": "Par type de déficience : fermées",
      "lignes": {
       "7": {
        "libelle": "– Déficience intellectuelle (DI)",
@@ -2040,7 +2040,7 @@
    ],
    "blocs": [
     {
-     "titre": "Nombre d'usagers différents Déficience intellectuelle (DI)",
+     "titre": "Déficience intellectuelle (DI)",
      "lignes": {
       "1": {
        "libelle": "– Nombre de personnes",
@@ -2116,7 +2116,7 @@
    ],
    "blocs": [
     {
-     "titre": "Nombre d'usagers en attente réadaptation en contexte d’intégration communautaire Services d’adaptation et de (s-c/a 7001)",
+     "titre": "Services d'adaptation et de réadaptation en contexte d'intégration communautaire (s-c/a 7001)",
      "lignes": {
       "1": {
        "libelle": "– Nombre de personnes",
@@ -2248,7 +2248,7 @@
    ],
    "blocs": [
     {
-     "titre": "Nombre d'usagers en attente réadaptation en contexte d’intégration communautaire Services d’adaptation et de (s-c/a 7001)",
+     "titre": "Services d'adaptation et de réadaptation en contexte d'intégration communautaire (s-c/a 7001)",
      "lignes": {
       "1": {
        "libelle": "– Nombre de personnes",
@@ -2380,7 +2380,7 @@
    ],
    "blocs": [
     {
-     "titre": "Répartition des usagers différents (du 1 er avril au 31 mars) Déficience (1)",
+     "titre": "Déficience (usagers différents)",
      "lignes": {
       "1": {
        "libelle": "Déficience intellectuelle",
@@ -2408,7 +2408,7 @@
      }
     },
     {
-     "titre": "Type de résidence (2) CLIENTÈLE HISTORIQUE",
+     "titre": "Clientèle historique : type de résidence (nombre de clients)",
      "lignes": {
       "4": {
        "libelle": "Ressource de type familial (RTF)",
