@@ -17,3 +17,12 @@ l'exercice n'est pas finalisé) et les rapports PDF par établissement.
 Voir [MISE-A-JOUR.md](MISE-A-JOUR.md) pour le plan de vérification périodique
 des pages du MSSS et la logique de mise à jour (pas encore automatisé — ce
 document sert de spécification pour quand ce sera construit).
+
+## Licence
+
+- Le travail de transformation (gabarits, équivalences, corrections, base et données du visualiseur,
+  validation) est sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr),
+  © Samuel Ragot : voir [LICENCE-DONNEES.md](LICENCE-DONNEES.md).
+- Le code (scripts et visualiseur) est sous licence MIT : voir [LICENSE](LICENSE).
+- Les fichiers du MSSS (CSV, PDF) sont des copies de documents publics et restent soumis aux conditions du MSSS.
+  Citez le MSSS comme source des données.

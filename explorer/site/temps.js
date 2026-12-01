@@ -111,16 +111,20 @@ function pagesDonnees(annee, pageGab) {
 }
 
 /* infos d'une cellule de gabarit */
+function uniteDe(fam, page, l, c) {
+  return (((GAB[fam] || {}).unites || {})[page] || {})[`${l}.${c}`] || "";
+}
 function infoCellule(fam, page, l, c) {
+  const u = uniteDe(fam, page, l, c);
   const p = GAB[fam] && GAB[fam].pages[page];
-  if (!p) return { titre: "", bloc: "", ligne: `Ligne ${l}`, col: `Colonne ${c}` };
+  if (!p) return { titre: "", bloc: "", ligne: `Ligne ${l}`, col: `Colonne ${c}`, unite: u };
   for (const b of p.blocs) {
     if (b.lignes[l]) {
       return { titre: p.titre || "", bloc: b.titre || "", ligne: b.lignes[l].libelle || `Ligne ${l}`,
-        col: b.colonnes[c] || `Colonne ${c}` };
+        col: b.colonnes[c] || `Colonne ${c}`, unite: u };
     }
   }
-  return { titre: p.titre || "", bloc: "", ligne: `Ligne ${l}`, col: `Colonne ${c}` };
+  return { titre: p.titre || "", bloc: "", ligne: `Ligne ${l}`, col: `Colonne ${c}`, unite: u };
 }
 
 /* valeur d'une série pour un exercice et la portée */
@@ -170,15 +174,16 @@ function sparkline(vals, larg = 120, haut = 24) {
   return `<svg class="spark" viewBox="0 0 ${larg} ${haut}" width="${larg}" height="${haut}" aria-hidden="true">` +
     `<path d="${d}"/></svg>`;
 }
-function graphique(annees, vals) {
-  const L = 720, H = 240, g = 56, d = 28, h = 14, b = 28;
+function graphique(annees, vals, unite = "") {
+  const L = 720, H = 240, g = 56, d = 28, h = 26, b = 28;
   const ys = vals.filter((v) => typeof v === "number");
   if (ys.length < 2) return "";
   let min = Math.min(0, ...ys), max = Math.max(...ys);
   if (max === min) max = min + 1;
   const x = (i) => g + (i / (annees.length - 1)) * (L - g - d);
   const y = (v) => h + (1 - (v - min) / (max - min)) * (H - h - b);
-  let s = `<svg class="graphique" viewBox="0 0 ${L} ${H}" role="img" aria-label="Évolution de la valeur par exercice">`;
+  let s = `<svg class="graphique" viewBox="0 0 ${L} ${H}" role="img" aria-label="Évolution de la valeur par exercice${unite ? " (" + esc(unite) + ")" : ""}">`;
+  if (unite) s += `<text class="axe" x="${g}" y="12" text-anchor="start">${esc(unite)}</text>`;
   for (const t of [min, (min + max) / 2, max]) {
     s += `<line class="grille" x1="${g}" x2="${L - d}" y1="${y(t)}" y2="${y(t)}"/>` +
       `<text class="axe" x="${g - 6}" y="${y(t) + 4}" text-anchor="end">${NF.format(Math.round(t))}</text>`;
@@ -196,7 +201,7 @@ function graphique(annees, vals) {
   s += `<path class="ligne" d="${chemin}"/>`;
   vals.forEach((v, i) => {
     if (typeof v === "number")
-      s += `<circle class="point" cx="${x(i)}" cy="${y(v)}" r="3.5"><title>${annees[i]} : ${NF.format(v)}</title></circle>`;
+      s += `<circle class="point" cx="${x(i)}" cy="${y(v)}" r="3.5"><title>${annees[i]} : ${NF.format(v)}${unite ? " " + esc(unite) : ""}</title></circle>`;
   });
   return s + `</svg>`;
 }
@@ -220,7 +225,8 @@ function lignesTheme(theme) {
           const sidx = SER.familles[famille][`${page}:${l}.${c}`];
           if (sidx === undefined) continue;
           out.push({ titrePage: p.titre, page, fam: famille, bloc: b.titre || "", ligne: l, col: c, sidx,
-            libelle: b.lignes[l].libelle || `Ligne ${l}`, entete: b.colonnes[c] || "" });
+            libelle: b.lignes[l].libelle || `Ligne ${l}`, entete: b.colonnes[c] || "",
+            unite: uniteDe(famille, page, l, c) });
         }
       }
     }
@@ -245,18 +251,18 @@ function rendreTheme() {
       pageCourante = r.page; blocCourant = null;
       h += `<section class="bloc"><h3>Page ${esc(r.page)} – ${esc(r.titrePage)} ` +
         `<a class="brut" href="${esc(urlPage(refAnnee(r.fam), r.page))}">page brute ${esc(refAnnee(r.fam))}</a></h3>` +
-        `<table class="form temps"><thead><tr><th>Description</th><th class="no">L.</th>` +
+        `<table class="form temps"><thead><tr><th>Description</th><th class="no">L.</th><th class="unite">Unité</th>` +
         (etat.col === "toutes" ? `<th>Colonne</th>` : "") +
         ANNEES.map((a) => `<th>${a.slice(2, 4)}-${a.slice(7)}</th>`).join("") + `<th>Tendance</th></tr></thead><tbody>`;
     }
     if (r.bloc !== blocCourant) {
       blocCourant = r.bloc;
-      if (r.bloc) h += `<tr class="groupe"><td colspan="${ANNEES.length + 3 + (etat.col === "toutes")}">${esc(r.bloc)}</td></tr>`;
+      if (r.bloc) h += `<tr class="groupe"><td colspan="${ANNEES.length + 4 + (etat.col === "toutes")}">${esc(r.bloc)}</td></tr>`;
     }
     const vals = ANNEES.map((a) => valeur(a, r.sidx));
     const serie = SER.ids[r.sidx];
     h += `<tr><td class="lib"><a href="?${esc(new URLSearchParams({ vue: "serie", serie, portee: etat.portee, ...(etat.portee !== "quebec" ? { id: etat.id } : {}) }))}" title="Voir l'évolution de cette cellule">${esc(r.libelle)}</a></td>` +
-      `<td class="no">${String(r.ligne).padStart(2, "0")}</td>` +
+      `<td class="no">${String(r.ligne).padStart(2, "0")}</td><td class="unite">${esc(r.unite)}</td>` +
       (etat.col === "toutes" ? `<td class="lib-col">${esc(r.entete)}</td>` : "") +
       vals.map((v, i) => celluleHTML(ANNEES[i], v)).join("") +
       `<td class="spark-td">${sparkline(vals.map((v) => (v.absente || v.ambigu || v.nonAdditif ? null : v.v)))}</td></tr>`;
@@ -282,7 +288,8 @@ function rendreSerie() {
     <div class="code etiq">Série ${esc(etat.serie)}</div></div>`;
   h += `<h2 class="titre-page">${esc(i0.ligne)} · ${esc(i0.col)}</h2>`;
   h += `<p class="sous-titre">${esc(i0.titre)}${i0.bloc ? " — " + esc(i0.bloc) : ""}</p>`;
-  h += graphique(ANNEES, nums);
+  if (i0.unite) h += `<p class="sous-titre"><span class="etiq">Unité :</span> <strong>${esc(i0.unite)}</strong></p>`;
+  h += graphique(ANNEES, nums, i0.unite);
   h += `<section class="bloc"><table class="form"><thead><tr><th>Exercice</th><th>Famille</th><th>Page</th>` +
     `<th class="no">Ligne</th><th class="no">Col.</th><th>Libellé dans le formulaire de l'exercice</th><th>Valeur</th></tr></thead><tbody>`;
   vals.forEach((r, i) => {
@@ -314,6 +321,9 @@ function notes() {
     "À la refonte de 2013-2014, les groupes d'âge et la structure des pages changent : peu de cellules ont un " +
     "équivalent avant 2013-2014.",
   ];
+  n.push("Unités : délais d'attente et durée de séjour en jours, HPS en heures de prestation de services, taux en " +
+    "pourcentage et présence en demi-journée, selon les notes explicatives du MSSS. Les autres unités (usagers, places, " +
+    "dossiers, demandes) sont déduites des libellés du formulaire.");
   const omis = ANNEES.filter((a) => META.annees[a].zeros_omis);
   if (omis.length) n.push(`Le fichier ${omis.join(", ")} omet les zéros : une cellule absente y vaut 0.`);
   if (etat.portee !== "etab")
@@ -377,7 +387,7 @@ function actualiser(pousser = true) {
 /* ---------- export et citation ---------- */
 function exporter() {
   const out = [["vue", "theme_ou_serie", "portee", "code_entite", "entite", "serie", "libelle_ligne", "entete_colonne",
-    "exercice", "famille", "page", "ligne", "colonne", "valeur", "remarque"]];
+    "exercice", "famille", "page", "ligne", "colonne", "valeur", "unite", "remarque"]];
   const rangs = etat.vue === "serie"
     ? [{ sidx: IDX[etat.serie] }]
     : lignesTheme(THEMES.find((t) => t.id === etat.theme));
@@ -388,7 +398,7 @@ function exporter() {
       const rem = v.ambigu ? "ambigu" : v.nonAdditif ? "non additif" : v.v === null ? "aucune valeur" : "";
       out.push([etat.vue, etat.vue === "serie" ? etat.serie : etat.theme, etat.portee, etat.portee === "quebec" ? "" : etat.id,
         nomEntite(), SER.ids[r.sidx], v.info.ligne, v.info.col, a, v.fam, v.page, v.l, v.c,
-        typeof v.v === "number" && !v.nonAdditif ? String(v.v).replace(".", ",") : "", [rem, v.rem].filter(Boolean).join(" ; ")]);
+        typeof v.v === "number" && !v.nonAdditif ? String(v.v).replace(".", ",") : "", v.info.unite, [rem, v.rem].filter(Boolean).join(" ; ")]);
     }
   }
   const q = (x) => { const s = texte(x); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
@@ -410,12 +420,13 @@ function citations() {
   const per = `${ANNEES[0]} à ${ANNEES[ANNEES.length - 1]}`;
   const titre = `${FORM_NOM}, exercices ${per}, ${quoi}, ${nomEntite()}`;
   const apa = `Ministère de la Santé et des Services sociaux du Québec. (${ANNEES[0].slice(0, 4)}-${ANNEES[ANNEES.length - 1].slice(5)}). ` +
-    `${titre} [Données]. Consulté avec l'Explorateur AS-485, msss-stats-history${ver}. ${url} (consulté le ${date})`;
+    `${titre} [Données]. Transformation : S. Ragot, Explorateur AS-485, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
   const bib = `@misc{as485_evolution_${(etat.vue === "serie" ? etat.serie : etat.theme).replace(/[^A-Za-z0-9]/g, "_")},
   author       = {{Ministère de la Santé et des Services sociaux du Québec}},
   title        = {{${titre}}},
   year         = {${ANNEES[ANNEES.length - 1].slice(5)}},
-  howpublished = {Explorateur AS-485, msss-stats-history${ver}},
+  howpublished = {Transformation : Samuel Ragot, Explorateur AS-485, msss-stats-history${ver}},
+  note         = {Données transformées sous licence CC BY 4.0},
   url          = {${url}},
   urldate      = {${auj.toISOString().slice(0, 10)}}
 }`;
