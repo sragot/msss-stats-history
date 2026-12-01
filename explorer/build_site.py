@@ -85,6 +85,8 @@ def charger_datasets() -> dict:
     out = {}
     for f in sorted(DATASETS.glob("*/dataset.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("type", "formulaire") != "formulaire":  # ex. « tableau » : pas de pages du visualiseur
+            continue
         out[d["id"]] = d
     return out
 

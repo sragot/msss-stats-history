@@ -1,0 +1,14 @@
+/* Page « tableau » des Contours financiers (contours.html) — complète style.css */
+
+/* marque visuelle de la rupture 2015-2016 → 2016-2017 entre deux colonnes d'exercices */
+table.form th.rupt, table.form td.rupt { border-left: 3px solid var(--alerte-trait); }
+
+/* écart en % d'un exercice à l'autre, sous la valeur (mode évolution) */
+table.form td.v .var { display: block; font-size: .85em; color: var(--doux); font-weight: normal; }
+
+/* cellule en doublon (RSS 09 en 2024-2025) : valeurs listées dans l'infobulle, non additionnées */
+table.form td.v.doublon { background: var(--alerte); text-align: center; cursor: help; }
+
+/* ligne et colonne des grands totaux du fichier */
+table.form tr.total td { font-weight: 600; background: #fafbfc; }
+table.form th.total { background: #eef2f6; }

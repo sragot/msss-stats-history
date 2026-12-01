@@ -76,6 +76,19 @@ Exporte la base et les gabarits dans `explorer/site/data/` (fichiers `.js`, envi
 - « Citer » : référence APA et BibTeX avec le lien stable.
 - Un clic sur une valeur ouvre son évolution dans le temps.
 
+## Contours financiers (jeu « tableau », étape 3 du plan de généralisation)
+
+```
+python3 explorer/build_contours.py        # xlsx -> datasets/contours/observations.csv + rapport_controle.md
+python3 explorer/build_contours_site.py   # observations.csv + dataset.json -> site/data/contours.js
+python3 explorer/build_accueil.py         # pages racine + menu (entrée « Dépenses par programmes »)
+```
+
+Ouvrir ensuite `explorer/site/contours.html` (fonctionne aussi en `file://`) : vues D et B,
+mode « par exercice » (régions × programmes) et « évolution » (programmes × exercices, rupture
+2015-2016 → 2016-2017 reliée avec avertissement), état dans l'URL, export CSV et « Citer ».
+`build_site.py` continue d'ignorer ce jeu, qui n'est pas de type « formulaire ».
+
 ## Évolution dans le temps et thèmes (étape 4)
 
 ```
