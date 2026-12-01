@@ -13,13 +13,13 @@
  ],
  "pages": {
   "1": {
-   "titre": "Places autorisées en installation et services externes pour la clientèle ayant une déficience intellectuelle et un trouble du",
+   "titre": "Places autorisées en installation et services externes pour la clientèle ayant une déficience intellectuelle et un trouble du spectre de l'autisme",
    "pdf_pages": [
     6
    ],
    "blocs": [
     {
-     "titre": "Places autorisées en spectre de l'autisme",
+     "titre": "Places autorisées en installation et services externes pour la clientèle ayant une déficience intellectuelle et un trouble du spectre de l'autisme",
      "lignes": {
       "1": {
        "libelle": "",
@@ -183,11 +183,11 @@
       }
      },
      "colonnes": {
-      "1": "installation et services Code de l'installation (99999999)",
-      "2": "externes pour la clientèle ayant Nom de l'installation",
-      "3": "une déficience Places autorisées au permis Internat",
-      "4": "intellectuelle et un Places autorisées au permis Atelier de travail",
-      "5": "trouble du Places autorisées au permis Centre pour activités de jour"
+      "1": "Code l'installation (99999999)",
+      "2": "Nom de l'installation",
+      "3": "Places autorisées au permis Internat",
+      "4": "Places autorisées au permis Atelier de travail",
+      "5": "Places autorisées au permis Centre pour activités de jour"
      }
     },
     {
@@ -212,7 +212,7 @@
    ],
    "blocs": [
     {
-     "titre": "Jours-présence et taux",
+     "titre": "Jours-présence et taux d'occupation en installation de la clientèle ayant une déficience intellectuelle ou un trouble du spectre de l'autisme",
      "lignes": {
       "1": {
        "libelle": "",
@@ -376,12 +376,12 @@
       }
      },
      "colonnes": {
-      "1": "d'occupation en installation Code de l'installation (99999999)",
-      "2": "de la clientèle ayant une Nom de l'installation",
-      "3": "déficience intellectuelle Jours- présence Internat",
-      "4": "ou un trouble Nombre de lits dressés (au 31 mars)",
-      "5": "du spectre de Taux d'occupation (C.3 / C.6 x 100)",
-      "6": "l'autisme Nombre potentiel maximal de jours- présence (C.4 x 366 )"
+      "1": "Code de l'installation (99999999)",
+      "2": "Nom de l'installation",
+      "3": "Jours-présence Internat",
+      "4": "Nombre de lits dressés (au 31 mars)",
+      "5": "Taux d'occupation (C.3 / C.6 x 100)",
+      "6": "Nombre potentiel maximal de jours- présence (C.4 x 366 )"
      }
     }
    ]
@@ -578,8 +578,8 @@
       }
      },
      "colonnes": {
-      "1": "internat-DI par",
-      "2": "groupe d'âge"
+      "1": "internat-DI",
+      "2": "par groupe d'âge"
      }
     },
     {
