@@ -288,7 +288,7 @@ def attach_labels_below(lines, start, blocs):
 
 
 def extract(pdf_path: Path) -> dict:
-    out = {"source": str(pdf_path.relative_to(ROOT)), "pages": {}}
+    out = {"source": pdf_path.relative_to(ROOT).as_posix(), "pages": {}}
     with pdfplumber.open(pdf_path) as pdf:
         for pno, p in enumerate(pdf.pages, 1):
             lines = group_lines(split_words(p.extract_words(y_tolerance=1)))

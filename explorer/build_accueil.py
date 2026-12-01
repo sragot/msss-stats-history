@@ -11,6 +11,7 @@ Usage :
 from __future__ import annotations
 
 import html
+import json
 import re
 import subprocess
 from collections import Counter, defaultdict
@@ -18,6 +19,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
+DATASETS = ROOT / "explorer" / "datasets"
 DEPOT = "https://github.com/sragot/msss-stats-history"
 SOURCE = ("https://www.quebec.ca/sante/systeme-et-services-de-sante/organisation-des-services/"
           "donnees-systeme-sante-quebecois-services/rapports-statistiques-annuels")
@@ -169,19 +171,28 @@ nav.menu a.licence:hover { color: #fff; text-decoration: underline; }
 @media print { nav.menu { display: none; } }
 """
 
-# Menu commun à tout le site. Les prochaines sections (autres formulaires AS-478, AS-480, AS-481, AS-484,
-# données financières et cadre financier : Contours financiers, Comptes de la santé) s'ajoutent ici ; le menu
-# des pages du visualiseur est régénéré à partir de cette liste.
-MENU = [
-    ("index.html", "Accueil"),
-    ("rapports.html", "Rapports archivés"),
-    ("explorer/site/", "Explorateur AS-485"),
-    ("explorer/site/temps.html", "Évolution et thèmes"),
-    ("explorer/site/demographie.html", "Démographie"),
-    ("a-propos.html", "À propos"),
-    ("utiliser.html", "Utiliser les données"),
-    (DEPOT, "GitHub"),
-]
+def datasets():
+    """Jeux de données déclarés (explorer/datasets/<id>/dataset.json), triés par id.
+    Chaque jeu déclare ses vues (pages du visualiseur et libellés de menu)."""
+    out = []
+    for f in sorted(DATASETS.glob("*/dataset.json")):
+        out.append(json.loads(f.read_text(encoding="utf-8")))
+    return out
+
+
+def href_vue(page):
+    """Lien de menu d'une vue du visualiseur (la page d'accueil du site pointe sur le dossier)."""
+    return "explorer/site/" if page == "index.html" else "explorer/site/" + page
+
+
+# Menu commun à tout le site : sections fixes, plus une entrée par vue de chaque jeu déclaré
+# dans explorer/datasets/ (aucun autre jeu n'étant déclaré, aucune entrée nouvelle n'apparaît) ;
+# le menu des pages du visualiseur est régénéré à partir de cette liste.
+MENU = (
+    [("index.html", "Accueil"), ("rapports.html", "Rapports archivés")]
+    + [(href_vue(v["page"]), v["menu"]) for ds in datasets() for v in ds.get("vues", [])]
+    + [("a-propos.html", "À propos"), ("utiliser.html", "Utiliser les données"), (DEPOT, "GitHub")]
+)
 
 
 def menu(courant, ariane, prefixe="", classes="collant"):
@@ -395,9 +406,9 @@ def main():
     for nom, contenu in pages.items():
         (ROOT / nom).write_text(contenu, encoding="utf-8")
     (ROOT / "menu.css").write_text(MENU_CSS, encoding="utf-8")
-    menu_visualiseur("index.html", "explorer/site/", "Explorateur AS-485")
-    menu_visualiseur("temps.html", "explorer/site/temps.html", "Évolution et thèmes")
-    menu_visualiseur("demographie.html", "explorer/site/demographie.html", "Démographie")
+    for ds in datasets():
+        for v in ds.get("vues", []):
+            menu_visualiseur(v["page"], href_vue(v["page"]), v["menu"])
     print(f"{', '.join(pages)} écrits : {len(RAPPORTS)} séries, {total_bd} bases de données, {total_pdf} PDF")
 
 
