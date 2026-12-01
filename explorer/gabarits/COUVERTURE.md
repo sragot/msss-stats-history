@@ -17,8 +17,8 @@ Produit par `explorer/build_gabarits.py`. Pour chaque exercice : part des cellul
 | 2015-2023 | 2020-2021 | 3556 | 100% | 96% | 95% |
 | 2015-2023 | 2021-2022 | 3231 | 100% | 96% | 95% |
 | 2015-2023 | 2022-2023 | 3172 | 100% | 96% | 96% |
-| 2023-2025 | 2023-2024 | 1785 | 100% | 96% | 96% |
-| 2023-2025 | 2024-2025 | 1651 | 100% | 95% | 95% |
+| 2023-2025 | 2023-2024 | 1785 | 100% | 100% | 100% |
+| 2023-2025 | 2024-2025 | 1651 | 100% | 100% | 100% |
 
 ## Lacunes (dernier exercice de chaque famille)
 
@@ -39,7 +39,5 @@ Produit par `explorer/build_gabarits.py`. Pour chaque exercice : part des cellul
 | 2015-2023 | 2 | 18 | 3 | L1 L2 L40 |
 | 2015-2023 | 4-1 | 3 | 3 | L1 L2 L3 |
 | 2015-2023 | 23 | 67 | 30 | L4C1 L4C2 L4C3 L4C4 L4C5 L4C6 L5C1 L5C2 L5C3 L5C4 L5C5 L5C6 … |
-| 2023-2025 | 5-1 | 92 | 15 | L8 L9 L10 L11 L12 L13 L14 L15 L16 L17 L18 L19 … |
-| 2023-2025 | 5-2 | 85 | 15 | L8 L9 L10 L11 L12 L13 L14 L15 L16 L17 L19 L24 … |
 
 Les pages 1 et 2 listent les installations : leurs lignes n'ont pas de libellé dans le formulaire, seulement un numéro.
