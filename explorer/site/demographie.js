@@ -8,7 +8,7 @@
 "use strict";
 
 const META = window.AS485.meta;
-const POP = (window.AS485.population || { quebec: {} }).quebec;
+const POP = window.AS485.population || { quebec: {}, regions: {}, annee: {}, statut: {} };
 const $ = (id) => document.getElementById(id);
 const NF = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 });
 const NF2 = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -228,13 +228,31 @@ function groupes(annee, clientele) {
   const l = { di: 1, tsa: 2, total: 3 }[clientele];
   return { vals: COLS_23.map((cs) => cellule(annee, "23", l, cs)), src: { page: "23", l, txt: `page 23, ligne ${String(l).padStart(2, "0")}` } };
 }
+/* Population du territoire pour un exercice (ISQ, 1er juillet N+1). Un établissement n'a de population que
+   s'il est le seul de sa région sociosanitaire cet exercice-là (CISSS d'une région entière, ou CRDITED régional). */
+function population(a) {
+  if (etat.portee === "quebec") return { pop: POP.quebec[a] || null, popRem: "Ensemble du Québec" };
+  if (etat.portee === "region") return { pop: (POP.regions[etat.id] || {})[a] || null, popRem: `Région ${etat.id}` };
+  const { nos } = entites(a);
+  const rss = [...new Set(nos.map((no) => String((META.etablissements[no] || {}).rss)))];
+  if (rss.length !== 1) return { pop: null, popRem: "" };
+  const tous = Object.keys(DATA[a]).filter((no) => String((META.etablissements[no] || {}).rss) === rss[0]);
+  if (tous.length !== nos.length) return { pop: null, popRem: "plusieurs établissements dans la région : pas de population propre" };
+  return { pop: (POP.regions[rss[0]] || {})[a] || null, popRem: `population de la région ${rss[0]} (seul établissement de la région)` };
+}
+const libPop = () => (etat.portee === "quebec" ? "Population du Québec" : "Population du territoire");
+function titrePop(r) {
+  if (!r.pop) return r.popRem || "Population non disponible pour ce territoire";
+  return `ISQ, population au 1er juillet ${POP.annee[r.a]}${POP.statut[r.a] === "p" ? " (provisoire)" : POP.statut[r.a] === "r" ? " (révisée)" : ""} · ${r.popRem}`;
+}
+
 function serieHistorique(clientele) {
   return ANNEES.map((a) => {
     const { vals, src } = groupes(a, clientele);
     const tot = vals[6];
     const p45 = somme(vals[4], vals[5]);
-    const pop = etat.portee === "quebec" && POP[a] ? POP[a].population : null;
-    return { a, vals, src, tot, p45, part45: ratio(p45, tot), pop, prev: ratio(tot, pop) };
+    const { pop, popRem } = population(a);
+    return { a, vals, src, tot, p45, part45: ratio(p45, tot), pop, popRem, prev: ratio(tot, pop) };
   });
 }
 const CLIENTELES = [
@@ -247,12 +265,12 @@ function variation(x, y) { return ok(x) && ok(y) && x !== 0 ? (y - x) / x : null
 
 function tableauHistorique(cl) {
   const S = serieHistorique(cl.id);
-  const prevOk = etat.portee === "quebec";
+  const prevOk = true;
   let h = `<section class="bloc"><h3>${esc(cl.nom)} <span class="u">${esc(cl.detail)}</span></h3>` +
     `<table class="form temps"><thead><tr><th>Exercice</th><th>Source</th>` +
     GROUPES.map((g) => `<th>${esc(g)}</th>`).join("") +
     `<th class="sep"></th><th class="calc">Variation annuelle</th><th class="calc">45 ans et plus</th><th class="calc">% 45 ans et plus</th>` +
-    (prevOk ? `<th class="calc">Population du Québec</th><th class="calc">Prévalence (‰)</th>` : "") +
+    (prevOk ? `<th class="calc">${libPop()}</th><th class="calc">Prévalence (‰)</th>` : "") +
     `</tr><tr class="nums"><th></th><th></th>${GROUPES.map(() => `<th>usagers</th>`).join("")}<th class="sep"></th>` +
     `<th class="calc">usagers</th><th class="calc">usagers</th><th class="calc">%</th>` +
     (prevOk ? `<th class="calc">habitants</th><th class="calc">pour 1 000 hab.</th>` : "") + `</tr></thead><tbody>`;
@@ -267,13 +285,13 @@ function tableauHistorique(cl) {
     h += `<tr><td>${r.a}</td><td class="lib-col">${esc(r.src.txt)}</td>` +
       r.vals.map((v, j) => td(v, { lien: urlPage(r.a, r.src.page), titre: `${r.src.txt}, ${GROUPES[j]}` })).join("") +
       `<td class="sep"></td>` + td(varAn, { fmt: "var", cls: "calc" }) + td(r.p45, { cls: "calc" }) + td(r.part45, { fmt: "%", cls: "calc" }) +
-      (prevOk ? td(r.pop, { cls: "calc", titre: r.pop ? POP[r.a].source : "Population non disponible pour cet exercice" }) + td(r.prev, { fmt: "‰", cls: "calc" }) : "") +
+      (prevOk ? td(r.pop, { cls: "calc", titre: titrePop(r) }) + td(r.prev, { fmt: "‰", cls: "calc" }) : "") +
       `</tr>`;
     r.vals.forEach((v, j) => EXPORT.push(["historique", cl.id, r.a, cl.nom, GROUPES[j], ok(v) ? v : "", "usagers différents", r.src.txt]));
     EXPORT.push(["historique", cl.id, r.a, cl.nom, "45 ans et plus", ok(r.p45) ? r.p45 : "", "usagers différents", "calculé : 45-64 + 65 et plus"]);
     EXPORT.push(["historique", cl.id, r.a, cl.nom, "% 45 ans et plus", ok(r.part45) ? Math.round(r.part45 * 10000) / 10000 : "", "%", "calculé"]);
     if (prevOk) {
-      EXPORT.push(["historique", cl.id, r.a, cl.nom, "Population du Québec", r.pop || "", "habitants", r.pop ? POP[r.a].source : ""]);
+      EXPORT.push(["historique", cl.id, r.a, cl.nom, libPop(), r.pop || "", "habitants", r.pop ? `${POP.source}, 1er juillet ${POP.annee[r.a]}` : r.popRem]);
       EXPORT.push(["historique", cl.id, r.a, cl.nom, "Prévalence", ok(r.prev) ? Math.round(r.prev * 1e6) / 1000 : "", "pour 1 000 habitants", "calculé : total / population"]);
     }
   });
@@ -340,13 +358,12 @@ function notes() {
     "Avant 2013-2014, les pages 4A et 4B excluent les usagers admis ; la page 23 qui les remplace couvre tous les " +
     "centres d'activités. Le saut entre 2012-2013 et 2013-2014 vient en partie de ce changement.",
   ];
-  if (etat.portee === "quebec")
-    n.push("Population du Québec : valeurs reprises de l'onglet « Population (historical) » de Stats.xlsx " +
-      "(<code>explorer/demographie/population_quebec.csv</code>), disponibles de 2011-2012 à 2022-2023 ; leur source " +
-      "d'origine reste à documenter. Prévalence = usagers différents desservis / population, pour 1 000 habitants.");
-  else
-    n.push("La population et la prévalence ne sont affichées que pour l'ensemble du Québec : le fichier de population " +
-      "ne contient pas encore les populations régionales.");
+  n.push(`Population : ${esc(POP.source)} (<code>explorer/demographie/population_isq.csv</code>). Comme dans ` +
+    "Stats.xlsx, l'exercice N-(N+1) prend la population au 1er juillet N+1. Les régions sociosanitaires suivent les " +
+    "régions administratives, sauf la région 04 = Mauricie + Centre-du-Québec. Les limites sont celles de 2025 " +
+    "(l'Estrie comprend la Haute-Yamaska et Brome-Missisquoi depuis 2021). Prévalence = usagers différents desservis / " +
+    "population, pour 1 000 habitants. Pour un établissement, la prévalence n'est calculée que s'il est le seul de sa " +
+    "région cet exercice-là.");
   const omis = ANNEES.filter((a) => META.annees[a].zeros_omis);
   if (omis.length) n.push(`Le fichier ${omis.join(", ")} omet les zéros : une cellule absente y vaut 0.`);
   if (etat.portee === "region") n.push("Valeurs régionales : sommes des établissements de la région.");

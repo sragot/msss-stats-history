@@ -87,8 +87,11 @@ python3 explorer/build_demographie.py   # population -> site/data/population.js
 `AS485/Stats.xlsx` : portrait d'un exercice (page 23, ou pages 4A et 4B ligne 08 avant 2013-2014) avec les
 colonnes calculées du classeur (45 ans et plus, part des 45 ans et plus), puis l'historique par groupe d'âge
 harmonisé, la variation annuelle, la population du Québec et la prévalence (pour 1 000 habitants). Les usagers
-viennent des fichiers déjà exportés par `build_site.py`. La population ne vient pas de l'AS-485 : elle est reprise
-de Stats.xlsx dans `demographie/population_quebec.csv` (2011-2012 à 2022-2023, source d'origine à documenter).
+viennent des fichiers déjà exportés par `build_site.py`. La population ne vient pas de l'AS-485 : ce sont les
+estimations au 1er juillet de l'Institut de la statistique du Québec par région administrative
+(`demographie/population_isq.csv`, fichier complet du 14 janvier 2026, 2011 à 2025, sommes vérifiées contre le total du
+Québec). Comme dans Stats.xlsx, l'exercice N-(N+1) prend la population au 1er juillet N+1 ; la RSS 04 est la somme des
+régions administratives 04 et 17. La prévalence d'un établissement n'est calculée que s'il est seul dans sa région.
 
 ## Validation
 
