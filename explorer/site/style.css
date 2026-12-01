@@ -92,3 +92,29 @@ dialog h2 { font-size: 16px; margin-top: 0; }
   body { background: #fff; }
   .feuille { border: 0; box-shadow: none; max-width: none; padding: 0; }
 }
+
+/* ---------- évolution dans le temps (temps.html) ---------- */
+a.bouton {
+  font-size: 13px; color: inherit; text-decoration: none;
+  border: 1px solid #fff6; background: #ffffff1f; padding: 4px 10px; border-radius: 4px;
+}
+a.bouton:hover { background: #ffffff38; }
+.feuille.large { max-width: 1400px; }
+.sous-titre { text-align: center; color: var(--doux); margin: -8px 0 12px; font-size: 13px; }
+table.form.temps td.v a, table.form td.v a { color: inherit; text-decoration: none; display: block; }
+table.form.temps td.v a:hover, table.form td.v a:hover { text-decoration: underline; color: var(--accent); }
+table.form.temps th { white-space: nowrap; }
+table.form.temps td.lib a { color: var(--encre); }
+table.form.temps td.lib a:hover { color: var(--accent); }
+table.form td.lib-col { font-size: 11.5px; color: var(--doux); min-width: 120px; }
+.bloc h3 a.brut { float: right; font-weight: normal; font-size: 12px; color: var(--accent); }
+td.spark-td { padding: 2px 4px; }
+svg.spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+svg.graphique { width: 100%; max-width: 760px; display: block; margin: 0 auto 16px; }
+svg.graphique .grille { stroke: var(--bande); }
+svg.graphique .axe { font-size: 11px; fill: var(--doux); }
+svg.graphique .ligne { fill: none; stroke: var(--accent); stroke-width: 2; }
+svg.graphique .point { fill: var(--accent); }
+table.form td.v.lien-serie { cursor: pointer; }
+table.form td.v.lien-serie:hover { outline: 1px solid var(--accent); }
+@media print { a.bouton { display: none; } }

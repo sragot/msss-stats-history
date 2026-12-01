@@ -147,14 +147,15 @@ function colonnesDuBloc(bloc, cells) {
   }
   return [...cols].sort((a, b) => a - b);
 }
-function valeurHTML(c) {
+function valeurHTML(c, k) {
   if (!c) return `<td class="v vide"></td>`;
   if (c.ambigu) return `<td class="v ambigu" title="Valeur ambiguë dans le CSV source (lignes fusionnées)">?</td>`;
+  const evo = "Cliquer pour voir l'évolution de cette cellule dans le temps.";
   if (c.corrections) {
-    const t = c.corrections.map((k) => `${k.note} Valeur publiée : ${NF.format(k.publiee)}.`).join(" ");
-    return `<td class="v corrige" title="${esc(t)}">${NF.format(c.v)}*</td>`;
+    const t = c.corrections.map((x) => `${x.note} Valeur publiée : ${NF.format(x.publiee)}.`).join(" ");
+    return `<td class="v corrige lien-serie" data-k="${k}" title="${esc(t + " " + evo)}">${NF.format(c.v)}*</td>`;
   }
-  return `<td class="v">${NF.format(c.v)}</td>`;
+  return `<td class="v lien-serie" data-k="${k}" title="${evo}">${NF.format(c.v)}</td>`;
 }
 
 /* Lignes à exporter et à afficher : [{bloc, ligne, libelle, colonne, entete, cellule}] */
@@ -219,7 +220,7 @@ function rendre() {
       }
       groupe = l.groupe;
       h += `<tr><td class="lib">${esc(l.libelle || `Ligne ${l.no}`)}</td><td class="no">${String(l.no).padStart(2, "0")}</td>`;
-      for (const c of b.colonnes) h += valeurHTML(cells[`${l.no}.${c}`]);
+      for (const c of b.colonnes) h += valeurHTML(cells[`${l.no}.${c}`], `${l.no}.${c}`);
       h += `</tr>`;
     }
     h += `</tbody></table></section>`;
@@ -409,6 +410,24 @@ $("avis").addEventListener("click", (e) => {
   if (a && META.annees[a]) { etat.annee = a; actualiser(); }
 });
 window.addEventListener("popstate", () => { lireURL(); actualiser(false); });
+function urlTemps(extra) {
+  const p = new URLSearchParams({ ...extra, portee: etat.portee });
+  if (etat.portee !== "quebec") p.set("id", etat.id);
+  return "temps.html?" + p.toString();
+}
+/* clic sur une valeur : évolution de la cellule dans le temps (temps.html) */
+$("feuille").addEventListener("click", async (e) => {
+  const td = e.target.closest("td.lien-serie");
+  if (!td) return;
+  await charger("data/series.js");
+  const ser = window.AS485.series;
+  const fam = META.annees[etat.annee].famille;
+  const pg = (courant.gabarit.alias || {})[etat.page] || etat.page;
+  const i = (ser.familles[fam] || {})[`${pg}:${td.dataset.k}`];
+  if (i === undefined) { avis("Cette cellule n'a pas de libellé dans le gabarit : pas de suivi dans le temps."); return; }
+  location.href = urlTemps({ vue: "serie", serie: ser.ids[i] });
+});
+$("vers-temps").addEventListener("click", (e) => { e.preventDefault(); location.href = urlTemps({ vue: "theme" }); });
 document.addEventListener("keydown", (e) => {
   if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
   if (e.key === "ArrowLeft") decaler(-1);
