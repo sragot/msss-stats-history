@@ -80,7 +80,10 @@ def main():
                             "etablissements": {no: noms[annee].get(no, etabs[no]["nom"]) for no in sorted(cells)},
                             "zeros_omis": annee == "2024-2025",
                             "pages_pdf": [p for (p,) in con.execute(
-                                "SELECT DISTINCT page_code FROM corrections WHERE annee=?", (annee,))]}
+                                "SELECT DISTINCT page_code FROM corrections WHERE annee=?", (annee,))],
+                            "pages_absentes_csv": [p for (p,) in con.execute(
+                                "SELECT DISTINCT page_code FROM corrections WHERE annee=? AND page_code NOT IN "
+                                "(SELECT page_code FROM valeurs WHERE annee=?)", (annee, annee))]}
 
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,

@@ -230,7 +230,7 @@ function rendre() {
     notes.push("* Valeur corrigée : " + corr.map((k) => `${esc(k.note)} Valeur publiée : ${NF.format(k.publiee)}.`).join(" "));
   if ((ann.pages_pdf || []).includes(etat.page))
     notes.push("Valeurs de cette page lues dans les rapports PDF de chaque établissement : le CSV publié pour " +
-      "cet exercice a perdu les numéros de ligne de cette page.");
+      "cet exercice " + ((ann.pages_absentes_csv || []).includes(etat.page) ? "ne contient pas cette page." : "a perdu les numéros de ligne de cette page."));
   if (ann.zeros_omis) notes.push("Le fichier de cet exercice omet les zéros : une case vide vaut 0.");
   if (Object.values(cells).some((c) => c.ambigu))
     notes.push("« ? » : dans le CSV publié de cet exercice, plusieurs valeurs portent le même numéro de ligne et de " +

@@ -384,7 +384,7 @@ def build(out: Path) -> dict:
                           float(r["valeur"]), float(r["valeur_publiee"]) if r["valeur_publiee"] else None,
                           r["note"]) for r in rows])
         stats_corr[fv.name] = len(rows)
-    # pages reprises des PDF (voir recuperer_2023_2024.py)
+    # pages reprises des PDF (voir recuperer_2014_2015.py et recuperer_2023_2024.py)
     for f in sorted((ROOT / "explorer" / "corrections").glob("*_pdf.csv")):
         with open(f, encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh, delimiter=";"))
@@ -462,6 +462,10 @@ def write_report(stats: dict, path: Path, db_name: str):
              "reprises des PDF remplis par `recuperer_2023_2024.py` (fichier `corrections/2023-2024_pdf.csv`, "
              "table `corrections`) : pour chaque établissement et colonne, les valeurs lues dans le PDF sont "
              "exactement celles du CSV, seule leur ligne change.\n")
+    L.append("En 2014-2015, le CSV publié ne contient que les sommaires 5T, 6T et 13T ; les pages de détail "
+             "5A, 5B, 6A, 6B, 13A et 13B (DI et TSA) sont reprises des PDF remplis par "
+             "`recuperer_2014_2015.py` (fichier `corrections/2014-2015_pdf.csv`). Pour chaque établissement, "
+             "ligne et colonne, A + B égale le sommaire publié.\n")
 
     L.append("## Pages présentes par exercice\n")
     L.append("| Exercice | Pages |")
