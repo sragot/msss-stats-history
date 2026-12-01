@@ -173,10 +173,16 @@ nav.menu a.licence:hover { color: #fff; text-decoration: underline; }
 
 def datasets():
     """Jeux de données déclarés (explorer/datasets/<id>/dataset.json), triés par id.
-    Chaque jeu déclare ses vues (pages du visualiseur et libellés de menu)."""
+    Chaque jeu déclare ses vues (pages du visualiseur et libellés de menu).
+    Seuls les jeux de type « formulaire » alimentent le menu et les pages du visualiseur ;
+    les autres types (ex. « tableau » : contours) n'ont pas de pages et sont ignorés ici
+    (type absent = « formulaire », comme as485)."""
     out = []
     for f in sorted(DATASETS.glob("*/dataset.json")):
-        out.append(json.loads(f.read_text(encoding="utf-8")))
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("type", "formulaire") != "formulaire":
+            continue
+        out.append(d)
     return out
 
 
