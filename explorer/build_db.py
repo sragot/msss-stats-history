@@ -166,14 +166,14 @@ def find_source(year_dir: Path) -> tuple[str, str]:
     if csvs:
         if len(csvs) > 1:
             raise SystemExit(f"Plusieurs CSV dans {year_dir}: {csvs}")
-        return str(csvs[0].relative_to(ROOT)), decode(csvs[0].read_bytes())
+        return csvs[0].relative_to(ROOT).as_posix(), decode(csvs[0].read_bytes())
     if zips:
         with zipfile.ZipFile(zips[0]) as z:
             members = [m for m in z.namelist() if m.lower().endswith(".csv")]
             if len(members) != 1:
                 raise SystemExit(f"ZIP inattendu {zips[0]}: {members}")
             data = decode(z.read(members[0]))
-        return f"{zips[0].relative_to(ROOT)}!{members[0]}", data
+        return f"{zips[0].relative_to(ROOT).as_posix()}!{members[0]}", data
     raise SystemExit(f"Aucune BD trouvée dans {year_dir}")
 
 
