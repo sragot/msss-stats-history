@@ -1,0 +1,23 @@
+/* Menu et fil d'Ariane communs aux pages d'accueil et au visualiseur (généré par explorer/build_accueil.py) */
+nav.menu { background: #173d60; color: #fff; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+nav.menu.collant { position: sticky; top: 0; z-index: 10; }
+nav.menu .rangee { max-width: 1080px; margin: 0 auto; padding: 6px 16px; display: flex; flex-wrap: wrap;
+  align-items: center; gap: 2px 6px; }
+nav.menu.large .rangee { max-width: none; }
+nav.menu .marque { color: #fff; font-weight: 700; text-decoration: none; margin-right: auto; padding: 6px 0; }
+nav.menu ul { display: flex; flex-wrap: wrap; gap: 2px 4px; list-style: none; margin: 0; padding: 0; }
+nav.menu ul li a { display: block; color: #fff; text-decoration: none; padding: 5px 10px; border-radius: 6px; opacity: .88; }
+nav.menu ul li a:hover { opacity: 1; background: #ffffff1f; }
+nav.menu ul li a[aria-current="page"] { opacity: 1; background: #ffffff2e; font-weight: 600; }
+nav.menu li.ext a::after { content: " \2197"; font-size: .8em; }
+nav.menu ol.ariane { list-style: none; margin: 0; padding: 0 0 6px; font-size: 13px; display: flex; flex-wrap: wrap;
+  gap: 0 6px; color: #ffffffc0; }
+nav.menu ol.ariane li + li::before { content: "\203A"; margin-right: 6px; }
+nav.menu ol.ariane a { color: #fff; }
+nav.menu ol.ariane [aria-current] { color: #fff; }
+@media (max-width: 700px) {
+  nav.menu.collant { position: static; }
+  nav.menu ul { flex-wrap: nowrap; overflow-x: auto; width: 100%; font-size: 14px; scrollbar-width: thin; }
+  nav.menu ul li a { white-space: nowrap; padding: 4px 8px; }
+}
+@media print { nav.menu { display: none; } }
