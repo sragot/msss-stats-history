@@ -3,7 +3,7 @@
 **Statut : évaluation seulement. Aucune implémentation n'est proposée ici en code ; ce document décrit ce qui existe, ce qui est réutilisable, ce qu'il faut abstraire et un plan.**
 
 - Dépôt : `msss-stats-history` (branche courante : `claude/eval-generalisation`). Visualiseurs examinés : `explorer/site/` (explorateur de formulaire AS-485, vue thématique/temporelle, page Démographie, menu et fil d'Ariane communs, export CSV, URL stable, bouton « Citer », unités affichées partout).
-- Licences du projet : transformation (gabarits, équivalences, corrections, données du visualiseur) sous **CC BY 4.0**, © Samuel Ragot (`LICENCE-DONNEES.md`) ; code sous **MIT** (`LICENSE`). Les fichiers sources du MSSS (CSV/PDF/xlsx) et ceux de Samuel ne sont **jamais modifiés** ; les corrections restent gardées à part (`explorer/corrections/`).
+- Licences du projet : transformation (gabarits, équivalences, corrections, données du visualiseur) sous **CC BY 4.0**, © Samuel Ragot (`LICENCE-DONNEES.md`) ; code sous **MIT** (`LICENSE`). Les fichiers sources du MSSS (CSV/PDF/xlsx) et ceux de Samuel ne sont **jamais modifiés** ; les corrections restent gardées à part (`explorer/corrections/`), **pour tous les jeux** (décision §8).
 - Règle suivie dans ce document : tout ce qui n'a pas été constaté dans un fichier lu est marqué **« à vérifier »**.
 
 ---
@@ -12,9 +12,9 @@
 
 | Famille (par priorité) | Faisabilité | Effort global | Idée principale |
 |---|---|---|---|
-| 1. Dépenses par programmes des Contours financiers (3 xlsx de Samuel + dossiers `Contours financiers/` + `Comptes de la santé/`) | Faisable, mais c'est un **autre type de gabarit** (tableaux croisés hiérarchiques en $, pas un formulaire page/ligne/colonne) | **L** | Nouveau type de gabarit « tableau » + modèle de données générique + mapping des nomenclatures de programmes |
+| 1. Dépenses par programmes des Contours financiers (3 xlsx de Samuel, **hors Git** §8 + dossiers `Contours financiers/` + `Comptes de la santé/`) | Faisable, mais c'est un **autre type de gabarit** (tableaux croisés hiérarchiques en $, pas un formulaire page/ligne/colonne) | **L** | Nouveau type de gabarit « tableau » + modèle de données générique + mapping des nomenclatures de programmes |
 | 2. Autres gabarits AS (AS478, AS480, AS481, AS484) | **Très faisable** : même schéma de BD (CSV ancien/nouveau, zip) déjà lu par `build_db.py`, formulaires PDF disponibles, réforme 2015 déjà modélisée | **M–L** | Paramétrer le pipeline existant par jeu de données (`dataset.json`) |
-| 3. Jeux compilés hors MSSS par Samuel (ex. éducation) | Faisable **si l'on impose un format d'entrée** ; sinon effort ouvert | **M** avec le format proposé | `dataset.json` + CSV long normalisé |
+| 3. Jeux compilés hors MSSS par Samuel (ex. éducation) | **Sur la glace** (décision §8) : déplacée en annexe avec le format d'entrée proposé, retirée du plan actif (§7) | — | Voir annexe |
 
 ---
 
@@ -56,6 +56,8 @@ Sources : extraits d'inventaire dans `_inventaire/` (un fichier par xlsx/dossier
 
 ### 2.1 Les trois xlsx de Samuel (inventaire : `_inventaire/Depenses_SAD.txt`, `historique.txt`, `historique_par_region.txt`)
 
+Les trois xlsx de Samuel restent **hors Git** (non versionnés — décision §8).
+
 **`Depenses_SAD.xlsx`** (146 809 o, 11 feuilles) — dépenses de services à domicile (SAD), en $ :
 
 | Feuille | Dimensions | Contenu constaté |
@@ -65,7 +67,7 @@ Sources : extraits d'inventaire dans `_inventaire/` (un fichier par xlsx/dossier
 | `Depenses SAD22-23` | 24 × 9 | Même matrice 7 programmes, 16 formules, `GRAND TOTAL` arrondi à l'entier (ex. 84431820). |
 | `Sommaire` | 47 × 12 | `SERVICES À DOMICILE EN DI-TSA PAR RÉGION` : RSS × exercices 2013-2014 à 2023-2024 ; formules matricielles (`ArrayFormula`) pour 2013-2014…2022-2023, valeur fixe pour 2023-2024. |
 
-Dimensions communes : **exercice financier** (année), **région RSS 01–18 + Québec**, **programme/sous-programme** (nomenclature à 2 niveaux), **mesure** (les colonnes ci-dessus). Unité : **$** (courants — à vérifier, voir §6). Pas de niveau établissement dans ces feuilles (à vérifier dans les fichiers « par centre d'activités » des Contours, §2.2).
+Dimensions communes : **exercice financier** (année), **région RSS 01–18 + Québec**, **programme/sous-programme** (nomenclature à 2 niveaux), **mesure** (les colonnes ci-dessus). Unité : **$ courants** (confirmé — décision §8, voir §6.3). Pas de niveau établissement dans ces feuilles (confirmé : région / centre d'activités seulement dans les Contours — décision §8, voir §2.2).
 
 **`historique.xlsx`** (104 728 o, 7 feuilles) — historique DI-TSA (compilé par Samuel) :
 
@@ -94,7 +96,7 @@ Dimensions communes : **exercice financier** (année), **région RSS 01–18 + Q
   - 2014-2015 : 6 fichiers avec préfixes numérotés (`01-Contour-Financier-SAD-par-CA-2014-15.xlsx`, `03-…Depenses-prog-par-CA…`, `04-…Depenses-prog-Regions…`, `05-…Matrice-methodologique…doc`, `06-…SAD-par-prog-et-region…`, `07-…Matrice-methodologique-Contour…xlsx`).
   - 2015-2016 à 2024-2025 : **4 xlsx par exercice**, toujours les mêmes 4 vues : (a) dépenses de services à domicile par **centre d'activités** et par région, (b) SAD par **programme** et par région, (c) dépenses par programme et par **centre d'activités**, (d) dépenses par programme et par région. Noms de fichiers très hétérogènes (casse, tirets, `(1)`, `(2)`) — ex. 2024-2025 : `depenses-services-a-domicile-par-ca-et-region-2425.xlsx`, `depenses_par_programme_et_par_centre_activites_2425.xlsx`, etc.
   - `Manuel de gestion financière/` : 40 PDF nommés par **code budgétaire + date**, ex. `5516 (15-04-14).pdf`, `6531 (2015-04-01).pdf` — les mêmes codes que la colonne `Code budgétaire` de `historique.xlsx` (correspondance code ↔ programme constatée, à vérifier en détail).
-  - Niveau géographique constaté dans les noms : **région** et **centre d'activités** ; pas d'établissement dans les noms (à vérifier à l'intérieur des fichiers « par CA » : un CA est-il rattaché à un établissement ?).
+  - Niveau géographique : **région** et **centre d'activités** ; **pas de niveau établissement** attendu dans les Contours financiers (décision Samuel §8 — la piste « établissement » est retirée).
 - `Comptes de la santé/` : 16 PDF aux fenêtres glissantes de quatre millésimes dans les noms (`Comptes-08-09-10-11.pdf` … `Comptes-23-24-25-26.pdf`) ; le sens exact (années ou exercices, réels ou prévus) est à vérifier dans les PDF. PDF uniquement dans ce dossier.
 
 ### 2.3 Dossiers AS478 / AS480 / AS481 / AS484 (vs AS485) (`_inventaire/AS478.txt`, `AS480.txt`, `AS481.txt`, `AS484.txt`, `AS485.txt`)
@@ -126,11 +128,11 @@ La vue temporelle (famille 1 est déjà « temporelle » : exercices en colonnes
 
 ### Famille 2 — Autres gabarits AS (priorité 2)
 
-Très faisable : c'est le **même schéma de données** que l'AS-485. `build_db.py:read_year` gère déjà les deux formats CSV (ancien `;` / nouveau `,`), `find_source` gère le ZIP, `decode`/`repair` gèrent cp1252/UTF-8 et le double encodage, `page_parts`/`page_code` normalisent pages avec lettre et sous-pages (`P02-0` → page 2). Restent à faire : paramétrer `extract_gabarits.py` (le jeton `"AS-485"` et les regex d'en-tête sont spécifiques — les mises en page des autres formulaires sont à vérifier PDF par PDF), créer les familles de gabarits par formulaire (AS480 en a deux : G et A), lancer `build_equivalences.py` par formulaire, et ajouter les jeux au menu (`build_accueil.py` : le commentaire dans `MENU` prévoit explicitement cette extension). La réforme de 2015 (CISSS/CIUSSS) est déjà modélisée (`etablissements.successeur`). Volume : AS478 compte ~100 établissements × 16 exercices — le chargement paresseux par exercice existe déjà (`charger()`), mais `temps.js` charge **toutes** les années d'un coup ; à vérifier à l'échelle AS478 (pagination ou chargement à la demande à prévoir).
+Très faisable : c'est le **même schéma de données** que l'AS-485. `build_db.py:read_year` gère déjà les deux formats CSV (ancien `;` / nouveau `,`), `find_source` gère le ZIP, `decode`/`repair` gèrent cp1252/UTF-8 et le double encodage, `page_parts`/`page_code` normalisent pages avec lettre et sous-pages (`P02-0` → page 2). Restent à faire : un **constat préalable de la numérotation des pages** (inconnue pour ces formulaires — OCR d'une feuille par année, avant toute extraction de gabarits, §7 étape 4), puis paramétrer `extract_gabarits.py` (le jeton `"AS-485"` et les regex d'en-tête sont spécifiques — les mises en page des autres formulaires sont à vérifier PDF par PDF), créer les familles de gabarits par formulaire (AS480 a deux rapports G et A : **un seul jeu si les gabarits sont similaires, deux jeux sinon** — comparaison prévue au plan, §7 étape 4, décision §8), lancer `build_equivalences.py` par formulaire, et ajouter les jeux au menu (`build_accueil.py` : le commentaire dans `MENU` prévoit explicitement cette extension). La réforme de 2015 (CISSS/CIUSSS) est déjà modélisée (`etablissements.successeur`). Volume : AS478 compte ~100 établissements × 16 exercices — le chargement paresseux par exercice existe déjà (`charger()`), mais `temps.js` charge **toutes** les années d'un coup ; **risque à vérifier lors de l'implémentation** (chargement paresseux si besoin — §8).
 
-### Famille 3 — Jeux hors MSSS compilés par Samuel (priorité 3)
+### Famille 3 — Jeux hors MSSS compilés par Samuel
 
-Format inconnu (à vérifier). Faisable à coût maîtrisé **si l'on impose un format d'entrée** (§5.3) : un `dataset.json` par jeu + un CSV long (ou un xlsx à une feuille, aplati par le loader). Sans format imposé, chaque jeu est un loader spécifique — effort non borné.
+**Sur la glace** (décision Samuel, §8) : cette famille est déplacée en **annexe** (avec le format d'entrée proposé) et retirée du **plan actif** (§7).
 
 ---
 
@@ -144,7 +146,7 @@ Constaté dans le code lu :
 - **« Citer »** : dialog + `citations()` (APA + BibTeX + URL stable + version git) — générique modulo le titre du formulaire (`FORM_NOM`).
 - **Chargement des données** : `charger()` (insertion lazy de `<script src="data/…">`), format `.js` pour fonctionner en `file://` — générique.
 - **Agrégation** : sommes par portée dans `agreger`/`valeur`, moyennes pondérées et médianes pondérées (`combinerMoyennes` dans `app.js`, `combiner` dans `temps.js`, `poids_gabarit` dans `build_site.py`) — générique pour toute mesure non additive déclarée.
-- **Ingestion AS** : `build_db.py` — `find_source` (CSV ou ZIP!membre), `read_year` (formats ancien/nouveau), `decode`/`repair`, `page_parts`/`page_code` (pages `4A`, `9f`, sous-pages `-0`, `-1`), tables `corrections`/`corrections_cellules` et vues `cellules*` — réutilisable pour AS478/480/481/484 (à vérifier pour les `.xls` de 2010-2013 et la BD PDF-only d'AS481 2010-2011).
+- **Ingestion AS** : `build_db.py` — `find_source` (CSV ou ZIP!membre), `read_year` (formats ancien/nouveau), `decode`/`repair`, `page_parts`/`page_code` (pages `4A`, `9f`, sous-pages `-0`, `-1`), tables `corrections`/`corrections_cellules` et vues `cellules*` — réutilisable pour AS478/480/481/484 (à vérifier pour les `.xls` de 2010-2013 ; la BD PDF-only d'AS481 2010-2011 sera OCRisée par Samuel lui-même avec Mistral — **hors plan**, §8).
 - **Établissements et réforme 2015** : table `etablissements` avec `successeur` et règle par RSS, avis « successeur/prédécesseur » dans `app.js`/`temps.js` — réutilisable tel quel pour les autres AS.
 - **Gabarits et équivalences** : format `gabarits/<famille>.json` (pages/blocs/lignes/colonnes), `build_gabarits.py` (fusion multi-PDF, `nettoyer_entetes`), `couverture.py`, `build_equivalences.py` (appariement par libellés normalisés, `manuelles.csv`, séries) — réutilisable dès que des gabarits existent pour le formulaire ; `extract_gabarits.py` doit être paramétré (jeton du formulaire, gabarits des en-têtes).
 - **Unités** : `unites.py` (règles par motifs sur ligne/colonne/bloc/page) — le mécanisme est générique ; il manque une règle pour les montants (`$`) et les effectifs hors vocabulaire AS-485 (ex. élèves — à vérifier).
@@ -181,7 +183,7 @@ Un **jeu de données** (dataset) décrit par un `dataset.json`, contenant :
      "format": "xlsx-matrice"}
   ],
   "dimensions": [
-    {"id": "territoire", "niveaux": ["quebec", "rss"], "libelles": "rss 01–18 + TOTAL QUÉBEC"},
+    {"id": "territoire", "niveaux": ["quebec", "rss", "ca"], "libelles": "rss 01–18 + TOTAL QUÉBEC ; centres d'activités (pas de niveau établissement — décision §8)",
     {"id": "programme", "niveaux": ["programme"], "nomenclature_par_periode": {
       "2013-2014": ["Services généraux", "Déficience physique", "DI et TSA", "Soutien à l'autonomie des PA", "Santé mentale"],
       "2016-2017": ["Services généraux", "Santé physique", "Santé mentale", "Santé publique", "Soutien à l'autonomie des PA", "DI et TSA", "Déficience physique"]
@@ -189,7 +191,7 @@ Un **jeu de données** (dataset) décrit par un `dataset.json`, contenant :
     {"id": "mesure", "niveaux": ["mesure"], "libelles": ["Sous-total services", "Activités de soutien", "Total services et soutien", "Organismes communautaires", "Grand total"]}
   ],
   "mesures": [
-    {"id": "montant", "unite": "$", "agregation": "somme", "monnaie": "courant (à vérifier)"}
+    {"id": "montant", "unite": "$", "agregation": "somme", "monnaie": "courant (confirmé — décision §8)"}
   ],
   "themes": [{"id": "par-programme", "titre": "Dépenses SAD par programme", "dimension": "programme"}],
   "corrections": "explorer/corrections/",
@@ -199,16 +201,7 @@ Un **jeu de données** (dataset) décrit par un `dataset.json`, contenant :
 
 ### 5.3 Format d'entrée proposé pour la famille 3 (hors MSSS, ex. éducation)
 
-Pour éviter un loader par jeu : **un CSV long UTF-8 par jeu** (séparateur `;`), avec en-tête fixe :
-
-```
-jeu;periode;dimension1;dimension2;…;mesure;unite;valeur;source
-education;2023-2024;quebec;;;eleves;personnes;7123456;...
-```
-
-- `jeu` = id du dataset ; `periode` = exercice ou année ; puis une colonne par dimension (vide si non applicable) ; `mesure` + `unite` + `valeur` ; `source` libre.
-- Le loader générique aplatira ce CSV (et éventuellement un xlsx à une feuille) en observations normalisées, puis `dataset.json` déclare les hiérarchies de dimensions, les thèmes et les équivalences de nomenclature d'une période à l'autre.
-- Les corrections restent dans un CSV à part, jamais dans le fichier source.
+La famille 3 étant **sur la glace** (décision §8), ce format d'entrée proposé est conservé **en annexe**, avec la famille, pour le jour où elle sera reprise.
 
 ### 5.4 Séparation gabarit de formulaire vs tableau hiérarchique
 
@@ -223,16 +216,16 @@ Le site aurait alors une registry de datasets (`window.SITE.datasets` au lieu d'
 
 ## 6. Difficultés
 
-1. **Changements de nomenclature des programmes** (constaté) : `Depenses_SAD.xlsx` 2013-2014…2015-2016 a des blocs-lignes par programme (`SERVICES GÉNÉRAUX`, `DÉFICIENCE PHYSIQUE`, `DI ET TSA`, `SOUTIEN À L'AUTONOMIE DES PA`, `SANTÉ MENTALE`) × 5 mesures en colonnes, tandis que 2016-2017…2022-2023 a 7 programmes **en colonnes** (`Services généraux`, `Santé physique`, `Santé mentale`, `Santé publique`, `Soutien à l'autonomie des PA`, `DI et TSA`, `Déficience physique`) × RSS en lignes. `Santé publique` vaut 0 partout (vide en 2021-2022). Correspondance exacte entre les deux nomenclatures : **à vérifier**. Même sujet dans `historique.xlsx` (`Type 1`/`Type 2` vs codes budgétaires du Manuel de gestion financière).
-2. **Réorganisation de 2015 des établissements** : déjà gérée pour les formulaires AS (`successeur` CISSS/CIUSSS dans `build_db.py`), à étendre aux autres AS ; les Contours financiers sont au niveau RSS/CA (pas d'établissement constaté dans les noms — à vérifier dans les fichiers « par CA »). Note en pied de `historique_par_region.xlsx` sur la RSS 16 Montérégie et le CSSS La Pommeraie « jusque 2014 » (texte tronqué — à vérifier).
-3. **Dollars courants vs constants** : constaté que `historique.xlsx` (`$ par capita DI-TSA`) donne l'inflation Canada mais **aucune série en $ constants n'est calculée** (à vérifier s'il en existe une ailleurs) ; `Depenses_SAD.xlsx` est en $ courants avec centimes, sauf `Depenses SAD22-23` dont le GRAND TOTAL est arrondi à l'entier. Il faudra déclarer la monnaie par mesure dans `dataset.json` et éventuellement ajouter une vue « $ constants » (déflation par l'inflation constatée).
-4. **Gabarits qui changent selon l'année** : 5 familles pour l'AS-485 (refonte de 2013-2014 avec seulement 3 % de cellules appariées — constaté dans `equivalences/RAPPORT.md`) ; pour AS478/480/481/484, la stabilité de la numérotation d'un exercice à l'autre est **à vérifier** (les formulaires PDF existent par an). AS480 a deux rapports (G/A) = deux gabarits par période. AS484 a des codes de page avec lettre (`09f`).
-5. **Formats hétérogènes** (constaté) : CSV ancien (`;`) / nouveau (`,`), ZIP contenant un CSV, `.xls` (2010-2013, AS478/AS480), BD AS481 2010-2011 en **PDF uniquement**, encodages cp1252/UTF-8 avec double encodage à réparer (`decode`/`repair` existants), noms de fichiers de Contours très irréguliers (casse, `(1)`, préfixes `01-`…`07-`).
+1. **Changements de nomenclature des programmes** (constaté) : `Depenses_SAD.xlsx` 2013-2014…2015-2016 a des blocs-lignes par programme (`SERVICES GÉNÉRAUX`, `DÉFICIENCE PHYSIQUE`, `DI ET TSA`, `SOUTIEN À L'AUTONOMIE DES PA`, `SANTÉ MENTALE`) × 5 mesures en colonnes, tandis que 2016-2017…2022-2023 a 7 programmes **en colonnes** (`Services généraux`, `Santé physique`, `Santé mentale`, `Santé publique`, `Soutien à l'autonomie des PA`, `DI et TSA`, `Déficience physique`) × RSS en lignes. `Santé publique` vaut 0 partout (vide en 2021-2022). Correspondance exacte entre les deux nomenclatures : **question restante, laissée ouverte** — en attente de la décision de Samuel sur la correspondance des programmes avant/après 2016-2017 (§8). Même sujet dans `historique.xlsx` (`Type 1`/`Type 2` vs codes budgétaires du Manuel de gestion financière).
+2. **Réorganisation de 2015 des établissements** : déjà gérée pour les formulaires AS (`successeur` CISSS/CIUSSS dans `build_db.py`), à étendre aux autres AS ; les Contours financiers sont au niveau **région / centre d'activités uniquement** (décision Samuel §8 : pas de niveau établissement attendu — piste retirée). Note en pied de `historique_par_region.xlsx` sur la RSS 16 Montérégie et le CSSS La Pommeraie « jusque 2014 » (texte tronqué — à vérifier).
+3. **Dollars courants vs constants** : confirmé (décision Samuel §8) — **dollars courants partout dans les sources brutes** (`Depenses_SAD.xlsx` avec centimes, sauf `Depenses SAD22-23` dont le GRAND TOTAL est arrondi à l'entier ; `historique.xlsx` donne l'inflation Canada mais ne calcule aucune série en $ constants). La monnaie sera déclarée par mesure dans `dataset.json`. Une vue « $ constants » reste une **étape optionnelle du plan** (§7, étape 7) : c'est une **donnée dérivée**, jamais présente dans les données publiées brutes, avec **indice et année de base documentés** (déflation par l'inflation constatée).
+4. **Gabarits qui changent selon l'année** : 5 familles pour l'AS-485 (refonte de 2013-2014 avec seulement 3 % de cellules appariées — constaté dans `equivalences/RAPPORT.md`) ; pour AS478/480/481/484, la numérotation des pages d'un exercice à l'autre est **inconnue** : une étape de constat (OCR d'une feuille par année) est prévue au plan **avant** l'extraction des gabarits (§7, étape 4 — décision §8). AS480 a deux rapports (G/A) : **un seul jeu si les gabarits G et A sont similaires, deux jeux sinon** (comparaison prévue au plan, §7 étape 4). AS484 a des codes de page avec lettre (`09f`).
+5. **Formats hétérogènes** (constaté) : CSV ancien (`;`) / nouveau (`,`), ZIP contenant un CSV, `.xls` (2010-2013, AS478/AS480), BD AS481 2010-2011 en **PDF uniquement** (sera OCRisée par Samuel lui-même avec Mistral — hors plan, §8), encodages cp1252/UTF-8 avec double encodage à réparer (`decode`/`repair` existants), noms de fichiers de Contours très irréguliers (casse, `(1)`, préfixes `01-`…`07-`).
 6. **Formules dans les xlsx** : `Par grandes catégories` (736 `SUMIF`) et `Sommaire` (`ArrayFormula`). Les valeurs en cache se lisent avec `openpyxl data_only=True` (vérifié sur un échantillon à la relecture) ; leur fraîcheur par rapport aux formules reste à vérifier.
 7. **Valeurs manquantes et zéros** : zéros omis en 2024-2025 (AS-485, géré par `zeros_omis`), cellules ambiguës (doublons 2023-2024, gérées par `ambigu`), `N/A` dans `historique.xlsx`, valeurs négatives en 2023-2024, cellules vides pour les codes budgétaires créés tardivement.
 8. **Unités** : le mécanisme existe (`unites.py`), mais le vocabulaire est celui de l'AS-485 (usagers, jours, HPS, %, présences) ; il faut ajouter `$`, `personnes`, etc., et décider de l'affichage des % (taux non additifs — géré) et des ratios ($/usager).
-9. **Volume** : AS478 ~100 établissements × 16 exercices × ~30 pages ; `temps.js` charge toutes les années d'un coup — à vérifier, prévoir chargement à la demande.
-10. **Comptes de la santé** : PDF uniquement, niveau Québec, fenêtres de 3 exercices — une vue « publication » (lecture de PDF) plutôt que formulaire ; `valeurs_pdf.py` existe pour l'AS-485 (OCR Tesseract en cache pour 2022-2023), à généraliser (à vérifier).
+9. **Volume** : AS478 ~100 établissements × 16 exercices × ~30 pages ; `temps.js` charge toutes les années d'un coup — **risque à vérifier lors de l'implémentation** : chargement paresseux si besoin (§8).
+10. **Comptes de la santé** : PDF uniquement, niveau Québec, fenêtres de 3 exercices — décidé (§8) : **simple vue de lecture** des PDF, pas d'extraction ; `valeurs_pdf.py` existe pour l'AS-485 (OCR Tesseract en cache pour 2022-2023) mais n'est pas requis pour cette vue.
 
 ---
 
@@ -241,34 +234,62 @@ Le site aurait alors une registry de datasets (`window.SITE.datasets` au lieu d'
 | # | Étape | Effort | Notes |
 |---|---|---|---|
 | 1 | Introduire `dataset.json` + registry de datasets (`window.SITE`), généraliser `meta.js`, le nommage des exports et `FORM_NOM` ; ajouter les nouvelles entrées au `MENU` de `build_accueil.py` | **S** | Chrome déjà commun (constaté §4) |
-| 2 | Modèle de données générique (jeu/période/dimension/mesure/unité/source/corrections) + loader CSV long normalisé (§5.3) pour la famille 3 | **M** | CSV long + `dataset.json` ; aplati d'un xlsx simple en option |
+| 2 | Modèle de données générique (jeu/période/dimension/mesure/unité/source/corrections) | **M** | Le loader CSV long de la famille 3 est en annexe (famille sur la glace, §8) |
 | 3 | Deuxième type de gabarit « tableau hiérarchique » (rendu + export + équivalences sur les niveaux de hiérarchie) | **M** | Réutilise `structurePage`/export d'`app.js` |
-| 4 | Famille 2 : ingérer AS478/480/481/484 avec le loader existant (formats déjà gérés), gabarits par formulaire via `extract_gabarits.py` paramétré, équivalences, thèmes ; AS480 en deux jeux (G/A) ou un jeu + dimension « rapport » (question ouverte §8) | **M–L** | Le plus gros morceau : 4 formulaires × ~16 exercices de PDF à vérifier |
-| 5 | Famille 1 : lire les 4 xlsx/an des Contours (valeurs en cache ou sommes recalculées), normaliser en observations (exercice × programme × RSS/CA × mesure × $), mapper les nomenclatures 2013-2015 ↔ 2016+ ; importer les 3 xlsx de Samuel comme jeux dérivés (historique par code budgétaire, par région, sommaire) liés au Manuel de gestion financière (codes budgétaires) | **L** | Nomenclatures et formules (§6.1, §6.6) |
-| 6 | Vue « $ constants » (déflation par l'inflation de `historique.xlsx`) et déclaration monnaie/unité par mesure ; règle `$` dans `unites.py` | **S–M** | |
-| 7 | Vues temporelles/thématiques génériques par dataset (thèmes déclarés dans `dataset.json`) ; clic valeur → série, comme aujourd'hui | **M** | `temps.js` déjà proche ; chargement progressif si volume (§6.9) |
-| 8 | Page démographique/prévalence générique : source de population externe déclarée par territoire (ISQ régions administratives existant) ; pour d'autres territoires (ex. régions scolaires — à vérifier), même mécanisme avec un autre CSV de population | **S–M** | `build_demographie.py` + `population.js` comme patron |
-| 9 | Corrections et validation par jeu (patron `corrections/` + rapports), sans jamais toucher aux sources | **M** | |
-| 10 | `Comptes de la santé` : vue publication PDF (niveau Québec) ou extraction via `valeurs_pdf.py` généralisé | **L** | À décider avec Samuel (§8) |
+| 4 | Famille 2, **constat préalable** : OCR d'une feuille par année pour AS478/480/481/484 afin de constater la numérotation des pages **avant** l'extraction des gabarits ; comparer les gabarits G et A d'AS480 (un seul jeu si similaires, deux sinon) | **S–M** | Décisions §8 ; AS481 2010-2011 : OCR par Samuel avec Mistral, hors plan |
+| 5 | Famille 2, extraction : ingérer AS478/480/481/484 avec le loader existant (formats déjà gérés), gabarits par formulaire via `extract_gabarits.py` paramétré, équivalences, thèmes | **M–L** | Le plus gros morceau : 4 formulaires × ~16 exercices de PDF à vérifier |
+| 6 | Famille 1 : lire les 4 xlsx/an des Contours (valeurs en cache ou sommes recalculées), normaliser en observations (exercice × programme × RSS/CA × mesure × $), mapper les nomenclatures 2013-2015 ↔ 2016+ selon la correspondance tranchée par Samuel (§8, question restante) ; importer les 3 xlsx de Samuel (hors Git, §8) comme jeux dérivés (historique par code budgétaire, par région, sommaire) liés au Manuel de gestion financière (codes budgétaires) | **L** | Nomenclatures et formules (§6.1, §6.6) |
+| 7 | Vue « $ constants » **optionnelle** : donnée dérivée (déflation par l'inflation de `historique.xlsx`), jamais dans les données publiées brutes, indice et année de base documentés ; déclaration monnaie/unité par mesure + règle `$` dans `unites.py` | **S–M** | Décision §8 |
+| 8 | Vues temporelles/thématiques génériques par dataset (thèmes déclarés dans `dataset.json`) ; clic valeur → série, comme aujourd'hui | **M** | `temps.js` déjà proche ; chargement paresseux si besoin — risque à vérifier lors de l'implémentation (§6.9, §8) |
+| 9 | Page démographique/prévalence générique : source de population externe déclarée par territoire (ISQ régions administratives existant) | **S–M** | `build_demographie.py` + `population.js` comme patron ; populations de référence hors AS-485 : risque à vérifier lors de l'implémentation (§8) |
+| 10 | Corrections et validation par jeu — **toujours dans des fichiers à part, pour tous les jeux** (décision §8) — sans jamais toucher aux sources | **M** | Patron `corrections/` + rapports |
+| 11 | `Comptes de la santé` : **simple vue de lecture** des PDF (pas d'extraction — décision §8) | **S–M** | Niveau Québec, fenêtres de 3 exercices (§6.10) |
 
-Ordre conseillé : 1 → 2 → 3 → 5 (famille 1, priorité) en parallèle de 4 (famille 2) → 6–8 → 9–10.
+Ordre conseillé : 1 → 2 → 3 → 6 (famille 1, priorité) en parallèle de 4 → 5 (famille 2) → 7–9 → 10–11. La famille 3 reste sur la glace (annexe).
 
 ---
 
-## 8. Questions ouvertes pour Samuel
+## 8. Décisions et questions restantes
 
-1. Les trois xlsx sont dans `_eval_generalisation/` (copie de travail principale, non versionnée) : faut-il les versionner dans le dépôt, et lesquels font foi par rapport aux fichiers des Contours ?
-2. Les Contours financiers existent-ils au niveau **établissement** ou seulement région / centre d'activités ? Que recouvre exactement « CA » dans `SAD-par-Ca-201314.xlsx` ? (à vérifier à l'intérieur des fichiers)
-3. Les montants des Contours et des xlsx de Samuel sont-ils en **dollars courants** partout ? Aucune série en $ constants n'a été constatée ; l'inflation Canada est donnée dans `historique.xlsx`. Faut-il une vue en $ constants ?
-4. Correspondance exacte entre les nomenclatures de programmes 2013-2015 (blocs-lignes : Services généraux, DP, DI-TSA, SAPA, Santé mentale) et 2016+ (en colonnes, avec en plus Santé physique et Santé publique) — qui correspond à quoi ? (à vérifier)
-5. `Comptes de la santé/` (16 PDF, 08-11 à 23-26) : faut-il une simple vue de lecture ou une extraction des chiffres ?
-6. AS480 : deux rapports (G et A) — un seul jeu avec une dimension « rapport », ou deux jeux séparés ?
-7. AS481 2010-2011 : la BD n'existe qu'en PDF — faut-il l'OCRiser comme les formulaires AS-485 (`OCR_Formulaires/`) ?
-8. Pour AS478/480/481/484, la numérotation des pages est-elle stable d'un exercice à l'autre, ou faut-il une famille de gabarits par exercice comme pour l'AS-485 ? (à vérifier PDF par PDF)
-9. Famille 3 (éducation…) : quelles dimensions (territoire ? niveau scolaire ?), quelles périodes, quelle source et quelle licence pour ces données compilées par Samuel ? Le format CSV long + `dataset.json` proposé (§5.3) convient-il ?
-10. Volume AS478 (~100 établissements × 16 ans) : le chargement de toutes les années dans `temps.js` tiendra-t-il ? Faut-il un chargement paresseux par plage d'exercices ?
-11. La prévalence (page Démographie) a un sens pour d'autres jeux avec une population par territoire ; quelles populations de référence pour l'éducation (à vérifier) ?
-12. Veut-on que les corrections de données restent toujours dans des fichiers à part (patron `explorer/corrections/`), y compris pour les nouveaux jeux ? (hypothèse retenue ici, conforme à la règle « sources jamais modifiées »)
+Réponses de Samuel, intégrées dans tout le document (résumé §0, faisabilité §3, modèle/format §5, difficultés §6, plan §7) :
+
+**Décisions prises**
+
+1. **Les trois xlsx de Samuel ne sont pas versionnés** : ils restent hors Git (§0, §2.1, §7 étape 6).
+2. **Pas de niveau établissement** dans les Contours financiers : région / centre d'activités seulement ; la piste « établissement » est retirée (§2.1, §2.2, §5.2, §6.2).
+3. **Dollars courants partout dans les sources brutes**. Une étape **optionnelle** du plan (§7, étape 7) calculera des dollars constants : donnée **dérivée**, jamais dans les données publiées brutes, avec **indice et année de base documentés** (§2.1, §5.2, §6.3).
+4. **Comptes de la santé** : simple **vue de lecture**, pas d'extraction (§6.10, §7 étape 11).
+5. **AS480** : un seul jeu si les gabarits G et A sont similaires, deux jeux sinon ; étape de comparaison des gabarits ajoutée au plan (§3, §6.4, §7 étape 4).
+6. **AS481 2010-2011** (BD en PDF uniquement) : Samuel fera l'OCR lui-même avec Mistral — **hors plan** (§3, §4, §6.5, §7 étape 4).
+7. **Numérotation des pages d'AS478/480/481/484 inconnue** : Samuel peut OCRiser une feuille par année ; étape de constat prévue au plan **avant** l'extraction des gabarits (§3, §6.4, §7 étape 4).
+8. **Famille 3 (hors MSSS) mise sur la glace** : déplacée en annexe (avec le format d'entrée proposé) et retirée du plan actif (§0, §3, §5.3, §7).
+9. **Corrections toujours dans des fichiers à part, pour tous les jeux** (§0, §7 étape 10).
+
+**Question restante (ouverte)**
+
+- Correspondance des programmes avant/après 2016-2017 (§6.1) : **en attente de précision de Samuel**, qui doit trancher ; laissée ouverte, elle conditionne l'étape 6 du plan (§7).
+
+**Risques à vérifier lors de l'implémentation**
+
+- Volume AS478 (~100 établissements × 16 ans) : chargement paresseux si besoin (§6.9, §7 étape 8).
+- Populations de référence pour la prévalence hors AS-485 (§7, étape 9).
+
+---
+
+## Annexe — Famille 3 (jeux hors MSSS, ex. éducation) : sur la glace
+
+Décision Samuel (§8) : cette famille est **mise sur la glace** — retirée du plan actif (§7) et du résumé (§0). Le format d'entrée proposé ci-dessous est conservé pour le jour où elle sera reprise.
+
+**Format d'entrée proposé** (pour éviter un loader par jeu) : **un CSV long UTF-8 par jeu** (séparateur `;`), avec en-tête fixe :
+
+```
+jeu;periode;dimension1;dimension2;…;mesure;unite;valeur;source
+education;2023-2024;quebec;;;eleves;personnes;7123456;...
+```
+
+- `jeu` = id du dataset ; `periode` = exercice ou année ; puis une colonne par dimension (vide si non applicable) ; `mesure` + `unite` + `valeur` ; `source` libre.
+- Le loader générique aplatira ce CSV (et éventuellement un xlsx à une feuille) en observations normalisées, puis `dataset.json` déclarera les hiérarchies de dimensions, les thèmes et les équivalences de nomenclature d'une période à l'autre.
+- Les corrections restent dans un CSV à part, jamais dans le fichier source (décision §8, pour tous les jeux).
 
 ---
 
