@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contours financiers</title>
+<link rel="stylesheet" href="../../menu.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="contours.css">
+<script src="data/contours.js"></script>
+</head>
+<body>
+<!-- menu -->
+<nav class="menu large" aria-label="Menu principal">
+  <div class="rangee">
+    <a class="marque" href="../../index.html">Statistiques MSSS archivées</a>
+    <ul><li><a href="../../index.html">Accueil</a></li><li><a href="../../rapports.html">Rapports archivés</a></li><li><a href="../../explorer/site/">Explorateur AS-485</a></li><li><a href="../../explorer/site/temps.html">Évolution et thèmes</a></li><li><a href="../../explorer/site/demographie.html">Démographie</a></li><li><a href="../../explorer/site/contours.html" aria-current="page">Dépenses par programmes</a></li><li><a href="../../a-propos.html">À propos</a></li><li><a href="../../utiliser.html">Utiliser les données</a></li><li class="ext"><a href="https://github.com/sragot/msss-stats-history">GitHub</a></li></ul>
+  </div>
+  <div class="rangee"><ol class="ariane" aria-label="Fil d&#39;Ariane"><li><a href="../../index.html">Accueil</a></li><li><a href="contours.html">Dépenses par programmes</a></li><li aria-current="page"><span id="ariane-detail"></span></li></ol><a class="licence" href="../../utiliser.html#licence">Données CC BY 4.0 · code MIT</a></div>
+</nav>
+<!-- /menu -->
+<header class="barre">
+  <h1 id="titre-site">Explorateur des Contours financiers <small>Contours financiers — dépenses par programme × région et services à domicile</small></h1>
+  <form id="choix" class="choix" onsubmit="return false">
+    <label>Vue
+      <select id="vue">
+        <option value="D">Dépenses par programme × région (vue D)</option>
+        <option value="B">Services à domicile par programme × région (vue B)</option>
+      </select>
+    </label>
+    <label>Mode
+      <select id="mode">
+        <option value="exercice">Par exercice</option>
+        <option value="evolution">Évolution</option>
+      </select>
+    </label>
+    <label id="lab-annee">Exercice <select id="annee"></select></label>
+    <label id="lab-territoire" hidden>Territoire <select id="territoire"></select></label>
+    <label id="lab-mesure" hidden>Mesure <select id="mesure"></select></label>
+  </form>
+  <div class="actions">
+    <button type="button" id="export">Exporter (CSV)</button>
+    <button type="button" id="lien">Copier le lien</button>
+    <button type="button" id="citer">Citer</button>
+  </div>
+</header>
+
+<main>
+  <div id="avis" class="avis" hidden></div>
+  <article id="feuille" class="feuille large" aria-live="polite"><p class="charge">Chargement…</p></article>
+</main>
+
+<dialog id="dlg-citer">
+  <h2>Citer cette vue</h2>
+  <p class="aide">Référence (style APA, à adapter)</p>
+  <pre id="cit-apa"></pre>
+  <button type="button" data-copie="cit-apa">Copier</button>
+  <p class="aide">BibTeX</p>
+  <pre id="cit-bib"></pre>
+  <button type="button" data-copie="cit-bib">Copier</button>
+  <p class="aide">Licence : données transformées sous <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>,
+    © Samuel Ragot. Créditez le MSSS pour les données et Samuel Ragot pour la transformation.</p>
+  <form method="dialog"><button>Fermer</button></form>
+</dialog>
+
+<footer class="pied">
+  <p>Données : Ministère de la Santé et des Services sociaux du Québec, fichiers des Contours financiers publiés (dossier
+    <code>Contours financiers/</code> du dépôt). Transformation : Samuel Ragot, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> (<code>LICENCE-DONNEES.md</code>). <span id="version"></span></p>
+</footer>
+<script src="contours.js"></script>
+</body>
+</html>

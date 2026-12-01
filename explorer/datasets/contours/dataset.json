@@ -70,7 +70,15 @@
       "avertissement": "Le total est continu d'un exercice à l'autre, mais Santé mentale (+57 %, puis +28 %) et Santé publique (→ 0 $) varient fortement autour de 2016-2017, probablement à cause d'un changement de classement des postes ; la correspondance exacte n'est pas documentée."
     }
   ],
-  "vues": {
+  "vues": [
+    {
+      "page": "contours.html",
+      "menu": "Dépenses par programmes",
+      "titre": "Contours financiers",
+      "sous_titre": "Dépenses par programme × région (vue D) et services à domicile par programme × région (vue B)"
+    }
+  ],
+  "vues_types": {
     "tableau": true,
     "temporelle": true,
     "formulaire": false,

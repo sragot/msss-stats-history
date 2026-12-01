@@ -173,14 +173,15 @@ nav.menu a.licence:hover { color: #fff; text-decoration: underline; }
 
 def datasets():
     """Jeux de données déclarés (explorer/datasets/<id>/dataset.json), triés par id.
-    Chaque jeu déclare ses vues (pages du visualiseur et libellés de menu).
-    Seuls les jeux de type « formulaire » alimentent le menu et les pages du visualiseur ;
-    les autres types (ex. « tableau » : contours) n'ont pas de pages et sont ignorés ici
-    (type absent = « formulaire », comme as485)."""
+    Chaque jeu déclare ses vues (liste de pages du site et libellés de menu, comme as485).
+    Les jeux de type « formulaire » (as485) et de type « tableau » (contours) alimentent le
+    menu et les pages du site ; les autres types seraient ignorés ici
+    (type absent = « formulaire », comme as485). build_site.py, lui, ne retient que les
+    jeux de type « formulaire »."""
     out = []
     for f in sorted(DATASETS.glob("*/dataset.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        if d.get("type", "formulaire") != "formulaire":
+        if d.get("type", "formulaire") not in ("formulaire", "tableau"):
             continue
         out.append(d)
     return out
@@ -192,8 +193,9 @@ def href_vue(page):
 
 
 # Menu commun à tout le site : sections fixes, plus une entrée par vue de chaque jeu déclaré
-# dans explorer/datasets/ (aucun autre jeu n'étant déclaré, aucune entrée nouvelle n'apparaît) ;
-# le menu des pages du visualiseur est régénéré à partir de cette liste.
+# dans explorer/datasets/ (as485 : trois pages du visualiseur ; contours : la page « tableau »
+# des Contours financiers, « Dépenses par programmes », après « Démographie » et avant « À propos ») ;
+# le menu des pages du site est régénéré à partir de cette liste.
 MENU = (
     [("index.html", "Accueil"), ("rapports.html", "Rapports archivés")]
     + [(href_vue(v["page"]), v["menu"]) for ds in datasets() for v in ds.get("vues", [])]
