@@ -270,6 +270,8 @@ function rendre() {
   h += `<div class="notes">${notes.map((n) => `<p>${n}</p>`).join("")}</div>`;
   f.innerHTML = h;
   document.title = `AS-485 ${etat.annee} p. ${etat.page} – ${nomEntite()}`;
+  const fil = $("ariane-detail");
+  if (fil) fil.textContent = `${etat.annee} · page ${etat.page} · ${nomEntite()}`;
 }
 
 function avis(html) {

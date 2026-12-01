@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapports archivés</title>
+<meta name="description" content="Liste des rapports statistiques annuels du MSSS archivés, par série et par exercice.">
+<link rel="stylesheet" href="menu.css">
+<style>
+:root {
+  --encre: #1b1f24; --doux: #5b6470; --trait: #d3d9df; --fond: #eef1f4; --feuille: #ffffff;
+  --accent: #1f4e79; --accent-doux: #e8f1fb; --vedette: #f6f9fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --encre: #e6e9ed; --doux: #a3acb7; --trait: #36404b; --fond: #14181d; --feuille: #1c2229;
+    --accent: #8ab8e6; --accent-doux: #22303f; --vedette: #1f2730;
+  }
+}
+:root[data-theme="dark"] {
+  --encre: #e6e9ed; --doux: #a3acb7; --trait: #36404b; --fond: #14181d; --feuille: #1c2229;
+  --accent: #8ab8e6; --accent-doux: #22303f; --vedette: #1f2730;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--encre); background: var(--fond); }
+a { color: var(--accent); }
+.contenu { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+header { background: #1f4e79; color: #fff; padding: 40px 0 34px; }
+header.court { padding: 28px 0 24px; }
+header h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 8px; line-height: 1.2; }
+header p { margin: 0 0 18px; max-width: 46em; opacity: .92; }
+header.court p { margin: 0; }
+header .btn { background: #fff; color: #1f4e79; }
+header .btn.sec { background: transparent; color: #fff; border-color: #fff8; }
+.chiffres { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-size: 14px; opacity: .9; }
+.chiffres strong { font-size: 20px; display: block; }
+.btn { display: inline-block; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 600;
+  border: 1px solid transparent; background: var(--accent); color: var(--feuille); margin: 4px 8px 4px 0; font-size: 15px; }
+.btn.sec { background: transparent; color: var(--accent); border-color: var(--accent); }
+main section { padding: 32px 0 8px; }
+h2 { font-size: 22px; margin: 0 0 8px; }
+.intro { color: var(--doux); margin: 0 0 20px; max-width: 48em; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.carte { background: var(--feuille); border: 1px solid var(--trait); border-radius: 8px; padding: 18px 20px; }
+.carte.vedette { grid-column: 1 / -1; background: var(--vedette); border-color: var(--accent); }
+.carte h3 { margin: 0; font-size: 19px; }
+.carte .sujet { color: var(--doux); margin: 2px 0 12px; }
+.carte dl { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 12px; font-size: 14px; }
+.carte dt { color: var(--doux); font-size: 12px; }
+.carte dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.carte p { margin: 6px 0 0; font-size: 14px; }
+.notes { background: var(--accent-doux); border-radius: 8px; padding: 16px 20px; font-size: 15px; }
+.notes p { margin: 0 0 8px; } .notes p:last-child { margin: 0; }
+.texte { max-width: 50em; }
+.texte p { margin: 0 0 12px; }
+.parties { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.parties article { background: var(--feuille); border: 1px solid var(--trait); border-radius: 8px;
+  padding: 18px 20px; display: flex; flex-direction: column; }
+.parties article p:last-child { margin-top: auto; padding-top: 8px; }
+.parties h3 { margin: 0 0 8px; font-size: 18px; }
+.parties p { margin: 0 0 8px; font-size: 15px; }
+.etiquette { color: var(--accent); font-size: 13px !important; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .04em; }
+.suite { margin-top: 20px; }
+footer { color: var(--doux); font-size: 13px; padding: 32px 0 40px; }
+code { font-size: .92em; }
+</style>
+</head>
+<body>
+<nav class="menu collant" aria-label="Menu principal">
+  <div class="rangee">
+    <a class="marque" href="index.html">Statistiques MSSS archivées</a>
+    <ul><li><a href="index.html">Accueil</a></li><li><a href="rapports.html" aria-current="page">Rapports archivés</a></li><li><a href="explorer/site/">Explorateur AS-485</a></li><li><a href="explorer/site/temps.html">Évolution et thèmes</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="utiliser.html">Utiliser les données</a></li><li class="ext"><a href="https://github.com/sragot/msss-stats-history">GitHub</a></li></ul>
+  </div>
+  <div class="rangee"><ol class="ariane" aria-label="Fil d&#39;Ariane"><li><a href="index.html">Accueil</a></li><li aria-current="page">Rapports archivés</li></ol></div>
+</nav>
+<header class="court">
+  <div class="contenu">
+    <h1>Rapports archivés</h1>
+    <p>Par exercice financier : la base de données publiée et les rapports PDF remplis par les établissements, conservés tels que publiés.</p>
+  </div>
+</header>
+<main class="contenu">
+  <section>
+    <div class="grille">
+      <article class="carte vedette">
+        <h3>AS-485</h3>
+        <p class="sujet">Centres de réadaptation en déficience intellectuelle et en trouble du spectre de l&#x27;autisme</p>
+        <dl>
+          <div><dt>Exercices</dt><dd>2010-2011 à 2024-2025 (15)</dd></div>
+          <div><dt>Bases de données</dt><dd>16</dd></div>
+          <div><dt>Rapports PDF</dt><dd>129</dd></div>
+        </dl>
+        <p class="explo"><a class="btn" href="explorer/site/">Explorer les pages</a> <a class="btn sec" href="explorer/site/temps.html">Évolution et thèmes</a></p>
+        <p><a href="https://github.com/sragot/msss-stats-history/tree/main/AS485">Voir les fichiers sur GitHub</a></p>
+      </article>
+      <article class="carte">
+        <h3>AS-484</h3>
+        <p class="sujet">Centres de réadaptation en déficience physique</p>
+        <dl>
+          <div><dt>Exercices</dt><dd>2010-2011 à 2024-2025 (15)</dd></div>
+          <div><dt>Bases de données</dt><dd>15</dd></div>
+          <div><dt>Rapports PDF</dt><dd>108</dd></div>
+        </dl>
+        
+        <p><a href="https://github.com/sragot/msss-stats-history/tree/main/AS484">Voir les fichiers sur GitHub</a></p>
+      </article>
+      <article class="carte">
+        <h3>AS-481</h3>
+        <p class="sujet">Centres de réadaptation en dépendance</p>
+        <dl>
+          <div><dt>Exercices</dt><dd>2010-2011 à 2024-2025 (15)</dd></div>
+          <div><dt>Bases de données</dt><dd>14</dd></div>
+          <div><dt>Rapports PDF</dt><dd>106</dd></div>
+        </dl>
+        
+        <p><a href="https://github.com/sragot/msss-stats-history/tree/main/AS481">Voir les fichiers sur GitHub</a></p>
+      </article>
+      <article class="carte">
+        <h3>AS-480</h3>
+        <p class="sujet">Centres de protection de l&#x27;enfance et de la jeunesse et réadaptation jeunesse</p>
+        <dl>
+          <div><dt>Exercices</dt><dd>2011-2012 à 2025-2026 (15)</dd></div>
+          <div><dt>Bases de données</dt><dd>30</dd></div>
+          <div><dt>Rapports PDF</dt><dd>182</dd></div>
+        </dl>
+        
+        <p><a href="https://github.com/sragot/msss-stats-history/tree/main/AS480">Voir les fichiers sur GitHub</a></p>
+      </article>
+      <article class="carte">
+        <h3>AS-478</h3>
+        <p class="sujet">Centres hospitaliers, CHSLD et CLSC</p>
+        <dl>
+          <div><dt>Exercices</dt><dd>2010-2011 à 2025-2026 (16)</dd></div>
+          <div><dt>Bases de données</dt><dd>20</dd></div>
+          <div><dt>Rapports PDF</dt><dd>501</dd></div>
+        </dl>
+        
+        <p><a href="https://github.com/sragot/msss-stats-history/tree/main/AS478">Voir les fichiers sur GitHub</a></p>
+      </article>
+      <article class="carte">
+        <h3>Contours financiers</h3>
+        <p class="sujet">Contours financiers des établissements et manuel de gestion financière</p>
+        <dl>
+          <div><dt>Exercices</dt><dd>2013-2014 à 2024-2025 (12)</dd></div>
+          <div><dt>Bases de données</dt><dd>50</dd></div>
+          <div><dt>Rapports PDF</dt><dd>40</dd></div>
+        </dl>
+        
+        <p><a href="https://github.com/sragot/msss-stats-history/tree/main/Contours%20financiers">Voir les fichiers sur GitHub</a></p>
+      </article>
+      <article class="carte">
+        <h3>Comptes de la santé</h3>
+        <p class="sujet">Publications annuelles des comptes de la santé</p>
+        <dl>
+          <div><dt>Exercices</dt><dd>Plusieurs années</dd></div>
+          
+          <div><dt>Rapports PDF</dt><dd>16</dd></div>
+        </dl>
+        
+        <p><a href="https://github.com/sragot/msss-stats-history/tree/main/Comptes%20de%20la%20sant%C3%A9">Voir les fichiers sur GitHub</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="contenu">
+  Données : Ministère de la Santé et des Services sociaux du Québec. Transformation : Samuel Ragot,
+  <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Pages générées par
+  <code>explorer/build_accueil.py</code> au commit 02d31f6 (2026-12-01).
+</footer>
+</body>
+</html>

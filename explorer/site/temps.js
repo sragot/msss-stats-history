@@ -271,6 +271,7 @@ function rendreTheme() {
   h += notes();
   $("feuille").innerHTML = h;
   document.title = `AS-485 · ${theme.titre} – ${nomEntite()}`;
+  if ($("ariane-detail")) $("ariane-detail").textContent = `Thème : ${theme.titre} · ${nomEntite()}`;
 }
 
 function rendreSerie() {
@@ -309,6 +310,7 @@ function rendreSerie() {
   h += notes();
   $("feuille").innerHTML = h;
   document.title = `AS-485 · ${i0.ligne} – ${nomEntite()}`;
+  if ($("ariane-detail")) $("ariane-detail").textContent = `${i0.ligne} · ${i0.col} · ${nomEntite()}`;
 }
 
 function notes() {
