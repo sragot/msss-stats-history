@@ -2,11 +2,6 @@ MIT License
 
 Copyright (c) 2026 Samuel Ragot
 
-Cette licence couvre le code du dépôt : les scripts (explorer/*.py) et le
-visualiseur (explorer/site/*.html, *.js, *.css). Les données transformées sont
-sous licence CC BY 4.0 (voir LICENCE-DONNEES.md). Les fichiers publiés par le
-MSSS (AS485/ et les autres dossiers de rapports) ne sont pas couverts.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
