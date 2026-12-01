@@ -147,15 +147,31 @@ function colonnesDuBloc(bloc, cells) {
   }
   return [...cols].sort((a, b) => a - b);
 }
-function valeurHTML(c, k) {
+function valeurHTML(c, k, unite, suffixe) {
   if (!c) return `<td class="v vide"></td>`;
+  const fin = suffixe && unite ? ` <span class="u">${esc(unite)}</span>` : "";
   if (c.ambigu) return `<td class="v ambigu" title="Valeur ambiguë dans le CSV source (lignes fusionnées)">?</td>`;
-  const evo = "Cliquer pour voir l'évolution de cette cellule dans le temps.";
+  const evo = (unite ? `Unité : ${unite}. ` : "") + "Cliquer pour voir l'évolution de cette cellule dans le temps.";
   if (c.corrections) {
     const t = c.corrections.map((x) => `${x.note} Valeur publiée : ${NF.format(x.publiee)}.`).join(" ");
-    return `<td class="v corrige lien-serie" data-k="${k}" title="${esc(t + " " + evo)}">${NF.format(c.v)}*</td>`;
+    return `<td class="v corrige lien-serie" data-k="${k}" title="${esc(t + " " + evo)}">${NF.format(c.v)}*${fin}</td>`;
   }
-  return `<td class="v lien-serie" data-k="${k}" title="${evo}">${NF.format(c.v)}</td>`;
+  return `<td class="v lien-serie" data-k="${k}" title="${esc(evo)}">${NF.format(c.v)}${fin}</td>`;
+}
+
+/* Unités : déduites des libellés par explorer/unites.py (notes explicatives du MSSS) */
+function uniteCellule(code, l, c) {
+  const g = courant.gabarit;
+  return ((g.unites || {})[(g.alias || {})[code] || code] || {})[`${l}.${c}`] || "";
+}
+/* Où afficher l'unité d'un bloc : une seule pour tout le bloc, par colonne, par ligne ou par cellule */
+function modeUnites(code, b) {
+  const u = (l, c) => uniteCellule(code, l.no, c);
+  const toutes = new Set(b.lignes.flatMap((l) => b.colonnes.map((c) => u(l, c))));
+  if (toutes.size <= 1) return { mode: "bloc", unite: [...toutes][0] || "" };
+  if (b.colonnes.every((c) => new Set(b.lignes.map((l) => u(l, c))).size === 1)) return { mode: "col" };
+  if (b.lignes.every((l) => new Set(b.colonnes.map((c) => u(l, c))).size === 1)) return { mode: "ligne" };
+  return { mode: "cellule" };
 }
 
 /* Lignes à exporter et à afficher : [{bloc, ligne, libelle, colonne, entete, cellule}] */
@@ -206,21 +222,28 @@ function rendre() {
   h += `<h2 class="titre-page">${esc(s.titre || "")}</h2>`;
   if (!s.blocs.length) h += `<p class="charge">Aucune donnée pour cette page.</p>`;
   for (const b of s.blocs) {
+    const mu = b.hors ? { mode: "bloc", unite: "" } : modeUnites(etat.page, b);
+    const uniteBloc = mu.mode === "bloc" && mu.unite ? ` <span class="u">Unité : ${esc(mu.unite)}</span>` : "";
     h += `<section class="bloc${b.hors ? " hors" : ""}">`;
-    if (b.titre) h += `<h3>${esc(b.titre)}</h3>`;
+    if (b.titre || uniteBloc) h += `<h3>${esc(b.titre || "")}${uniteBloc}</h3>`;
     h += `<table class="form"><thead><tr><th>Description</th><th class="no">Ligne</th>`;
+    if (mu.mode === "ligne") h += `<th class="unite">Unité</th>`;
     for (const c of b.colonnes) h += `<th>${esc(b.entetes[c] || "")}</th>`;
     h += `</tr><tr class="nums"><th></th><th class="no"></th>`;
-    for (const c of b.colonnes) h += `<th>${c}</th>`;
+    if (mu.mode === "ligne") h += `<th></th>`;
+    for (const c of b.colonnes)
+      h += `<th>${c}${mu.mode === "col" ? `<br><span class="u">${esc(uniteCellule(etat.page, b.lignes[0].no, c))}</span>` : ""}</th>`;
     h += `</tr></thead><tbody>`;
     let groupe = null;
     for (const l of b.lignes) {
       if (l.groupe && l.groupe !== groupe) {
-        h += `<tr class="groupe"><td colspan="${b.colonnes.length + 2}">${esc(l.groupe)}</td></tr>`;
+        h += `<tr class="groupe"><td colspan="${b.colonnes.length + 2 + (mu.mode === "ligne")}">${esc(l.groupe)}</td></tr>`;
       }
       groupe = l.groupe;
       h += `<tr><td class="lib">${esc(l.libelle || `Ligne ${l.no}`)}</td><td class="no">${String(l.no).padStart(2, "0")}</td>`;
-      for (const c of b.colonnes) h += valeurHTML(cells[`${l.no}.${c}`], `${l.no}.${c}`);
+      if (mu.mode === "ligne") h += `<td class="unite">${esc(uniteCellule(etat.page, l.no, b.colonnes[0]))}</td>`;
+      for (const c of b.colonnes)
+        h += valeurHTML(cells[`${l.no}.${c}`], `${l.no}.${c}`, b.hors ? "" : uniteCellule(etat.page, l.no, c), mu.mode === "cellule");
       h += `</tr>`;
     }
     h += `</tbody></table></section>`;
@@ -239,6 +262,10 @@ function rendre() {
   if (etat.portee !== "etab")
     notes.push("Les valeurs régionales et québécoises sont des sommes des établissements. Pour les moyennes, taux " +
       "et durées, la somme n'a pas de sens : consulter les établissements.");
+  notes.push("Unités : les notes explicatives du MSSS précisent que les délais d'attente et la durée de séjour " +
+    "sont en jours, que les HPS sont des heures de prestation de services, que les taux sont en pourcentage et qu'une " +
+    "présence correspond à une demi-journée. Les autres unités (usagers, places, dossiers, demandes) sont déduites " +
+    "des libellés du formulaire.");
   notes.push(`Source : ${esc(ann.source)}. Libellés : ${esc(META.familles[ann.famille].note)}`);
   h += `<div class="notes">${notes.map((n) => `<p>${n}</p>`).join("")}</div>`;
   f.innerHTML = h;
@@ -306,7 +333,7 @@ function csv(lignes) {
 }
 function lignesExport(pages) {
   const out = [["exercice", "portee", "code_entite", "entite", "page", "titre_page", "bloc", "ligne", "libelle_ligne",
-    "colonne", "entete_colonne", "valeur", "remarque"]];
+    "colonne", "entete_colonne", "valeur", "unite", "remarque"]];
   const ann = META.annees[etat.annee];
   for (const p of pages) {
     const cells = courant.agrege[p] || {};
@@ -324,7 +351,7 @@ function lignesExport(pages) {
           else if (ann.zeros_omis) rem = "absent (zéro omis)";
           else continue;
           out.push([etat.annee, etat.portee, etat.portee === "quebec" ? "" : etat.id, nomEntite(), p, s.titre,
-            b.titre, l.no, l.libelle || "", c, b.entetes[c] || "", v, rem]);
+            b.titre, l.no, l.libelle || "", c, b.entetes[c] || "", v, b.hors ? "" : uniteCellule(p, l.no, c), rem]);
         }
       }
     }

@@ -11,12 +11,14 @@ const fs=require('fs');
     const q=new URLSearchParams({annee,portee,page}); if(portee!=='quebec') q.set('id',String(id));
     await p.goto(base+'?'+q); await p.waitForFunction(()=>document.querySelector('#feuille table'),null,{timeout:5000}).catch(()=>{});
     const shown = await p.evaluate(([l,c])=>{
+      // texte sans les unités (span.u) affichées sous les numéros de colonne ou après les valeurs
+      const txt=(el)=>{const k=el.cloneNode(true); k.querySelectorAll('.u').forEach(u=>u.remove()); return k.textContent.trim();};
       for (const t of document.querySelectorAll('#feuille table.form')) {
-        const nums=[...t.querySelectorAll('thead tr.nums th')].map(th=>th.textContent.trim());
+        const nums=[...t.querySelectorAll('thead tr.nums th')].map(txt);
         const ci=nums.indexOf(String(c)); if(ci<0) continue;
         for (const tr of t.querySelectorAll('tbody tr')) {
           const no=tr.querySelector('td.no'); if(!no||+no.textContent!==l) continue;
-          return tr.children[ci].textContent;
+          return txt(tr.children[ci]);
         }
       }
       return null;

@@ -24,6 +24,8 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
+from unites import unites_gabarit
+
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "explorer" / "as485.sqlite"
 GAB = ROOT / "explorer" / "gabarits"
@@ -50,6 +52,7 @@ def main():
     for f in sorted(GAB.glob("*.json")):
         g = json.loads(f.read_text(encoding="utf-8"))
         familles[g["famille"]] = {"annees": g["annees"], "note": g["note"], "source": g["source"]}
+        g["unites"] = unites_gabarit(g)
         (data / "gabarits" / f"{g['famille']}.js").write_text(js("gabarit:" + g["famille"], g), encoding="utf-8")
     famille_de = {a: fam for fam, cfg in familles.items() for a in cfg["annees"]}
 
