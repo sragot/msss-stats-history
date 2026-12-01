@@ -9,15 +9,22 @@
   "licence_code": "MIT (LICENSE)",
   "dimensions": {
     "territoire": {
-      "niveaux": ["quebec", "rss"],
+      "niveaux": [
+        "quebec",
+        "rss"
+      ],
       "libelles": "Québec (total du fichier) > RSS 01 à 18"
     },
     "programme": {
-      "niveaux": ["programme"],
+      "niveaux": [
+        "programme"
+      ],
       "nomenclature_par_periode": "noms stables constatés sur toute la période (Services généraux, Santé physique, Santé mentale, Santé publique, Soutien à l'autonomie des PA, Déficience intellectuelle et TSA, Déficience physique, Dépendances, Jeunes en difficulté, Administration, Soutien aux services, Gestion des bâtiments et des équipements pour la vue D ; les 7 programmes SAD plus « Ensemble des clientèles » pour la vue B avant 2016-2017)"
     },
     "mesure": {
-      "niveaux": ["mesure"],
+      "niveaux": [
+        "mesure"
+      ],
       "libelles": "vue D : « depense » par programme et « GRAND TOTAL » ; vue B blocs-lignes : SOUS TOTAL SERVICES, ACTIVITÉS DE SOUTIEN, TOTAL SERVICES ET SOUTIEN, Organismes communautaires, GRAND TOTAL ; vue B matrice : « depense » par programme et « GRAND TOTAL »"
     }
   },
@@ -30,16 +37,37 @@
     }
   ],
   "formes_par_periode": [
-    {"de": "2013-2014", "a": "2015-2016", "vue_B": "blocs-lignes", "vue_D": "matrice"},
-    {"de": "2016-2017", "a": "2023-2024", "vue_B": "matrice", "vue_D": "matrice"},
-    {"de": "2024-2025", "a": "2024-2025", "vue_B": "matrice-revisee", "vue_D": "matrice-revisee"}
+    {
+      "de": "2013-2014",
+      "a": "2015-2016",
+      "vue_B": "blocs-lignes",
+      "vue_D": "matrice"
+    },
+    {
+      "de": "2016-2017",
+      "a": "2023-2024",
+      "vue_B": "matrice",
+      "vue_D": "matrice"
+    },
+    {
+      "de": "2024-2025",
+      "a": "2024-2025",
+      "vue_B": "matrice-revisee",
+      "vue_D": "matrice-revisee"
+    }
   ],
   "ruptures": [
     {
-      "entre": ["2015-2016", "2016-2017"],
-      "mode": "separee",
-      "decide": false,
-      "motif": "Changement de forme des feuilles entre 2015-2016 et 2016-2017 (vue B : blocs-lignes → matrice) ; les noms des programmes sont identiques de part et d'autre, mais un changement de contenu (périmètre, répartition) sous les mêmes noms n'est ni constaté ni exclu. Samuel n'a pas encore tranché la continuité des séries (voir explorer/docs/continuite-programmes.md) ; mode initial « separee », sans relier les programmes."
+      "entre": [
+        "2015-2016",
+        "2016-2017"
+      ],
+      "mode": "reliee_avec_avertissement",
+      "decide": true,
+      "motif": "Changement de forme des feuilles entre 2015-2016 et 2016-2017 (vue SAD : blocs-lignes → matrice) ; les noms des programmes sont identiques de part et d'autre. Décision de Samuel (2026-12-01) : relier les séries avec avertissement (voir explorer/docs/continuite-programmes.md).",
+      "decide_par": "Samuel Ragot",
+      "date_decision": "2026-12-01",
+      "avertissement": "Le total est continu d'un exercice à l'autre, mais Santé mentale (+57 %, puis +28 %) et Santé publique (→ 0 $) varient fortement autour de 2016-2017, probablement à cause d'un changement de classement des postes ; la correspondance exacte n'est pas documentée."
     }
   ],
   "vues": {
