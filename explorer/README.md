@@ -77,6 +77,19 @@ python3 explorer/build_equivalences.py   # gabarits -> equivalences/ (puis build
   valeur renvoie à la page brute de l'exercice ; `?vue=serie&serie=2013-2015:17:1.9` : une cellule, avec
   graphique. Export CSV, lien et « Citer » comme dans le visualiseur.
 
+## Données démographiques
+
+```
+python3 explorer/build_demographie.py   # population -> site/data/population.js
+```
+
+`site/demographie.html` reconstruit les onglets « Populational data » et « Population (historical) » de
+`AS485/Stats.xlsx` : portrait d'un exercice (page 23, ou pages 4A et 4B ligne 08 avant 2013-2014) avec les
+colonnes calculées du classeur (45 ans et plus, part des 45 ans et plus), puis l'historique par groupe d'âge
+harmonisé, la variation annuelle, la population du Québec et la prévalence (pour 1 000 habitants). Les usagers
+viennent des fichiers déjà exportés par `build_site.py`. La population ne vient pas de l'AS-485 : elle est reprise
+de Stats.xlsx dans `demographie/population_quebec.csv` (2011-2012 à 2022-2023, source d'origine à documenter).
+
 ## Validation
 
 ```

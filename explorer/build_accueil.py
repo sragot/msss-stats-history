@@ -177,6 +177,7 @@ MENU = [
     ("rapports.html", "Rapports archivés"),
     ("explorer/site/", "Explorateur AS-485"),
     ("explorer/site/temps.html", "Évolution et thèmes"),
+    ("explorer/site/demographie.html", "Démographie"),
     ("a-propos.html", "À propos"),
     ("utiliser.html", "Utiliser les données"),
     (DEPOT, "GitHub"),
@@ -309,7 +310,8 @@ def main():
         <h3>L'évolution dans le temps</h3>
         <p>Les données AS-485 regroupées par thème (logement, travail, listes d'attente…) et suivies d'un
           exercice à l'autre malgré les changements de formulaire.</p>
-        <p><a class="btn" href="explorer/site/temps.html">Ouvrir les thèmes</a></p>
+        <p><a class="btn" href="explorer/site/temps.html">Ouvrir les thèmes</a>
+          <a class="btn sec" href="explorer/site/demographie.html">Démographie</a></p>
       </article>
     </div>
     <p class="suite">Pourquoi ce dépôt existe : <a href="a-propos.html">À propos</a>. Licence, corrections et
@@ -395,6 +397,7 @@ def main():
     (ROOT / "menu.css").write_text(MENU_CSS, encoding="utf-8")
     menu_visualiseur("index.html", "explorer/site/", "Explorateur AS-485")
     menu_visualiseur("temps.html", "explorer/site/temps.html", "Évolution et thèmes")
+    menu_visualiseur("demographie.html", "explorer/site/demographie.html", "Démographie")
     print(f"{', '.join(pages)} écrits : {len(RAPPORTS)} séries, {total_bd} bases de données, {total_pdf} PDF")
 
 

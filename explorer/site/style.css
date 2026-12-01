@@ -124,3 +124,15 @@ table.form td.v.lien-serie:hover { outline: 1px solid var(--accent); }
 h3 .u { margin-left: .6em; }
 table.form td.unite, table.form th.unite { font-size: .85em; color: var(--doux); white-space: nowrap; }
 .v.estime a { font-style: italic; }
+
+/* page démographique : colonnes calculées (hors formulaire), graphiques */
+table.form th.calc, table.form td.calc { background: #f1f3f6; font-style: italic; }
+table.form th.sep, table.form td.sep { border: 0; background: transparent; width: 6px; padding: 0; }
+table.form tr.variation td { border-top: 2px solid var(--trait); background: #fafbfc; }
+.graphes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 24px; margin: 12px 0; }
+.graphes svg.graphique { width: 100%; height: auto; }
+svg.graphique .rupture { stroke: var(--doux); stroke-dasharray: 4 3; }
+p.legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; margin: 2px 0 0; color: var(--doux); }
+p.legende i { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; }
+@media print { table.form th.calc, table.form td.calc { background: none; } }
+.graphes figure.graphe { margin: 0; min-width: 0; }
