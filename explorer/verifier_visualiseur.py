@@ -12,10 +12,13 @@ import json
 import random
 import sqlite3
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "explorer"))
+from build_site import poids_gabarit  # noqa: E402
 DB = ROOT / "explorer" / "as485.sqlite"
 
 
@@ -27,6 +30,15 @@ def main():
     random.seed(a.graine)
     con = sqlite3.connect(DB)
     s = []
+    # cellules pondérées (moyennes, médianes) : pas des sommes aux portées région et Québec, exclues ici
+    ponderees = {}
+    for f in (ROOT / "explorer" / "gabarits").glob("*.json"):
+        g = json.loads(f.read_text(encoding="utf-8"))
+        p = poids_gabarit(g)
+        alias = g.get("alias", {})
+        for a_ in g["annees"]:
+            ponderees[a_] = {(code, int(l)) for code in p for l in p[code]} | \
+                {(src, int(l)) for src, dst in alias.items() if dst in p for l in p[dst]}
     for (annee,) in con.execute("SELECT annee FROM annees ORDER BY annee").fetchall():
         rows = con.execute("SELECT no_etab, page_code, ligne, colonne, valeur FROM cellules WHERE annee=? "
                            "AND ambigu=0 AND valeur IS NOT NULL", (annee,)).fetchall()
@@ -34,9 +46,11 @@ def main():
         reg = con.execute("SELECT e.rss, c.page_code, c.ligne, c.colonne, SUM(c.valeur) FROM cellules c "
                           "JOIN etablissements e USING (no_etab) WHERE annee=? GROUP BY 1,2,3,4 "
                           "HAVING SUM(ambigu)=0", (annee,)).fetchall()
+        reg = [r for r in reg if (r[1], r[2]) not in ponderees.get(annee, ())]
         s += [("region", annee, *r) for r in random.sample(reg, a.n // 4)]
         qc = con.execute("SELECT '', page_code, ligne, colonne, SUM(valeur) FROM cellules WHERE annee=? "
                          "GROUP BY 2,3,4 HAVING SUM(ambigu)=0", (annee,)).fetchall()
+        qc = [r for r in qc if (r[1], r[2]) not in ponderees.get(annee, ())]
         s += [("quebec", annee, *r) for r in random.sample(qc, a.n // 4)]
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
         json.dump(s, fh)

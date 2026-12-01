@@ -137,20 +137,43 @@ function valeur(annee, sidx) {
   const { nos, rem } = entites(annee);
   const info = infoCellule(fam, pageGab, l, c);
   let v = 0, n = 0, ambigu = false, page = pageGab;
+  const parEtab = []; // [{v, cs}] pour pondérer les moyennes et médianes
   for (const no of nos) {
     for (const pg of pagesDonnees(annee, pageGab)) {
       const cs = (DATA[annee][no] || {})[pg];
       if (!cs || !(lc in cs)) continue;
       page = pg;
       if (cs[lc] === null) ambigu = true;
-      else { v += cs[lc]; n++; }
+      else { v += cs[lc]; n++; parEtab.push({ v: cs[lc], cs }); }
     }
   }
   const res = { fam, page, l: +l, c: +c, info, rem, nos };
   if (ambigu) return { ...res, ambigu: true };
   if (!n) return { ...res, v: META.annees[annee].zeros_omis && nos.length ? 0 : null };
-  if (nos.length > 1 && NON_ADDITIF.test(info.ligne)) return { ...res, nonAdditif: true };
+  if (nos.length > 1 && NON_ADDITIF.test(info.ligne)) {
+    const p = ((GAB[fam].poids || {})[pageGab] || {})[l];
+    const e = p && combiner(parEtab, `${p[0]}.${p[1] || c}`, /médian|median/i.test(info.ligne));
+    return e ? { ...res, ...e } : { ...res, nonAdditif: true };
+  }
   return { ...res, v };
+}
+
+/* Moyenne ou médiane d'un territoire à partir des établissements : moyenne pondérée par le nombre de
+   personnes (ou de départs) de chaque établissement ; pour une médiane, médiane pondérée des médianes
+   (approximation : la vraie médiane demanderait les données individuelles). */
+function combiner(parEtab, clePoids, mediane) {
+  const pts = parEtab.map(({ v, cs }) => ({ v, w: cs[clePoids] })).filter((x) => typeof x.w === "number" && x.w > 0);
+  // personne en attente nulle part : le formulaire inscrit 0 partout
+  if (!pts.length) return parEtab.length && parEtab.every((x) => x.v === 0) ? { v: 0 } : null;
+  const W = pts.reduce((s, x) => s + x.w, 0);
+  if (!mediane) {
+    const v = pts.reduce((s, x) => s + x.v * x.w, 0) / W;
+    return { v: Math.round(v * 100) / 100, estime: "moyenne pondérée", nEtabs: pts.length };
+  }
+  pts.sort((a, b) => a.v - b.v);
+  let cumul = 0;
+  for (const x of pts) { cumul += x.w; if (cumul >= W / 2) return { v: x.v, estime: "médiane approximative", nEtabs: pts.length }; }
+  return null;
 }
 
 /* ---------- rendu ---------- */
@@ -160,6 +183,13 @@ function celluleHTML(annee, r) {
   const lien = (t, cls = "") => `<td class="v ${cls}"><a href="${esc(urlPage(annee, r.page))}" title="${esc(ref)}">${t}</a></td>`;
   if (r.ambigu) return lien("?", "ambigu");
   if (r.nonAdditif) return lien("n.a.", "vide");
+  if (r.estime) {
+    const t = r.estime === "moyenne pondérée"
+      ? `Moyenne pondérée par le nombre de personnes de ${r.nEtabs} établissement(s).`
+      : `Approximation : médiane des médianes de ${r.nEtabs} établissement(s), pondérée par leur nombre de personnes.`;
+    return `<td class="v estime"><a href="${esc(urlPage(annee, r.page))}" title="${esc(t + " " + ref)}">` +
+      `${r.estime === "moyenne pondérée" ? "" : "≈ "}${NF.format(r.v)}</a></td>`;
+  }
   if (r.v === null) return lien("–", "vide");
   return lien(NF.format(r.v));
 }
@@ -329,8 +359,10 @@ function notes() {
   const omis = ANNEES.filter((a) => META.annees[a].zeros_omis);
   if (omis.length) n.push(`Le fichier ${omis.join(", ")} omet les zéros : une cellule absente y vaut 0.`);
   if (etat.portee !== "etab")
-    n.push("Valeurs régionales et québécoises : sommes des établissements. Les moyennes, médianes, durées et taux " +
-      "ne s'additionnent pas (« n.a. ») : consulter un établissement.");
+    n.push("Valeurs régionales et québécoises : sommes des établissements. Délais et durées moyens : moyenne des " +
+      "établissements pondérée par leur nombre de personnes (ou de départs). Délais médians (« ≈ ») : médiane " +
+      "pondérée des médianes des établissements, une approximation, car la vraie médiane demanderait les données " +
+      "individuelles. Les taux et les valeurs sans nombre de référence ne se combinent pas (« n.a. »).");
   else
     n.push("Avant la réforme de 2015, un CISSS/CIUSSS est représenté par ses prédécesseurs (additionnés) ; après, " +
       "un ancien établissement est représenté par son successeur. Le détail est dans l'infobulle de chaque valeur.");
@@ -397,7 +429,8 @@ function exporter() {
     for (const a of ANNEES) {
       const v = valeur(a, r.sidx);
       if (v.absente) continue;
-      const rem = v.ambigu ? "ambigu" : v.nonAdditif ? "non additif" : v.v === null ? "aucune valeur" : "";
+      const rem = v.ambigu ? "ambigu" : v.nonAdditif ? "non additif" : v.v === null ? "aucune valeur" :
+        v.estime ? `${v.estime} de ${v.nEtabs} établissement(s)` : "";
       out.push([etat.vue, etat.vue === "serie" ? etat.serie : etat.theme, etat.portee, etat.portee === "quebec" ? "" : etat.id,
         nomEntite(), SER.ids[r.sidx], v.info.ligne, v.info.col, a, v.fam, v.page, v.l, v.c,
         typeof v.v === "number" && !v.nonAdditif ? String(v.v).replace(".", ",") : "", v.info.unite, [rem, v.rem].filter(Boolean).join(" ; ")]);

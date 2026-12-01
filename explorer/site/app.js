@@ -93,6 +93,46 @@ function agreger(cellules, etabs, corrections) {
   }
   return out;
 }
+/* Moyennes et médianes d'un territoire : une somme n'a pas de sens. Moyenne pondérée par le nombre de
+   personnes (ou de départs) de chaque établissement ; médiane : médiane pondérée des médianes des
+   établissements (approximation). La pondération vient de gabarit.poids (explorer/build_site.py). */
+function combinerMoyennes(agrege, cellules, etabs, g) {
+  const alias = g.alias || {};
+  for (const [page, cells] of Object.entries(agrege)) {
+    const pg = alias[page] || page;
+    const poids = (g.poids || {})[pg];
+    if (!poids) continue;
+    const libelles = {};
+    for (const b of (g.pages[pg] || {}).blocs || []) for (const [l, i] of Object.entries(b.lignes)) libelles[l] = i.libelle || "";
+    for (const [k, c] of Object.entries(cells)) {
+      if (c.ambigu) continue;
+      const [l, col] = k.split(".");
+      const p = poids[l];
+      if (!p) continue;
+      const cle = `${p[0]}.${p[1] || col}`;
+      const pts = etabs.map((no) => ((cellules[no] || {})[page]) || {})
+        .filter((cs) => typeof cs[k] === "number")
+        .map((cs) => ({ v: cs[k], w: cs[cle] }));
+      const ok = pts.filter((x) => typeof x.w === "number" && x.w > 0);
+      const mediane = /médian|median/i.test(libelles[l]);
+      if (!ok.length) {
+        if (pts.length && pts.every((x) => x.v === 0)) c.v = 0;
+        else c.nonAdditif = true;
+        continue;
+      }
+      const W = ok.reduce((s, x) => s + x.w, 0);
+      if (!mediane) {
+        c.v = Math.round((ok.reduce((s, x) => s + x.v * x.w, 0) / W) * 100) / 100;
+      } else {
+        ok.sort((a, b) => a.v - b.v);
+        let cumul = 0;
+        c.v = ok.find((x) => (cumul += x.w) >= W / 2).v;
+      }
+      c.estime = mediane ? "médiane approximative" : "moyenne pondérée";
+      c.nEtabs = ok.length;
+    }
+  }
+}
 function nomEntite() {
   if (etat.portee === "etab") return nomEtab(etat.id, etat.annee) + ` (${etat.id})`;
   if (etat.portee === "region") return `Région ${String(etat.id).padStart(2, "0")} – ${META.regions[etat.id]}`;
@@ -151,6 +191,14 @@ function valeurHTML(c, k, unite, suffixe) {
   if (!c) return `<td class="v vide"></td>`;
   const fin = suffixe && unite ? ` <span class="u">${esc(unite)}</span>` : "";
   if (c.ambigu) return `<td class="v ambigu" title="Valeur ambiguë dans le CSV source (lignes fusionnées)">?</td>`;
+  if (c.nonAdditif) return `<td class="v vide" title="Moyenne ou médiane sans nombre de référence : consulter un établissement">n.a.</td>`;
+  if (c.estime) {
+    const t = c.estime === "moyenne pondérée"
+      ? `Moyenne pondérée par le nombre de personnes de ${c.nEtabs} établissement(s).`
+      : `Approximation : médiane des médianes de ${c.nEtabs} établissement(s), pondérée par leur nombre de personnes.`;
+    return `<td class="v estime lien-serie" data-k="${k}" title="${esc(t + (unite ? " Unité : " + unite + "." : ""))}">` +
+      `${c.estime === "moyenne pondérée" ? "" : "≈ "}${NF.format(c.v)}${suffixe && unite ? ` <span class="u">${esc(unite)}</span>` : ""}</td>`;
+  }
   const evo = (unite ? `Unité : ${unite}. ` : "") + "Cliquer pour voir l'évolution de cette cellule dans le temps.";
   if (c.corrections) {
     const t = c.corrections.map((x) => `${x.note} Valeur publiée : ${NF.format(x.publiee)}.`).join(" ");
@@ -260,8 +308,10 @@ function rendre() {
     notes.push("« ? » : dans le CSV publié de cet exercice, plusieurs valeurs portent le même numéro de ligne et de " +
       "colonne (lignes du formulaire fusionnées, ou plusieurs installations). La valeur n'est pas attribuable.");
   if (etat.portee !== "etab")
-    notes.push("Les valeurs régionales et québécoises sont des sommes des établissements. Pour les moyennes, taux " +
-      "et durées, la somme n'a pas de sens : consulter les établissements.");
+    notes.push("Les valeurs régionales et québécoises sont des sommes des établissements, sauf les délais et durées " +
+      "moyens (moyenne des établissements pondérée par leur nombre de personnes ou de départs) et les délais médians " +
+      "(« ≈ » : médiane pondérée des médianes des établissements, une approximation). Pour les taux, la somme n'a " +
+      "pas de sens : consulter les établissements.");
   notes.push("Unités : les notes explicatives du MSSS précisent que les délais d'attente et la durée de séjour " +
     "sont en jours, que les HPS sont des heures de prestation de services, que les taux sont en pourcentage et qu'une " +
     "présence correspond à une demi-journée. Les autres unités (usagers, places, dossiers, demandes) sont déduites " +
@@ -307,6 +357,7 @@ async function actualiser(pousser = true) {
   const d = await donnees(etat.annee);
   const etabs = etabsDeLaPortee(d.cellules);
   courant = { ...d, etabs, agrege: agreger(d.cellules, etabs, d.corrections) };
+  if (etabs.length > 1) combinerMoyennes(courant.agrege, d.cellules, etabs, d.gabarit);
   const g = d.gabarit;
   const alias = g.alias || {};
   const cibles = new Set(Object.values(alias));
@@ -346,8 +397,10 @@ function lignesExport(pages) {
           const cell = cells[`${l.no}.${c}`];
           let v = "", rem = "";
           if (cell && cell.ambigu) rem = "ambigu";
+          else if (cell && cell.nonAdditif) rem = "non additif";
           else if (cell) {
             v = String(cell.v).replace(".", ",");
+            if (cell.estime) rem = `${cell.estime} de ${cell.nEtabs} établissement(s)`;
             if (cell.corrections) rem = "corrigé : " + cell.corrections.map((k) => `${k.note} Valeur publiée : ${k.publiee}`).join(" ");
           }
           else if (ann.zeros_omis) rem = "absent (zéro omis)";
