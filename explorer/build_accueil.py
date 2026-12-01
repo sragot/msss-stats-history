@@ -159,6 +159,8 @@ nav.menu ol.ariane { list-style: none; margin: 0; padding: 0 0 6px; font-size: 1
 nav.menu ol.ariane li + li::before { content: "\\203A"; margin-right: 6px; }
 nav.menu ol.ariane a { color: #fff; }
 nav.menu ol.ariane [aria-current] { color: #fff; }
+nav.menu a.licence { margin-left: auto; padding: 0 0 6px; font-size: 12px; color: #ffffffc0; text-decoration: none; }
+nav.menu a.licence:hover { color: #fff; text-decoration: underline; }
 @media (max-width: 700px) {
   nav.menu.collant { position: static; }
   nav.menu ul { flex-wrap: nowrap; overflow-x: auto; width: 100%; font-size: 14px; scrollbar-width: thin; }
@@ -201,7 +203,7 @@ def menu(courant, ariane, prefixe="", classes="collant"):
     <a class="marque" href="{prefixe}index.html">Statistiques MSSS archivées</a>
     <ul>{liens}</ul>
   </div>
-{f'  <div class="rangee"><ol class="ariane" aria-label="Fil d&#39;Ariane">{fil}</ol></div>' if ariane else ""}
+  <div class="rangee">{f'<ol class="ariane" aria-label="Fil d&#39;Ariane">{fil}</ol>' if ariane else ""}<a class="licence" href="{prefixe}utiliser.html#licence">Données CC BY 4.0 · code MIT</a></div>
 </nav>"""
 
 
@@ -234,7 +236,6 @@ def menu_visualiseur(fichier, entree, nom):
     t = chemin.read_text(encoding="utf-8")
     bloc = ("<!-- menu -->\n" + menu(entree, [(nom, fichier), ('<span id="ariane-detail"></span>', None)],
                                      prefixe="../../", classes="large") + "\n<!-- /menu -->")
-    bloc = bloc.replace(f'<a href="../../{fichier}">', f'<a href="{fichier}">')
     if "<!-- menu -->" in t:
         t = re.sub(r"<!-- menu -->.*?<!-- /menu -->", lambda m: bloc, t, flags=re.S)
     else:
@@ -378,7 +379,7 @@ def main():
     </div>
   </section>
   <section>
-    <h2>Licence</h2>
+    <h2 id="licence">Licence</h2>
     <div class="notes">
       <p>Le travail de transformation (gabarits, équivalences, corrections, données du visualiseur et exports)
         est sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>,
