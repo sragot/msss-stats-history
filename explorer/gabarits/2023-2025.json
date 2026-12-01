@@ -570,20 +570,18 @@
    ],
    "blocs": [
     {
-     "titre": "Mouvement des usagers admis en Code de l'établissement déclarant",
-     "lignes": {
-      "0": {
-       "libelle": "Format (99999999)",
-       "groupe": null
-      }
-     },
-     "colonnes": {
-      "1": "internat-DI",
-      "2": "par groupe d'âge"
-     }
-    },
-    {
      "titre": "Usagers",
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     },
      "lignes": {
       "1": {
        "libelle": "Usagers au début de l'année",
@@ -604,58 +602,139 @@
       "5": {
        "libelle": "Décès",
        "groupe": null
-      }
-     },
-     "colonnes": {
-      "1": "0 à 4 ans",
-      "2": "5 à 11 ans",
-      "3": "12 à 17 ans",
-      "4": "18 à 21 ans",
-      "5": "22 à 44 ans",
-      "6": "45 à 64 ans",
-      "7": "65 à 74 ans",
-      "8": "75 ans et plus",
-      "9": "Total (C.1 à C.8)"
-     }
-    },
-    {
-     "titre": "Usagers",
-     "lignes": {
+      },
       "6": {
        "libelle": "Sous-total (L.4 + L.5)",
        "groupe": null
-      }
-     },
-     "colonnes": {
-      "1": "0 à 4 ans",
-      "2": "5 à 11 ans",
-      "3": "12 à 17 ans",
-      "4": "18 à 21 ans",
-      "5": "22 à 44 ans",
-      "6": "45 à 64 ans",
-      "7": "65 à 74 ans",
-      "8": "75 ans et plus",
-      "9": "Total (C.1 à C.8)"
-     }
-    },
-    {
-     "titre": "Sous-total (L.4 + L.5) 6",
-     "lignes": {
+      },
       "7": {
        "libelle": "Usagers à la fin de l'année",
        "groupe": null
       }
-     },
+     }
+    },
+    {
+     "titre": "Classement des départs et des décès durant l'année selon la durée du séjour (1)",
      "colonnes": {
-      "1": "X 8A 2T 0",
-      "2": "0",
-      "3": "0",
-      "4": "0",
-      "5": "0",
-      "6": "0",
-      "7": "0",
-      "8": "0",
-      "9": "0"
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     },
+     "lignes": {
+      "8": {
+       "libelle": "0 à 45 jours",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "46 à 90 jours",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "91 à 180 jours",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "181 à 365 jours",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "366 à 730 jours",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "731 jours et plus",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.8 à L.13)",
+       "groupe": null
+      }
+     }
+    },
+    {
+     "titre": "",
+     "colonnes": {
+      "1": "Nombre de jours"
+     },
+     "lignes": {
+      "15": {
+       "libelle": "Durée moyenne de séjour des départs et des décès",
+       "groupe": null
+      }
+     }
+    },
+    {
+     "titre": "Orientation au départ (1)",
+     "colonnes": {
+      "1": "Nombre de départs"
+     },
+     "lignes": {
+      "16": {
+       "libelle": "Milieu de vie naturel",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Ressource intermédiaire (RI)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Ressource de type familial (RTF)",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Ressource résidentielle avec assistance résidentielle continue (RRAC)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Ressource résidentielle avec allocations pour assistance résidentielle continue (RRAAC)",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Autre RNI gérée par CR",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "RNI gérée par un autre établissement",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "Centre hospitalier",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "Hébergement en CHSLD",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "Internat",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "Foyer de groupe",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "Autre CR",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "Milieu résidentiel non identifié",
+       "groupe": null
+      },
+      "29": {
+       "libelle": "Autre",
+       "groupe": null
+      },
+      "30": {
+       "libelle": "Total (L.16 à L.29)",
+       "groupe": null
+      }
      }
     }
    ]
@@ -667,20 +746,18 @@
    ],
    "blocs": [
     {
-     "titre": "Mouvement des usagers admis en Code de l'établissement déclarant",
-     "lignes": {
-      "0": {
-       "libelle": "Format (99999999)",
-       "groupe": null
-      }
-     },
-     "colonnes": {
-      "1": "internat-TSA par",
-      "2": "groupe d'âge"
-     }
-    },
-    {
      "titre": "Usagers",
+     "colonnes": {
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     },
      "lignes": {
       "1": {
        "libelle": "Usagers au début de l'année",
@@ -701,58 +778,139 @@
       "5": {
        "libelle": "Décès",
        "groupe": null
-      }
-     },
-     "colonnes": {
-      "1": "0 à 4 ans",
-      "2": "5 à 11 ans",
-      "3": "12 à 17 ans",
-      "4": "18 à 21 ans",
-      "5": "22 à 44 ans",
-      "6": "45 à 64 ans",
-      "7": "65 à 74 ans",
-      "8": "75 ans et plus",
-      "9": "Total (C.1 à C.8)"
-     }
-    },
-    {
-     "titre": "Usagers",
-     "lignes": {
+      },
       "6": {
        "libelle": "Sous-total (L.4 + L.5)",
        "groupe": null
-      }
-     },
-     "colonnes": {
-      "1": "0 à 4 ans",
-      "2": "5 à 11 ans",
-      "3": "12 à 17 ans",
-      "4": "18 à 21 ans",
-      "5": "22 à 44 ans",
-      "6": "45 à 64 ans",
-      "7": "65 à 74 ans",
-      "8": "75 ans et plus",
-      "9": "Total (C.1 à C.8)"
-     }
-    },
-    {
-     "titre": "Sous-total (L.4 + L.5) 6",
-     "lignes": {
+      },
       "7": {
        "libelle": "Usagers à la fin de l'année",
        "groupe": null
       }
-     },
+     }
+    },
+    {
+     "titre": "Classement des départs et des décès durant l'année selon la durée du séjour (1)",
      "colonnes": {
-      "1": "X 9A 2T 0",
-      "2": "0",
-      "3": "0",
-      "4": "0",
-      "5": "0",
-      "6": "0",
-      "7": "0",
-      "8": "0",
-      "9": "0"
+      "1": "0 à 4 ans",
+      "2": "5 à 11 ans",
+      "3": "12 à 17 ans",
+      "4": "18 à 21 ans",
+      "5": "22 à 44 ans",
+      "6": "45 à 64 ans",
+      "7": "65 à 74 ans",
+      "8": "75 ans et plus",
+      "9": "Total (C.1 à C.8)"
+     },
+     "lignes": {
+      "8": {
+       "libelle": "0 à 45 jours",
+       "groupe": null
+      },
+      "9": {
+       "libelle": "46 à 90 jours",
+       "groupe": null
+      },
+      "10": {
+       "libelle": "91 à 180 jours",
+       "groupe": null
+      },
+      "11": {
+       "libelle": "181 à 365 jours",
+       "groupe": null
+      },
+      "12": {
+       "libelle": "366 à 730 jours",
+       "groupe": null
+      },
+      "13": {
+       "libelle": "731 jours et plus",
+       "groupe": null
+      },
+      "14": {
+       "libelle": "Total (L.8 à L.13)",
+       "groupe": null
+      }
+     }
+    },
+    {
+     "titre": "",
+     "colonnes": {
+      "1": "Nombre de jours"
+     },
+     "lignes": {
+      "15": {
+       "libelle": "Durée moyenne de séjour des départs et des décès",
+       "groupe": null
+      }
+     }
+    },
+    {
+     "titre": "Orientation au départ (2)",
+     "colonnes": {
+      "1": "Nombre de départs"
+     },
+     "lignes": {
+      "16": {
+       "libelle": "Milieu de vie naturel",
+       "groupe": null
+      },
+      "17": {
+       "libelle": "Ressource intermédiaire (RI)",
+       "groupe": null
+      },
+      "18": {
+       "libelle": "Ressource de type familial (RTF)",
+       "groupe": null
+      },
+      "19": {
+       "libelle": "Ressource résidentielle avec assistance résidentielle continue (RRAC)",
+       "groupe": null
+      },
+      "20": {
+       "libelle": "Ressource résidentielle avec allocations pour assistance résidentielle continue (RRAAC)",
+       "groupe": null
+      },
+      "21": {
+       "libelle": "Autre RNI gérée par CR",
+       "groupe": null
+      },
+      "22": {
+       "libelle": "RNI gérée par un autre établissement",
+       "groupe": null
+      },
+      "23": {
+       "libelle": "Centre hospitalier",
+       "groupe": null
+      },
+      "24": {
+       "libelle": "Hébergement en CHSLD",
+       "groupe": null
+      },
+      "25": {
+       "libelle": "Internat",
+       "groupe": null
+      },
+      "26": {
+       "libelle": "Foyer de groupe",
+       "groupe": null
+      },
+      "27": {
+       "libelle": "Autre CR",
+       "groupe": null
+      },
+      "28": {
+       "libelle": "Milieu résidentiel non identifié",
+       "groupe": null
+      },
+      "29": {
+       "libelle": "Autre",
+       "groupe": null
+      },
+      "30": {
+       "libelle": "Total (L.16 à L.29)",
+       "groupe": null
+      }
      }
     }
    ]
