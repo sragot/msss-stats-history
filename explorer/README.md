@@ -56,6 +56,26 @@ Exporte la base et les gabarits dans `explorer/site/data/` (fichiers `.js`, envi
 - Toute la vue est dans l'URL (`?annee=2024-2025&portee=etab&id=11045127&page=9`), d'où « Copier le lien ».
 - Export CSV (séparateur `;`, UTF-8) de la page ou de toutes les pages de la vue, avec libellés.
 - « Citer » : référence APA et BibTeX avec le lien stable.
+- Un clic sur une valeur ouvre son évolution dans le temps.
+
+## Évolution dans le temps et thèmes (étape 4)
+
+```
+python3 explorer/build_equivalences.py   # gabarits -> equivalences/ (puis build_site.py)
+```
+
+- `equivalences/equivalences.csv` : cellules appariées d'une famille de formulaires à la suivante, d'après les
+  libellés (titre de page, ligne, colonne). `equivalences/series.json` relie ces paires en séries.
+  `equivalences/RAPPORT.md` donne le taux d'appariement et le contrôle de continuité ; `ruptures.csv` liste les
+  sauts de plus d'un facteur 3. Corrections à la main dans `equivalences/manuelles.csv` (`methode` = `manuel`,
+  ou `aucun` pour supprimer un appariement).
+- Refonte de 2013-2014 : les groupes d'âge et la structure changent, les pages sont appariées à la main
+  (`PAGES_MANUELLES`) et seules 3 % des cellules ont un équivalent sûr.
+- `themes.json` : thèmes (logement, internat et foyers, travail, services externes, attente, population,
+  santé mentale), chacun une liste de pages de la famille 2015-2023.
+- `site/temps.html?vue=theme&theme=logement&col=total&portee=quebec` : lignes du thème × exercices, chaque
+  valeur renvoie à la page brute de l'exercice ; `?vue=serie&serie=2013-2015:17:1.9` : une cellule, avec
+  graphique. Export CSV, lien et « Citer » comme dans le visualiseur.
 
 ## Validation
 

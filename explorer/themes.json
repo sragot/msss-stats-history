@@ -1,0 +1,25 @@
+{
+  "note": "Thèmes du visualiseur temporel. Chaque thème liste des pages d'une famille de référence ; chaque ligne de ces pages est suivie à travers les exercices grâce à equivalences/series.json. Les thèmes reprennent les onglets thématiques de Stats.xlsx (Housing, Employment, Waiting list, Populational data, RRAC).",
+  "reference": "2015-2023",
+  "themes": [
+    {"id": "logement", "titre": "Logement et lieu de résidence",
+     "pages": [{"famille": "2015-2023", "page": "10"}, {"famille": "2015-2023", "page": "11"}]},
+    {"id": "hebergement", "titre": "Internat et foyers de groupe",
+     "pages": [{"famille": "2015-2023", "page": "4"}, {"famille": "2015-2023", "page": "5"},
+               {"famille": "2015-2023", "page": "6"}, {"famille": "2015-2023", "page": "7"},
+               {"famille": "2015-2023", "page": "8"}]},
+    {"id": "emploi", "titre": "Intégration au travail",
+     "pages": [{"famille": "2015-2023", "page": "13"}, {"famille": "2015-2023", "page": "13-1"},
+               {"famille": "2015-2023", "page": "13-2"}, {"famille": "2015-2023", "page": "14"}]},
+    {"id": "externe", "titre": "Services externes et intégration communautaire",
+     "pages": [{"famille": "2015-2023", "page": "9"}, {"famille": "2015-2023", "page": "12"}]},
+    {"id": "attente", "titre": "Demandes de services et listes d'attente",
+     "pages": [{"famille": "2015-2023", "page": "16"}, {"famille": "2015-2023", "page": "17"},
+               {"famille": "2015-2023", "page": "18"}, {"famille": "2015-2023", "page": "19"},
+               {"famille": "2015-2023", "page": "20"}]},
+    {"id": "population", "titre": "Usagers desservis par âge et déficience",
+     "pages": [{"famille": "2015-2023", "page": "23"}]},
+    {"id": "sante-mentale", "titre": "Santé mentale",
+     "pages": [{"famille": "2015-2023", "page": "24"}, {"famille": "2015-2023", "page": "25"}]}
+  ]
+}

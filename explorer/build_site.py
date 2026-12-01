@@ -8,10 +8,12 @@ Sorties :
     explorer/site/data/meta.js           exercices, familles, régions, établissements
     explorer/site/data/<exercice>.js     cellules par établissement
     explorer/site/data/gabarits/<famille>.js
+    explorer/site/data/series.js         cellule -> série (equivalences/series.json) et thèmes
 
 Usage :
     python3 explorer/build_db.py        # si la base n'existe pas encore
     python3 explorer/build_gabarits.py  # si les gabarits ont changé
+    python3 explorer/build_equivalences.py  # si les gabarits ou les équivalences ont changé
     python3 explorer/build_site.py
 """
 from __future__ import annotations
@@ -93,6 +95,15 @@ def main():
     meta = {"annees": par_annee, "familles": familles, "regions": regions, "etablissements": etabs,
             "commit": commit}
     (data / "meta.js").write_text(js("meta", meta), encoding="utf-8")
+
+    # séries (équivalences entre familles) : identifiants numérotés pour alléger le fichier
+    series = json.loads((ROOT / "explorer" / "equivalences" / "series.json").read_text(encoding="utf-8"))
+    ids, par_famille = {}, {}
+    for fam, cells in series.items():
+        par_famille[fam] = {k: ids.setdefault(sid, len(ids)) for k, sid in cells.items()}
+    themes = json.loads((ROOT / "explorer" / "themes.json").read_text(encoding="utf-8"))
+    (data / "series.js").write_text(js("series", {"ids": list(ids), "familles": par_famille,
+                                                  "themes": themes}), encoding="utf-8")
     total = sum(p.stat().st_size for p in data.rglob("*.js"))
     print(f"{len(annees)} exercices, {len(etabs)} établissements, {total / 1e6:.1f} Mo dans {data}")
 
