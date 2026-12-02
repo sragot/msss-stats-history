@@ -251,6 +251,13 @@ function notes(aDesDoublons) {
   if (aDesDoublons)
     n.push("« ⚠ » : cellule présente en double dans le fichier source (mêmes exercice, vue, programme, mesure et région, " +
       "plusieurs cellules source — ex. RSS 09 en 2024-2025) : les valeurs sont listées dans l'infobulle et ne sont pas additionnées.");
+  if (etat.mode === "evolution")
+    n.push("Variation en % : (montant de l'exercice − montant de l'exercice précédent affiché) ÷ montant de l'exercice " +
+      "précédent × 100, arrondie à 0,1 point, en dollars courants (non corrigés de l'inflation). Aucune variation n'est " +
+      "calculée pour le premier exercice (« — »). Si une cellule intermédiaire est vide ou en doublon (⚠), la variation de " +
+      "l'exercice suivant se calcule par rapport à la dernière valeur disponible et peut donc couvrir plus d'un an ; si le " +
+      "montant précédent vaut 0, elle n'est pas calculée. La variation entre 2015-2016 et 2016-2017 est calculée comme les " +
+      "autres ; elle est signalée par l'avertissement de rupture.");
   n.push(`Source : fichiers des Contours financiers publiés par le MSSS (dossier ${META.dossier_source} du dépôt). ` +
     `Transformation : Samuel Ragot, CC BY 4.0. Jeu « ${META.id} », exercices ${EXERCICES[0]} à ${EXERCICES[EXERCICES.length - 1]}.`);
   return n;
