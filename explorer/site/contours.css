@@ -12,3 +12,8 @@ table.form td.v.doublon { background: var(--alerte); text-align: center; cursor:
 /* ligne et colonne des grands totaux du fichier */
 table.form tr.total td { font-weight: 600; background: #fafbfc; }
 table.form th.total { background: #eef2f6; }
+
+/* tableau du taux de variation entre deux exercices choisis (mode évolution) */
+table.form.periode { width: auto; min-width: 60%; }
+.avis-periode { background: var(--alerte); border-left: 3px solid var(--alerte-trait); padding: .4em .7em; margin: .4em 0; }
+#lab-periode select { margin: 0 .2em; }
