@@ -3,6 +3,7 @@
    par explorer/build_contours_site.py dans data/contours.js (window.CONTOURS, fonctionne en file://).
 
    Tout l'état est dans l'URL : ?vue=D|B&mode=exercice|evolution&annee=2016-2017&territoire=quebec|01…18
+   [&de=2013-2014&a=2024-2025 : taux de variation entre deux exercices, mode évolution]
    (history.pushState / popstate, « Copier le lien »). Unités : « $ » (dollars courants) dans les
    en-têtes de colonnes, l'export CSV et « Citer ». Le Québec affiché est le total du fichier
    (est_total_fichier), jamais une somme de régions calculée côté page. */
@@ -17,6 +18,8 @@ const $ = (id) => document.getElementById(id);
 
 const NF0 = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 });   // montants à l'écran, sans décimales
 const NF2 = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 2 });   // infobulle des doublons
+const NFS = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0, signDisplay: "exceptZero" }); // écarts en $
+const NFP2 = new Intl.NumberFormat("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" }); // TCAM
 const NFP = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 1, signDisplay: "exceptZero" }); // écarts en %
 
 const EXERCICES = META.exercices;                 // triés : 2013-2014 … 2024-2025
@@ -53,7 +56,8 @@ for (const k of Object.keys(INFO)) {
 
 /* ---------- état et URL ---------- */
 
-let etat = { vue: "D", mode: "exercice", annee: EXERCICES[EXERCICES.length - 1], territoire: "quebec", mesure: "GRAND TOTAL" };
+let etat = { vue: "D", mode: "exercice", annee: EXERCICES[EXERCICES.length - 1], territoire: "quebec", mesure: "GRAND TOTAL",
+  de: "", a: "" }; // de/a : bornes du taux de variation entre deux exercices (mode évolution ; de = "" → désactivé)
 
 function lireURL() {
   const p = new URLSearchParams(location.search);
@@ -63,6 +67,19 @@ function lireURL() {
   const t = p.get("territoire");
   if (t === "quebec" || TERRITOIRES.some((x) => x.rss === t)) etat.territoire = t;
   if (p.get("mesure")) etat.mesure = p.get("mesure");
+  etat.de = EXERCICES.includes(p.get("de")) ? p.get("de") : "";
+  etat.a = EXERCICES.includes(p.get("a")) ? p.get("a") : "";
+  normaliserPeriode();
+}
+
+/* Période du taux de variation : « à » vaut le dernier exercice si absent ; bornes remises dans l'ordre. */
+function normaliserPeriode() {
+  if (!etat.de) { etat.a = ""; return; }
+  if (!etat.a) etat.a = EXERCICES[EXERCICES.length - 1];
+  if (EXERCICES.indexOf(etat.de) > EXERCICES.indexOf(etat.a)) [etat.de, etat.a] = [etat.a, etat.de];
+}
+function periodeActive() {
+  return etat.mode === "evolution" && etat.de && etat.a && etat.de !== etat.a;
 }
 
 function mesureAffichee() {
@@ -73,6 +90,7 @@ function mesureAffichee() {
 function urlEtat() {
   const p = new URLSearchParams({ vue: etat.vue, mode: etat.mode, annee: etat.annee, territoire: etat.territoire });
   if (mesureAffichee()) p.set("mesure", etat.mesure);
+  if (etat.mode === "evolution" && etat.de) { p.set("de", etat.de); p.set("a", etat.a); }
   return location.origin + location.pathname + "?" + p.toString();
 }
 
@@ -133,6 +151,11 @@ function remplirSelecteurs() {
   $("lab-annee").hidden = etat.mode !== "exercice";
   $("lab-territoire").hidden = etat.mode !== "evolution";
   $("lab-mesure").hidden = !afficheMesure;
+  remplirSelect($("de"), [{ label: "aucun (désactivé)", value: "" }]
+    .concat(EXERCICES.map((a) => ({ label: a, value: a }))), etat.de);
+  remplirSelect($("a"), EXERCICES.map((a) => ({ label: a, value: a })), etat.a || EXERCICES[EXERCICES.length - 1]);
+  $("a").disabled = !etat.de;
+  $("lab-periode").hidden = etat.mode !== "evolution";
 }
 
 /* ---------- mode « exercice » : régions × programmes pour un exercice ---------- */
@@ -189,6 +212,33 @@ function mesureEvolution(ex, vue, prog) {
   return prog === "" ? "GRAND TOTAL" : "depense";
 }
 
+/* Taux de variation entre deux exercices (de → a) pour une série : écart en $, variation en %
+   et taux de croissance annuel moyen (TCAM, en % par an, sur le nombre d'exercices écoulés).
+   Rien n'est calculé si une borne est absente, en doublon ou nulle (TCAM : bornes positives). */
+function variationPeriode(vue, prog, rss) {
+  const lire = (ex) => val(ex, vue, prog, mesureEvolution(ex, vue, prog), rss);
+  const v1 = lire(etat.de), v2 = lire(etat.a);
+  const n = EXERCICES.indexOf(etat.a) - EXERCICES.indexOf(etat.de);
+  const r = { v1, v2, n, ecart: undefined, pct: undefined, tcam: undefined, motif: "" };
+  if (Array.isArray(v1) || Array.isArray(v2)) { r.motif = "borne en doublon dans le fichier source"; return r; }
+  if (v1 === undefined || v2 === undefined) { r.motif = "valeur absente à une borne"; return r; }
+  r.ecart = v2 - v1;
+  if (v1 !== 0) r.pct = (v2 - v1) / v1 * 100;
+  else r.motif = "valeur nulle au départ";
+  if (v1 > 0 && v2 > 0 && n > 0) r.tcam = (Math.pow(v2 / v1, 1 / n) - 1) * 100;
+  return r;
+}
+
+// ruptures déclarées traversées par la période de → a
+function rupturesTraversees() {
+  if (!periodeActive()) return [];
+  const i1 = EXERCICES.indexOf(etat.de), i2 = EXERCICES.indexOf(etat.a);
+  return (META.ruptures || []).filter((r) => {
+    const j = EXERCICES.indexOf(r.entre[1]);
+    return j > i1 && j <= i2;
+  });
+}
+
 function rendreEvolution() {
   const vue = etat.vue, rss = rssDe(etat.territoire);
   const lignes = lignesEvolution(vue);
@@ -237,6 +287,37 @@ function rendreEvolution() {
     h += `</tr>`;
   }
   h += `</tbody></table></section>`;
+  if (periodeActive()) h += tableauPeriode(vue, rss, lignes);
+  return h;
+}
+
+/* Tableau des taux de variation entre les deux exercices choisis (sous le tableau d'évolution). */
+function tableauPeriode(vue, rss, lignes) {
+  const n = EXERCICES.indexOf(etat.a) - EXERCICES.indexOf(etat.de);
+  const tr = rupturesTraversees();
+  let h = `<h2 class="titre-page">Taux de variation ${esc(etat.de)} → ${esc(etat.a)} — ${esc(nomTerritoire(etat.territoire))}</h2>`;
+  if (tr.length)
+    h += `<p class="avis-periode">⚠ Cette période traverse la rupture ${esc(tr.map((x) => x.entre.join(" → ")).join(", "))} ` +
+      `(séries reliées avec avertissement, voir le bandeau ci-dessus) : taux à interpréter avec prudence.</p>`;
+  h += `<section class="bloc"><table class="form periode"><thead><tr><th>Programme</th>
+    <th>${esc(etat.de)}<br><span class="u">${esc(UNITE)}</span></th>
+    <th>${esc(etat.a)}<br><span class="u">${esc(UNITE)}</span></th>
+    <th>Écart<br><span class="u">${esc(UNITE)}</span></th>
+    <th>Variation<br><span class="u">%</span></th>
+    <th>Taux annuel moyen<br><span class="u">% par an, sur ${n} exercice${n > 1 ? "s" : ""}</span></th></tr></thead><tbody>`;
+  const cel = (v, f, suff, motif) => v === undefined || Array.isArray(v)
+    ? `<td class="v vide"${motif ? ` title="${esc("Non calculé : " + motif + ".")}"` : ""}>${Array.isArray(v) ? "⚠" : "—"}</td>`
+    : `<td class="v">${f.format(v)}${suff}</td>`;
+  for (const prog of lignes) {
+    const x = variationPeriode(vue, prog, rss);
+    const estTotal = prog === "";
+    h += `<tr${estTotal ? ' class="total"' : ""}><td class="lib">${esc(estTotal ? "GRAND TOTAL" : prog)}</td>`;
+    h += Array.isArray(x.v1) ? cellule(x.v1) : cel(x.v1, NF0, "", "");
+    h += Array.isArray(x.v2) ? cellule(x.v2) : cel(x.v2, NF0, "", "");
+    h += cel(x.ecart, NFS, "", x.motif) + cel(x.pct, NFP, " %", x.motif) + cel(x.tcam, NFP2, " %", x.motif);
+    h += `</tr>`;
+  }
+  h += `</tbody></table></section>`;
   return h;
 }
 
@@ -248,6 +329,19 @@ function notes(aDesDoublons) {
   n.push("Le Québec affiché est le total du fichier (colonne GRAND TOTAL du fichier source) : aucune somme de régions " +
     "n'est calculée dans cette page. Écarts connus entre le total du fichier et la somme des régions " +
     "(rapport de contrôle §2) : 2021-2022 (vue B, Santé physique) et 2024-2025 (vues B et D, plusieurs programmes).");
+  if (periodeActive()) {
+    n.push(`Taux de variation ${etat.de} → ${etat.a} : écart = valeur ${etat.a} − valeur ${etat.de} (${UNITE}) ; ` +
+      `variation = écart ÷ valeur ${etat.de} × 100 (%) ; taux annuel moyen = (valeur ${etat.a} ÷ valeur ${etat.de})^(1/n) − 1, ` +
+      `n = ${EXERCICES.indexOf(etat.a) - EXERCICES.indexOf(etat.de)} exercices (% par an, dollars courants, inflation non retirée). ` +
+      "« — » : borne absente, en doublon ou nulle.");
+    const tr = rupturesTraversees();
+    if (tr.length)
+      n.push(`⚠ La période traverse la rupture ${tr.map((x) => x.entre.join(" → ")).join(", ")} (séries reliées avec avertissement) : ` +
+        "les taux comparent des valeurs tirées de feuilles de forme différente et sont à interpréter avec prudence.");
+    if (etat.vue === "B" && !INFO[etat.de + "|B"].matrice)
+      n.push(`Vue B avant 2016-2017 : les feuilles n'ont pas de ligne GRAND TOTAL lue par cette page, ` +
+        "le taux du GRAND TOTAL n'est donc calculable qu'à partir de 2016-2017.");
+  }
   if (aDesDoublons)
     n.push("« ⚠ » : cellule présente en double dans le fichier source (mêmes exercice, vue, programme, mesure et région, " +
       "plusieurs cellules source — ex. RSS 09 en 2024-2025) : les valeurs sont listées dans l'infobulle et ne sont pas additionnées.");
@@ -271,7 +365,8 @@ function rendre() {
   // repérer les doublons affichés pour la note explicative
   const doublonsVus = h.includes("doublon");
   $("feuille").innerHTML = h + `<div class="notes">${notes(doublonsVus).map((x) => `<p>${x}</p>`).join("")}</div>`;
-  const detail = etat.mode === "exercice" ? `exercice ${etat.annee}` : `évolution, ${nomTerritoire(etat.territoire)}`;
+  const detail = etat.mode === "exercice" ? `exercice ${etat.annee}` : `évolution, ${nomTerritoire(etat.territoire)}` +
+    (periodeActive() ? `, variation ${etat.de} → ${etat.a}` : "");
   document.title = `${META.titre_page} – vue ${etat.vue}, ${detail}`;
   const fil = $("ariane-detail");
   if (fil) fil.textContent = `vue ${etat.vue} · ${detail}`;
@@ -324,6 +419,22 @@ function lignesExport() {
     }
   } else {
     const rss = rssDe(etat.territoire);
+    if (periodeActive()) {
+      // tableau des taux de variation de la période choisie, en tête de l'export
+      const tr = rupturesTraversees();
+      const rem = tr.length ? `période traversant la rupture ${tr.map((x) => x.entre.join(" → ")).join(", ")}` : "";
+      const dec = (x, d) => (x === undefined ? "" : String(Math.round(x * 10 ** d) / 10 ** d).replace(".", ","));
+      out.push(["vue", "mode", "territoire", "rss", "programme", "exercice_debut", "exercice_fin", "nb_exercices",
+        "valeur_debut", "valeur_fin", "ecart", "unite", "variation_pct", "taux_annuel_moyen_pct", "remarque"]);
+      for (const prog of lignesEvolution(vue)) {
+        const x = variationPeriode(vue, prog, rss);
+        const num = (v) => (typeof v === "number" ? String(v) : "");
+        out.push([vue, "variation_periode", nomTerritoire(etat.territoire), rss, prog === "" ? "GRAND TOTAL" : prog,
+          etat.de, etat.a, String(x.n), num(x.v1), num(x.v2), num(x.ecart), UNITE, dec(x.pct, 2), dec(x.tcam, 3),
+          [x.motif ? "non calculé : " + x.motif : "", rem].filter(Boolean).join(" ; ")]);
+      }
+      out.push([]);
+    }
     out.push(["vue", "mode", "territoire", "rss", "programme", "mesure", "exercice", "valeur", "unite", "variation_pct", "remarque"]);
     for (const prog of lignesEvolution(vue)) {
       let precedente;
@@ -359,7 +470,8 @@ function telecharger(nom, contenu) {
 }
 
 function nomFichier() {
-  const detail = etat.mode === "exercice" ? etat.annee : etat.territoire;
+  const detail = etat.mode === "exercice" ? etat.annee
+    : etat.territoire + (periodeActive() ? `_${etat.de}_${etat.a}` : "");
   return `contours_${etat.vue.toLowerCase()}_${etat.mode}_${detail}.csv`;
 }
 
@@ -372,7 +484,8 @@ function citations() {
   const ver = META.commit ? ` (version ${META.commit})` : "";
   const detail = etat.mode === "exercice"
     ? `vue ${etat.vue}, exercice ${etat.annee}`
-    : `vue ${etat.vue}, évolution, territoire ${nomTerritoire(etat.territoire)}`;
+    : `vue ${etat.vue}, évolution, territoire ${nomTerritoire(etat.territoire)}` +
+      (periodeActive() ? `, taux de variation ${etat.de} à ${etat.a}` : "");
   const titre = `Contours financiers (jeu des Contours financiers), ${detail}`;
   const apa = `Ministère de la Santé et des Services sociaux du Québec. (${etat.annee.slice(5)}). ${titre} [Données]. ` +
     `Transformation : S. Ragot, ${META.nom}, msss-stats-history${ver}, licence CC BY 4.0. ${url} (consulté le ${date})`;
@@ -406,6 +519,8 @@ $("vue").addEventListener("change", (e) => { etat.vue = e.target.value; actualis
 $("mode").addEventListener("change", (e) => { etat.mode = e.target.value; actualiser(); });
 $("annee").addEventListener("change", (e) => { etat.annee = e.target.value; actualiser(); });
 $("territoire").addEventListener("change", (e) => { etat.territoire = e.target.value; actualiser(); });
+$("de").addEventListener("change", (e) => { etat.de = e.target.value; normaliserPeriode(); actualiser(); });
+$("a").addEventListener("change", (e) => { etat.a = e.target.value; normaliserPeriode(); actualiser(); });
 $("mesure").addEventListener("change", (e) => { etat.mesure = e.target.value; actualiser(); });
 $("export").addEventListener("click", () => telecharger(nomFichier(), csv(lignesExport())));
 $("lien").addEventListener("click", (e) => copier(urlEtat(), e.target));
